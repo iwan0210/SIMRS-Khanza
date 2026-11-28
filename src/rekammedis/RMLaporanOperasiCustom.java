@@ -1748,8 +1748,22 @@ public final class RMLaporanOperasiCustom extends javax.swing.JDialog {
                 InstruksiPascaOP.getText(),
                 Laporan.getText()
             });
+            Sequel.menyimpantf2("pemeriksaan_ranap", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rawat", 20, new String[]{
+                TNoRw.getText(),
+                Valid.getTanggal(),
+                Valid.getJam(),
+                "", "", "", "", "", "", "", "",
+                "Compos Mentis",
+                "", "", "",
+                PostOp.getText(),
+                InstruksiPascaOP.getText(),
+                "", "",
+                kdoperator1.getText()
+            });
             emptTeks();
             LCount.setText("" + tabMode.getRowCount());
+            
+            
         }
 
 }//GEN-LAST:event_BtnSimpanActionPerformed

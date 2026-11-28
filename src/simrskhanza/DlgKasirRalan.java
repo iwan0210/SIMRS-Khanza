@@ -11,6 +11,7 @@
  */
 
 package simrskhanza;
+import bridging.BPJSBerkasKlaim;
 import bridging.BPJSCekDataIndukKecelakaan;
 import bridging.BPJSCekSuplesiJasaRaharja;
 import rekammedis.RMRiwayatPerawatan;
@@ -692,6 +693,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         MnRiwayatPerawatanICareNoKartu = new javax.swing.JMenuItem();
         MnRiwayatPerawatanICareNIK1 = new javax.swing.JMenuItem();
         MnRiwayatPerawatanICareNoKartu1 = new javax.swing.JMenuItem();
+        MnBerkasKlaim = new javax.swing.JMenuItem();
         MenuInputData = new javax.swing.JMenu();
         ppCatatanPasien = new javax.swing.JMenuItem();
         ppBerkasDigital = new javax.swing.JMenuItem();
@@ -3964,6 +3966,21 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         MnRiwayatPerawatanICareNoKartu1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnRiwayatPerawatanICareNoKartu1ActionPerformed(evt);
+            }
+        });
+        
+        MnBerkasKlaim.setBackground(new java.awt.Color(255, 255, 254));
+        MnBerkasKlaim.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnBerkasKlaim.setForeground(new java.awt.Color(50, 50, 50));
+        MnBerkasKlaim.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnBerkasKlaim.setText("Berkas Klaim BPJS");
+        MnBerkasKlaim.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnBerkasKlaim.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnBerkasKlaim.setName("MnBerkasKlaim"); // NOI18N
+        MnBerkasKlaim.setPreferredSize(new java.awt.Dimension(320, 26));
+        MnBerkasKlaim.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnBerkasKlaimActionPerformed(evt);
             }
         });
 
@@ -14084,6 +14101,26 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
             }
         }
     }//GEN-LAST:event_MnRiwayatPerawatanICareNoKartu1ActionPerformed
+    
+    private void MnBerkasKlaimActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnBerkasKlaimActionPerformed
+        if(tabModekasir.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            TCari.requestFocus();
+        }else if(TNoRw.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
+            tbKasirRalan.requestFocus();
+        }else{
+            if(tbKasirRalan.getSelectedRow()!= -1){
+                this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                BPJSBerkasKlaim dlgki = new BPJSBerkasKlaim(null, false);
+                dlgki.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
+                dlgki.setLocationRelativeTo(internalFrame1);
+                dlgki.setNoRm(TNoRwCari.getText(), TNoRMCari.getText(), TPasienCari.getText(), "ralan");
+                dlgki.setVisible(true);
+                this.setCursor(Cursor.getDefaultCursor());
+            }
+        }
+    }//GEN-LAST:event_MnBerkasKlaimActionPerformed
 
     private void MnPenilaianAwalMedisRalanHemodialisaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnPenilaianAwalMedisRalanHemodialisaActionPerformed
         if(tabModekasir.getRowCount()==0){
@@ -16692,6 +16729,7 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
     private javax.swing.JMenuItem MnRiwayatPerawatanICareNIK1;
     private javax.swing.JMenuItem MnRiwayatPerawatanICareNoKartu;
     private javax.swing.JMenuItem MnRiwayatPerawatanICareNoKartu1;
+    private javax.swing.JMenuItem MnBerkasKlaim;
     private javax.swing.JMenuItem MnRujuk;
     private javax.swing.JMenuItem MnRujukSisrute;
     private javax.swing.JMenu MnRujukan;
@@ -17248,6 +17286,7 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
         MnRiwayatPerawatanICareNoKartu1.setEnabled(akses.getriwayat_perawatan_icare_bpjs());
         MnRiwayatPerawatanICareNIK.setEnabled(akses.getriwayat_perawatan_icare_bpjs());
         MnRiwayatPerawatanICareNIK1.setEnabled(akses.getriwayat_perawatan_icare_bpjs());
+        MnBerkasKlaim.setEnabled(akses.getbpjs_sep());
         MnPenilaianAwalMedisRalanHemodialisa.setEnabled(akses.getpenilaian_medis_ralan_hemodialisa());
         MnPenilaianRisikoJatuhPsikiatri.setEnabled(akses.getpenilaian_lanjutan_resiko_jatuh_psikiatri());
         MnPenilaianLanjutanSkriningFungsional.setEnabled(akses.getpenilaian_lanjutan_skrining_fungsional());
@@ -19263,15 +19302,16 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
         MnBridging.add(MnBelumTerbitSEP);
         MnBridging.add(MnSudahTerbitSEP);
         MnBridging.add(MnSJP);
-        MnBridging.add(MnPCare);
+        //MnBridging.add(MnPCare);
         MnBridging.add(MnRujukSisrute);
         MnBridging.add(ppPasienCorona);
         MnBridging.add(ppPerawatanCorona);
         MnBridging.add(MnTeridentifikasiTB);
         MnBridging.add(MnRiwayatPerawatanICareNIK);
         MnBridging.add(MnRiwayatPerawatanICareNoKartu);
-        MnBridging.add(MnRiwayatPerawatanICareNIK1);
-        MnBridging.add(MnRiwayatPerawatanICareNoKartu1);
+        //MnBridging.add(MnRiwayatPerawatanICareNIK1);
+        //MnBridging.add(MnRiwayatPerawatanICareNoKartu1);
+        MnBridging.add(MnBerkasKlaim);
         
         MnPenilaianLain.add(MnPenilaianTambahanGeriatri);
         MnPenilaianLain.add(MnPenilaianTambahanBunuhDiri);

@@ -20,6 +20,7 @@ import rekammedis.RMRiwayatPerawatan;
 import permintaan.DlgBookingOperasi;
 import inventory.DlgResepObat;
 import laporan.DlgDataHAIs;
+import bridging.BPJSBerkasKlaim;
 import bridging.BPJSDataSEP;
 import bridging.BPJSNik;
 import bridging.BPJSPeserta;
@@ -280,6 +281,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
         initComponents();
         initKamarInap();
         initGantiKamar();
+        initGantiKelas();
         tabMode=new DefaultTableModel(null,new Object[]{
             "No.Rawat","Nomer RM","Nama Pasien","Alamat Pasien","Penanggung Jawab","Hubungan P.J.","Jenis Bayar","Kamar","Kelas",
             "Diagnosa Awal","Diagnosa Akhir","Tgl.Masuk","Jam Masuk","Tgl.Keluar","Jam Keluar",
@@ -677,6 +679,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
         ppPerawatanCorona = new javax.swing.JMenuItem();
         MnTeridentifikasiTB = new javax.swing.JMenuItem();
         MnPCare = new javax.swing.JMenuItem();
+        MnBerkasKlaim = new javax.swing.JMenuItem();
         MenuInputData = new javax.swing.JMenu();
         ppCatatanPasien = new javax.swing.JMenuItem();
         ppDataHAIs = new javax.swing.JMenuItem();
@@ -1208,7 +1211,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
         internalFrame2.add(lblKelas);
         lblKelas.setBounds(185, 175, 35, 23);
         
-        cmbKelas.setModel(new javax.swing.DefaultComboBoxModel(new String[] {"Kelas 3", "Kelas 2", "Kelas 1", "VIP"}));
+        cmbKelas.setModel(new javax.swing.DefaultComboBoxModel(new String[] {"-", "Kelas 3", "Kelas 2", "Kelas 1", "VIP"}));
         cmbKelas.setName("cmbKelas");
         internalFrame2.add(cmbKelas);
         cmbKelas.setBounds(225, 175, 100, 23);
@@ -3900,6 +3903,21 @@ public class DlgKamarInap extends javax.swing.JDialog {
                 MnPCareActionPerformed(evt);
             }
         });
+        
+        MnBerkasKlaim.setBackground(new java.awt.Color(255, 255, 254));
+        MnBerkasKlaim.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnBerkasKlaim.setForeground(new java.awt.Color(50, 50, 50));
+        MnBerkasKlaim.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnBerkasKlaim.setText("Berkas Klaim BPJS");
+        MnBerkasKlaim.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnBerkasKlaim.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnBerkasKlaim.setName("MnBerkasKlaim"); // NOI18N
+        MnBerkasKlaim.setPreferredSize(new java.awt.Dimension(230, 26));
+        MnBerkasKlaim.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnBerkasKlaimActionPerformed(evt);
+            }
+        });
 
         jPopupMenu1.add(MenuBPJS);
 
@@ -5825,6 +5843,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
         WindowRanapGabung.dispose();
         WindowCaraBayar.dispose();
         WindowGantiKamar.dispose();
+        WindowGantiKelas.dispose();
         dispose();
     }//GEN-LAST:event_BtnKeluarActionPerformed
 
@@ -6051,19 +6070,25 @@ public class DlgKamarInap extends javax.swing.JDialog {
                             kdkamar.requestFocus();
                             break;
                         case "KOSONG":
-                            if(Sequel.menyimpantf("kamar_inap","'"+norawat.getText()+"','"+
-                                    kdkamar.getText()+"','"+TTarif.getText()+"','"+
-                                    diagnosaawal.getText()+"','"+
-                                    diagnosaakhir.getText()+"','"+
-                                    CmbTahun.getSelectedItem()+"-"+CmbBln.getSelectedItem()+"-"+CmbTgl.getSelectedItem()+"','"+
-                                    cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem()+"','0000-00-00','00:00:00','"+TJmlHari.getText()+"','"+
-                                    ttlbiaya.getText()+"','-'","No.Rawat")==true){
-                                Sequel.mengedit("reg_periksa","no_rawat='"+norawat.getText()+"'","status_lanjut='Ranap'");
-                                Sequel.mengedit("kamar","kd_kamar='"+kdkamar.getText()+"'","status='ISI'");         
-                                Sequel.menyimpan("kamar_inap_kelas", "'"+norawat.getText()+"','"+cmbKelas.getSelectedItem()+"'");
-                                emptTeks();  
-                                tampil(); 
-                            }   
+                            if (cmbKelas.getSelectedIndex() == 0) {
+                                JOptionPane.showMessageDialog(null, "Pilih dulu kelas perawatan yang sesuai..!!!!");
+                                cmbKelas.requestFocus();
+                            } else {
+                                if (Sequel.menyimpantf("kamar_inap", "'" + norawat.getText() + "','"
+                                        + kdkamar.getText() + "','" + TTarif.getText() + "','"
+                                        + diagnosaawal.getText() + "','"
+                                        + diagnosaakhir.getText() + "','"
+                                        + CmbTahun.getSelectedItem() + "-" + CmbBln.getSelectedItem() + "-" + CmbTgl.getSelectedItem() + "','"
+                                        + cmbJam.getSelectedItem() + ":" + cmbMnt.getSelectedItem() + ":" + cmbDtk.getSelectedItem() + "','0000-00-00','00:00:00','" + TJmlHari.getText() + "','"
+                                        + ttlbiaya.getText() + "','-'", "No.Rawat") == true) {
+                                    Sequel.mengedit("reg_periksa", "no_rawat='" + norawat.getText() + "'", "status_lanjut='Ranap'");
+                                    Sequel.mengedit("kamar", "kd_kamar='" + kdkamar.getText() + "'", "status='ISI'");
+                                    Sequel.menyimpan("kamar_inap_kelas", "'" + norawat.getText() + "','" + cmbKelas.getSelectedItem() + "'");
+                                    emptTeks();
+                                    tampil();
+                                }
+                            }
+                             
                             break;
                     }
                     norawat.requestFocus();
@@ -6426,6 +6451,12 @@ public class DlgKamarInap extends javax.swing.JDialog {
                 } else if(i==7) {
                     WindowGantiKamar.setLocationRelativeTo(internalFrame1);
                     WindowGantiKamar.setVisible(true);
+                } else if(i==8) {
+                    NoRawatGantiKelas.setText(tbKamIn.getValueAt(tbKamIn.getSelectedRow(), 0).toString());
+                    NamaGantiKelas.setText(tbKamIn.getValueAt(tbKamIn.getSelectedRow(), 2).toString());
+                    cmbGantiKelas.setSelectedItem(tbKamIn.getValueAt(tbKamIn.getSelectedRow(), 7).toString());
+                    WindowGantiKelas.setLocationRelativeTo(internalFrame1);
+                    WindowGantiKelas.setVisible(true);
                 }
             }
         }
@@ -11802,6 +11833,31 @@ public class DlgKamarInap extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_MnPCareActionPerformed
 
+    
+    private void MnBerkasKlaimActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnBerkasKlaimActionPerformed
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            TCari.requestFocus();
+        }else if(TPasien.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
+            tbKamIn.requestFocus();
+        }else{
+            if(tbKamIn.getSelectedRow()!= -1){
+                this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                akses.setform("DlgKamarInap");
+                BPJSBerkasKlaim dlgki=new BPJSBerkasKlaim(null,false);
+                dlgki.setSize(internalFrame1.getWidth(),internalFrame1.getHeight());
+                dlgki.setLocationRelativeTo(internalFrame1);
+                dlgki.setNoRm(TNoRwCari.getText(), TNoRMCari.getText(), TPasienCari.getText(), "ranap");
+                dlgki.setVisible(true);
+                this.setCursor(Cursor.getDefaultCursor());
+            }else{
+                JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
+                tbKamIn.requestFocus();
+            }
+        }
+    }//GEN-LAST:event_MnBerkasKlaimActionPerformed
+    
     private void MnBarcode2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnBarcode2ActionPerformed
         if(TPasien.getText().trim().equals("")){
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
@@ -20675,6 +20731,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
     private javax.swing.JMenu MnObservasi;
     private javax.swing.JMenuItem MnOperasi;
     private javax.swing.JMenuItem MnPCare;
+    private javax.swing.JMenuItem MnBerkasKlaim;
     private javax.swing.JMenuItem MnPemantauanEWSNeonatus;
     private javax.swing.JMenuItem MnPemantauanMEOWS;
     private javax.swing.JMenu MnPemantauanPEWS;
@@ -20951,6 +21008,13 @@ public class DlgKamarInap extends javax.swing.JDialog {
     private widget.Button PilihKamar;
     private widget.Button SimpanKamar;
     private widget.Button CloseKamar;
+    private javax.swing.JDialog WindowGantiKelas;
+    private widget.InternalFrame frameGantiKelas;
+    private widget.TextBox NoRawatGantiKelas;
+    private widget.TextBox NamaGantiKelas;
+    private widget.Button SimpanGantiKelas;
+    private widget.Button CloseGantiKelas;
+    private widget.ComboBox cmbGantiKelas;
     // End of variables declaration//GEN-END:variables
     private javax.swing.JMenuItem MnSkorBromagePascaAnestesi,MnPenilaianPreInduksi,MnHasilPemeriksaanUSGUrologi,MnHasilPemeriksaanUSGGynecologi,MnHasilPemeriksaanEKG,MnBelumTerbitSEP,MnSudahTerbitSEP,MnHasilPemeriksaanUSGNeonatus,MnHasilEndoskopiFaringLaring,
                                   MnHasilEndoskopiHidung,MnHasilEndoskopiTelinga,MnPenilaianAwalKeperawatanRanapNeonatus,MnPenilaianPasienImunitasRendah,MnCatatanKeseimbanganCairan,MnCatatanObservasiCHBP,MnCatatanObservasiInduksiPersalinan,MnPermintaanKonsultasiMedik,
@@ -21426,6 +21490,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
         ppPasienCorona.setEnabled(akses.getpasien_corona());
         ppPerawatanCorona.setEnabled(akses.getpasien_corona());
         MnPCare.setEnabled(akses.getbridging_pcare_daftar()); 
+        MnBerkasKlaim.setEnabled(akses.getbpjs_sep()); 
         ppMonitoringAsuhanGizi.setEnabled(akses.getmonitoring_asuhan_gizi()); 
         MnHemodialisa.setEnabled(akses.gethemodialisa()); 
         MnPenjualan1.setEnabled(akses.getpenjualan_obat()); 
@@ -22617,6 +22682,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
         MenuBPJS.add(ppPerawatanCorona);
         MenuBPJS.add(MnTeridentifikasiTB);
         MenuBPJS.add(MnPCare);
+        MenuBPJS.add(MnBerkasKlaim);
         
         MnPenilaianLain.add(MnPenilaianTambahanGeriatri);
         MnPenilaianLain.add(MnPenilaianTambahanBunuhDiri);
@@ -22759,6 +22825,64 @@ public class DlgKamarInap extends javax.swing.JDialog {
         WindowGantiKamar.getContentPane().add(frameGantiKamar, java.awt.BorderLayout.CENTER);
     }
     
+    private void initGantiKelas() {
+        WindowGantiKelas = new javax.swing.JDialog();
+        frameGantiKelas = new widget.InternalFrame();
+        NoRawatGantiKelas = new widget.TextBox();
+        NamaGantiKelas = new widget.TextBox();
+        SimpanGantiKelas = new widget.Button();
+        CloseGantiKelas = new widget.Button();
+        cmbGantiKelas = new widget.ComboBox();
+        
+        WindowGantiKelas.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        WindowGantiKelas.setName("WindowGantiKelas");
+        WindowGantiKelas.setUndecorated(true);
+        WindowGantiKelas.setResizable(false);
+        WindowGantiKelas.setSize(650,60);
+        
+        frameGantiKelas.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Ganti Kelas Kamar ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        frameGantiKelas.setName("frameGantiKamar");
+        frameGantiKelas.setPreferredSize(new java.awt.Dimension(40, 60));
+        frameGantiKelas.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 5, 8));
+        
+        NoRawatGantiKelas.setEditable(false);
+        NoRawatGantiKelas.setHighlighter(null);
+        NoRawatGantiKelas.setName("NoRawatGantiKelas");
+        NoRawatGantiKelas.setPreferredSize(new java.awt.Dimension(130, 24));
+        frameGantiKelas.add(NoRawatGantiKelas);
+        
+        NamaGantiKelas.setEditable(false);
+        NamaGantiKelas.setHighlighter(null);
+        NamaGantiKelas.setName("NamaGantiKelas");
+        NamaGantiKelas.setPreferredSize(new java.awt.Dimension(210, 24));
+        frameGantiKelas.add(NamaGantiKelas);
+        
+        cmbGantiKelas.setModel(new javax.swing.DefaultComboBoxModel(new String[] {"Kelas 3", "Kelas 2", "Kelas 1", "VIP"}));
+        cmbGantiKelas.setName("cmbGantiKelas");
+        cmbGantiKelas.setPreferredSize(new java.awt.Dimension(100, 24));
+        frameGantiKelas.add(cmbGantiKelas);
+        
+        SimpanGantiKelas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png")));
+        SimpanGantiKelas.setName("SimpanGantiKelas");
+        SimpanGantiKelas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                SimpanGantiKelasActionPerformed(evt);
+            }
+        });
+        frameGantiKelas.add(SimpanGantiKelas);
+        
+        CloseGantiKelas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png")));
+        CloseGantiKelas.setName("CloseGantiKelas");
+        CloseGantiKelas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                CloseGantiKelasActionPerformed(evt);
+            }
+        });
+        frameGantiKelas.add(CloseGantiKelas);
+        
+        WindowGantiKelas.getContentPane().add(frameGantiKelas, java.awt.BorderLayout.CENTER);
+    }
+    
     private void SimpanKamarActionPerformed(java.awt.event.ActionEvent evt) {
         if (KodeKamar.getText().trim().isBlank()) {
             return;
@@ -22842,5 +22966,28 @@ public class DlgKamarInap extends javax.swing.JDialog {
         NamaKamar.setText("");
         TarifKamar.setText("");
         WindowGantiKamar.dispose();
+    }
+    
+    private void SimpanGantiKelasActionPerformed(java.awt.event.ActionEvent evt) {
+        if (NoRawatGantiKelas.getText().trim().isBlank()) {
+            return;
+        }
+
+        if (Sequel.mengedittf(
+                "kamar_inap_kelas",
+                "no_rawat=?",
+                "kelas = ?", 2, new String[]{
+                    cmbGantiKelas.getSelectedItem().toString(),
+                    NoRawatGantiKelas.getText()
+                })) {
+            tbKamIn.setValueAt(cmbGantiKelas.getSelectedItem().toString(), tbKamIn.getSelectedRow(), 8);
+            CloseGantiKelasActionPerformed(null);
+        }
+    }
+    
+    private void CloseGantiKelasActionPerformed(java.awt.event.ActionEvent evt) {
+        NoRawatGantiKelas.setText("");
+        NamaGantiKelas.setText("");
+        WindowGantiKelas.dispose();
     }
 }

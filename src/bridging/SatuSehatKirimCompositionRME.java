@@ -38,6 +38,7 @@ import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
+import org.springframework.web.client.HttpStatusCodeException;
 
 /**
  *
@@ -880,8 +881,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         tbIGDPrimer.setValueAt(false,i,0);
                                     }
                                 }
-                            }catch(Exception e){
-                                System.out.println("Notifikasi Cara Masuk IGD : "+e);
+                            } catch (HttpStatusCodeException e) {
+                                System.out.println("Notifikasi Cara Masuk IGD (HTTP " + e.getStatusCode().value() + ") : " + e.getMessage());
+                                System.out.println("Error Response JSON : " + e.getResponseBodyAsString());
+                            } catch (Exception e) {
+                                System.out.println("Notifikasi Cara Masuk IGD : " + e);
                             }
                         }
                         
@@ -944,9 +948,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         tbIGDPrimer.setValueAt(false,i,0);
                                     }
                                 }
-                            }catch(Exception e){
-                                System.out.println("Notifikasi Alat Transportasi : "+e);
-                            } 
+                            } catch (HttpStatusCodeException e) {
+                                System.out.println("Notifikasi Alat Transportasi (HTTP " + e.getStatusCode().value() + ") : " + e.getMessage());
+                                System.out.println("Error Response JSON : " + e.getResponseBodyAsString());
+                            } catch (Exception e) {
+                                System.out.println("Notifikasi Alat Transportasi : " + e);
+                            }
                         }
                         
                         //Alasan Kedatangan
@@ -1008,9 +1015,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         tbIGDPrimer.setValueAt(false,i,0);
                                     }
                                 }
-                            }catch(Exception e){
-                                System.out.println("Notifikasi Alasan Kedatangan : "+e);
-                            } 
+                            } catch (HttpStatusCodeException e) {
+                                System.out.println("Notifikasi Alasan Kedatangan (HTTP " + e.getStatusCode().value() + ") : " + e.getMessage());
+                                System.out.println("Error Response JSON : " + e.getResponseBodyAsString());
+                            } catch (Exception e) {
+                                System.out.println("Notifikasi Alasan Kedatangan : " + e);
+                            }
                         }
                         
                         //Macam Kasus
@@ -1072,9 +1082,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         tbIGDPrimer.setValueAt(false,i,0);
                                     }
                                 }
-                            }catch(Exception e){
-                                System.out.println("Notifikasi Macam Kasus : "+e);
-                            } 
+                            } catch (HttpStatusCodeException e) {
+                                System.out.println("Notifikasi Macam Kasus (HTTP " + e.getStatusCode().value() + ") : " + e.getMessage());
+                                System.out.println("Error Response JSON : " + e.getResponseBodyAsString());
+                            } catch (Exception e) {
+                                System.out.println("Notifikasi Macam Kasus : " + e);
+                            }
                         }
                         
                         //Tekanan Darah
@@ -1188,8 +1201,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         tbIGDPrimer.setValueAt(false,i,0);
                                     }
                                 }
-                            }catch(Exception e){
-                                System.out.println("Notifikasi Tekanan Darah : "+e);
+                            } catch (HttpStatusCodeException e) {
+                                System.out.println("Notifikasi Tekanan Darah (HTTP " + e.getStatusCode().value() + ") : " + e.getMessage());
+                                System.out.println("Error Response JSON : " + e.getResponseBodyAsString());
+                            } catch (Exception e) {
+                                System.out.println("Notifikasi Tekanan Darah : " + e);
                             }
                         }
                         
@@ -1257,8 +1273,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         tbIGDPrimer.setValueAt(false,i,0);
                                     }
                                 }
-                            }catch(Exception e){
-                                System.out.println("Notifikasi Nadi : "+e);
+                            } catch (HttpStatusCodeException e) {
+                                System.out.println("Notifikasi Nadi (HTTP " + e.getStatusCode().value() + ") : " + e.getMessage());
+                                System.out.println("Error Response JSON : " + e.getResponseBodyAsString());
+                            } catch (Exception e) {
+                                System.out.println("Notifikasi Nadi : " + e);
                             }
                         }
                         
@@ -1326,8 +1345,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         tbIGDPrimer.setValueAt(false,i,0);
                                     }
                                 }
-                            }catch(Exception e){
-                                System.out.println("Notifikasi Respirasi : "+e);
+                            } catch (HttpStatusCodeException e) {
+                                System.out.println("Notifikasi Respirasi (HTTP " + e.getStatusCode().value() + ") : " + e.getMessage());
+                                System.out.println("Error Response JSON : " + e.getResponseBodyAsString());
+                            } catch (Exception e) {
+                                System.out.println("Notifikasi Respirasi : " + e);
                             }
                         }
                         
@@ -1395,8 +1417,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         tbIGDPrimer.setValueAt(false,i,0);
                                     }
                                 }
-                            }catch(Exception e){
-                                System.out.println("Notifikasi Suhu Tubuh : "+e);
+                            } catch (HttpStatusCodeException e) {
+                                System.out.println("Notifikasi Suhu Tubuh (HTTP " + e.getStatusCode().value() + ") : " + e.getMessage());
+                                System.out.println("Error Response JSON : " + e.getResponseBodyAsString());
+                            } catch (Exception e) {
+                                System.out.println("Notifikasi Suhu Tubuh : " + e);
                             }
                         }
                         
@@ -1464,8 +1489,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         tbIGDPrimer.setValueAt(false,i,0);
                                     }
                                 }
-                            }catch(Exception e){
-                                System.out.println("Notifikasi Saturasi O²(%) : "+e);
+                            } catch (HttpStatusCodeException e) {
+                                System.out.println("Notifikasi Saturasi O²(%) (HTTP " + e.getStatusCode().value() + ") : " + e.getMessage());
+                                System.out.println("Error Response JSON : " + e.getResponseBodyAsString());
+                            } catch (Exception e) {
+                                System.out.println("Notifikasi Saturasi O²(%) : " + e);
                             }
                         }
                         
@@ -1528,8 +1556,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         tbIGDPrimer.setValueAt(false,i,0);
                                     }
                                 }
-                            }catch(Exception e){
-                                System.out.println("Notifikasi Nyeri : "+e);
+                            } catch (HttpStatusCodeException e) {
+                                System.out.println("Notifikasi Nyeri (HTTP " + e.getStatusCode().value() + ") : " + e.getMessage());
+                                System.out.println("Error Response JSON : " + e.getResponseBodyAsString());
+                            } catch (Exception e) {
+                                System.out.println("Notifikasi Nyeri : " + e);
                             }
                         }
                         
@@ -1592,8 +1623,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         tbIGDPrimer.setValueAt(false,i,0);
                                     }
                                 }
-                            }catch(Exception e){
-                                System.out.println("Notifikasi Keluhan Utama : "+e);
+                            } catch (HttpStatusCodeException e) {
+                                System.out.println("Notifikasi Keluhan Utama (HTTP " + e.getStatusCode().value() + ") : " + e.getMessage());
+                                System.out.println("Error Response JSON : " + e.getResponseBodyAsString());
+                            } catch (Exception e) {
+                                System.out.println("Notifikasi Keluhan Utama : " + e);
                             }
                         }
                         
@@ -1656,8 +1690,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         tbIGDPrimer.setValueAt(false,i,0);
                                     }
                                 }
-                            }catch(Exception e){
-                                System.out.println("Notifikasi Kebutuhan Khusus : "+e);
+                            } catch (HttpStatusCodeException e) {
+                                System.out.println("Notifikasi Kebutuhan Khusus (HTTP " + e.getStatusCode().value() + ") : " + e.getMessage());
+                                System.out.println("Error Response JSON : " + e.getResponseBodyAsString());
+                            } catch (Exception e) {
+                                System.out.println("Notifikasi Kebutuhan Khusus : " + e);
                             }
                         }
                         
@@ -1720,8 +1757,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         tbIGDPrimer.setValueAt(false,i,0);
                                     }
                                 }
-                            }catch(Exception e){
-                                System.out.println("Notifikasi Catatan : "+e);
+                            } catch (HttpStatusCodeException e) {
+                                System.out.println("Notifikasi Catatan (HTTP " + e.getStatusCode().value() + ") : " + e.getMessage());
+                                System.out.println("Error Response JSON : " + e.getResponseBodyAsString());
+                            } catch (Exception e) {
+                                System.out.println("Notifikasi Catatan : " + e);
                             }
                         }
                         
@@ -1776,8 +1816,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         tbIGDPrimer.setValueAt(false,i,0);
                                     }
                                 }
-                            }catch(Exception e){
-                                System.out.println("Notifikasi Keputusan : "+e);
+                            } catch (HttpStatusCodeException e) {
+                                System.out.println("Notifikasi Keputusan (HTTP " + e.getStatusCode().value() + ") : " + e.getMessage());
+                                System.out.println("Error Response JSON : " + e.getResponseBodyAsString());
+                            } catch (Exception e) {
+                                System.out.println("Notifikasi Keputusan : " + e);
                             }
                         }
                     } catch (Exception e) {

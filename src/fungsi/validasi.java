@@ -51,8 +51,28 @@ import widget.Button;
 import widget.ComboBox;
 import widget.Tanggal;
 import widget.TextArea;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.InputStream;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
+import org.apache.pdfbox.multipdf.PDFMergerUtility;
+import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.pdmodel.PDPage;
+import org.apache.pdfbox.pdmodel.PDPageContentStream;
+import org.apache.pdfbox.pdmodel.common.PDRectangle;
+import org.apache.pdfbox.pdmodel.graphics.image.PDImageXObject;
 import widget.TextBox;
 /**
  *
@@ -696,6 +716,50 @@ public final class validasi {
     }
     
     @SuppressWarnings("empty-statement")
+    public void MyReportPDF(String reportName,String reportDirName,String judul,Map parameters, String targetDir, String filename){
+        Properties systemProp = System.getProperties();
+
+        // Ambil current dir
+        String currentDir = systemProp.getProperty("user.dir");
+
+        File dir = new File(currentDir);
+
+        File fileRpt;
+        String fullPath = "";
+        if (dir.isDirectory()) {
+            String[] isiDir = dir.list();
+            for (String iDir : isiDir) {
+                fileRpt = new File(currentDir + File.separatorChar + iDir + File.separatorChar + reportDirName + File.separatorChar + reportName);
+                if (fileRpt.isFile()) { // Cek apakah file RptMaster.jasper ada
+                    fullPath = fileRpt.toString();
+                    System.out.println("Found Report File at : " + fullPath);
+                } // end if
+            } // end for i
+        } // end if
+
+        try {
+            try (Statement stm = connect.createStatement()) {
+                try {
+                    File fdir = new File("./" + targetDir);
+                    if (!fdir.exists()) {
+                        fdir.mkdirs();
+                    }
+                    File f = new File(fdir, filename + ".pdf"); 
+                    String namafile="./"+reportDirName+"/"+reportName;
+                    JasperPrint jasperPrint = JasperFillManager.fillReport(namafile, parameters, connect);
+                    JasperExportManager.exportReportToPdfFile(jasperPrint, f.getAbsolutePath());
+                    //Desktop.getDesktop().open(f);
+                } catch (Exception rptexcpt) {
+                    System.out.println("Report Can't view because : " + rptexcpt);
+                    JOptionPane.showMessageDialog(null,"Report Can't view because : "+ rptexcpt);
+                }
+            }
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+    
+    @SuppressWarnings("empty-statement")
     public void MyReportPDF2(String reportName,String reportDirName,String judul,Map parameters){
         Properties systemProp = System.getProperties();
 
@@ -875,6 +939,60 @@ public final class validasi {
                 JasperPrint jasperPrint = JasperFillManager.fillReport(namafile, parameters,rsdt);
                 JasperExportManager.exportReportToPdfFile(jasperPrint, f.getAbsolutePath());
                 Desktop.getDesktop().open(f);
+            } catch (Exception rptexcpt) {
+                System.out.println("Report Can't view because : " + rptexcpt);
+                JOptionPane.showMessageDialog(null,"Report Can't view because : "+ rptexcpt);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+    
+    public void MyReportqrypdf(String reportName,String reportDirName,String judul,String qry,Map parameters, String targetDir, String filename){
+        Properties systemProp = System.getProperties();
+
+        // Ambil current dir
+        String currentDir = systemProp.getProperty("user.dir");
+
+        File dir = new File(currentDir);
+
+        File fileRpt;
+        String fullPath = "";
+        if (dir.isDirectory()) {
+            String[] isiDir = dir.list();
+            for (String iDir : isiDir) {
+                fileRpt = new File(currentDir + File.separatorChar + iDir + File.separatorChar + reportDirName + File.separatorChar + reportName);
+                if (fileRpt.isFile()) { // Cek apakah file RptMaster.jrxml ada
+                    fullPath = fileRpt.toString();
+                    System.out.println("Found Report File at : " + fullPath);
+                } // end if
+            } // end for i
+        } // end if
+
+        try {
+            ps=connect.prepareStatement(qry);
+            try {
+                String namafile="./"+reportDirName+"/"+reportName;
+                
+                File fdir = new File("./" + targetDir);
+                if (!fdir.exists()) {
+                    fdir.mkdirs();
+                }
+                File f = new File(fdir, filename + ".pdf"); 
+                
+                
+                rs=ps.executeQuery();
+                JRResultSetDataSource rsdt = new JRResultSetDataSource(rs);
+                JasperPrint jasperPrint = JasperFillManager.fillReport(namafile, parameters,rsdt);
+                JasperExportManager.exportReportToPdfFile(jasperPrint, f.getAbsolutePath());
+                //Desktop.getDesktop().open(f);
             } catch (Exception rptexcpt) {
                 System.out.println("Report Can't view because : " + rptexcpt);
                 JOptionPane.showMessageDialog(null,"Report Can't view because : "+ rptexcpt);
@@ -1591,4 +1709,217 @@ public final class validasi {
     public static int milliToDay(long milli) {
         return (int) ((double) milli / (1000 * 24 * 60 * 60));
     }
+    
+    public String getTanggal() {
+        return LocalDate.now().toString();
+    }
+    
+    public String getJam() {
+        return LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
+    }
+    
+    public void mergePDFsByPrefixAndDelete(String sep, String outputDirectory) throws Exception {
+        // 1. Tentukan dan buat folder tujuan jika belum ada
+        File outputFolder = new File("./"+outputDirectory);
+        if (!outputFolder.exists()) {
+            if (outputFolder.mkdirs()) {
+                System.out.println("Folder tujuan berhasil dibuat: " + outputDirectory);
+            } else {
+                throw new Exception("Gagal membuat folder tujuan: " + outputDirectory);
+            }
+        }
+
+        // Tentukan path file output gabungan
+        String outputPath = outputFolder.getAbsolutePath() + File.separator + sep + ".pdf";
+
+        PDFMergerUtility pdfMerger = new PDFMergerUtility();
+        Path tempDir = Paths.get("./bpjs/temp");
+
+        // 2. Pastikan direktori temp ada
+        if (!Files.exists(tempDir) || !Files.isDirectory(tempDir)) {
+            throw new IOException("Direktori temp tidak ditemukan: " + tempDir.toAbsolutePath());
+        }
+
+        // 3. Cari dan filter file PDF yang berawalan sep_ di dalam ./bpjs/temp
+        List<File> matchingFiles = Files.list(tempDir)
+                .filter(path -> {
+                    String fileName = path.getFileName().toString();
+                    return fileName.startsWith(sep + "_") && fileName.toLowerCase().endsWith(".pdf");
+                })
+                .sorted(Comparator.comparing(path -> {
+                    try {
+                        // Mengambil waktu modifikasi file
+                        return Files.getLastModifiedTime(path);
+                    } catch (IOException e) {
+                        // Fallback jika gagal membaca waktu (mengembalikan waktu epoch 0)
+                        return java.nio.file.attribute.FileTime.fromMillis(0);
+                    }
+                }))
+                .map(Path::toFile)
+                .collect(Collectors.toList());
+
+        if (matchingFiles.isEmpty()) {
+            System.out.println("Tidak ada file PDF yang ditemukan dengan awalan: " + sep);
+            return;
+        }
+
+        // 4. Tambahkan file-file sumber ke pdfMerger
+        for (File item : matchingFiles) {
+            pdfMerger.addSource(item);
+        }
+
+        // Set file output dan jalankan proses penggabungan
+        pdfMerger.setDestinationFileName(outputPath);
+        pdfMerger.mergeDocuments(null);
+
+        System.out.println("File PDF berhasil digabungkan menjadi: " + outputPath);
+
+        // 5. Hapus file-file sementara satu per satu dengan try-catch aman
+        for (File fileItem : matchingFiles) {
+            try {
+                Files.delete(fileItem.toPath());
+                System.out.println("File sementara dihapus: " + fileItem.getName());
+            } catch (IOException e) {
+                System.err.println("Gagal menghapus file: " + fileItem.getName() + " - " + e.getMessage());
+            }
+        }
+        
+        displayPdfWithViewer(outputPath);
+    }
+    
+    public void displayPdfWithViewer(String pdfPath) {
+        try {
+            File filename = new File(pdfPath);
+            if (Desktop.isDesktopSupported()) {
+                Desktop.getDesktop().open(filename); // Membuka dengan aplikasi default PDF
+            } else {
+                System.out.println("Desktop API tidak didukung untuk menampilkan PDF.");
+            }
+        } catch (Exception e) {
+            System.out.println("Tidak dapat membuka file PDF: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+    
+    public File convertImageUrlsToPDF(List<String> imageUrls, String outputDirectory, String outputFileName) throws Exception {
+        File outputFolder = new File("./" + outputDirectory);
+        File outputFile = new File(outputFolder, outputFileName + ".pdf");
+        File result = buildMergedPdfFromUrls(imageUrls, outputFile);
+        System.out.println("File PDF berhasil disimpan di: " + result.getAbsolutePath());
+        return result;
+    }
+    
+    public File createTemporaryPdfFromUrls(List<String> imageUrls, String prefixName) throws Exception {
+        Path tempPdfPath = Files.createTempFile(prefixName + "_", "_berkas.pdf");
+        File tempFile = tempPdfPath.toFile();
+        tempFile.deleteOnExit();
+
+        File result = buildMergedPdfFromUrls(imageUrls, tempFile);
+        System.out.println("File PDF temporary dibuat di: " + result.getAbsolutePath());
+        return result;
+    }
+    
+    public void mergePdfFilesIntoSingle(List<File> pdfFiles, String outputDirectory, String finalFileName) throws Exception {
+        if (pdfFiles == null || pdfFiles.isEmpty()) {
+            System.out.println("Tidak ada file PDF yang untuk digabungkan.");
+            return;
+        }
+
+        // 1. Buat folder tujuan jika belum ada (misal: bpjs/temp)
+        Path targetDir = Paths.get(outputDirectory);
+        if (!Files.exists(targetDir)) {
+            Files.createDirectories(targetDir);
+        }
+
+        String outputPath = targetDir.resolve(finalFileName + ".pdf").toString();
+
+        PDFMergerUtility pdfMerger = new PDFMergerUtility();
+        for (File pdfFile : pdfFiles) {
+            if (pdfFile.exists()) {
+                pdfMerger.addSource(pdfFile);
+            }
+        }
+
+        pdfMerger.setDestinationFileName(outputPath);
+        pdfMerger.mergeDocuments(null);
+        System.out.println("Berhasil menggabungkan semua PDF menjadi 1 file di: " + outputPath);
+
+        // (Opsional) Hapus file-file pecahan kecil sebelumnya agar bersih dari direktori temp sementara
+        for (File pdfFile : pdfFiles) {
+            try {
+                Files.deleteIfExists(pdfFile.toPath());
+            } catch (Exception e) {
+                System.err.println("Gagal menghapus pecahan file temp: " + pdfFile.getName());
+            }
+        }
+    }
+    
+    public File buildMergedPdfFromUrls(List<String> fileUrls, File targetFile) throws Exception {
+        if (fileUrls == null || fileUrls.isEmpty()) {
+            throw new IllegalArgumentException("Daftar URL berkas kosong.");
+        }
+
+        if (targetFile.getParentFile() != null && !targetFile.getParentFile().exists()) {
+            if (!targetFile.getParentFile().mkdirs()) {
+                throw new Exception("Gagal membuat folder tujuan: " + targetFile.getParentFile().getAbsolutePath());
+            }
+        }
+
+        try ( PDDocument mergedDoc = new PDDocument()) {
+            for (String fileUrl : fileUrls) {
+                try {
+                    byte[] fileBytes = downloadBytes(fileUrl);
+
+                    if (isPdf(fileUrl, fileBytes)) {
+                        try ( PDDocument sourcePdf = PDDocument.load(fileBytes)) { // PDFBox 2.x: PDDocument.load(fileBytes)
+                            for (PDPage page : sourcePdf.getPages()) {
+                                mergedDoc.importPage(page);
+                            }
+                        }
+                        System.out.println("Berhasil menggabungkan PDF dari URL: " + fileUrl);
+                    } else {
+                        PDImageXObject pdImage = PDImageXObject.createFromByteArray(mergedDoc, fileBytes, "img");
+                        PDRectangle pageSize = new PDRectangle(pdImage.getWidth(), pdImage.getHeight());
+                        PDPage page = new PDPage(pageSize);
+                        mergedDoc.addPage(page);
+
+                        try ( PDPageContentStream contentStream = new PDPageContentStream(mergedDoc, page)) {
+                            contentStream.drawImage(pdImage, 0, 0, pdImage.getWidth(), pdImage.getHeight());
+                        }
+                        System.out.println("Berhasil menyertakan gambar dari URL: " + fileUrl);
+                    }
+                } catch (Exception e) {
+                    System.err.println("Gagal memproses berkas dari URL (" + fileUrl + "): " + e.getMessage());
+                }
+            }
+
+            mergedDoc.save(targetFile);
+        }
+
+        return targetFile;
+    }
+    
+    private byte[] downloadBytes(String fileUrl) throws Exception {
+        try ( InputStream in = new URL(fileUrl).openStream();  ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            byte[] buffer = new byte[8192];
+            int bytesRead;
+            while ((bytesRead = in.read(buffer)) != -1) {
+                out.write(buffer, 0, bytesRead);
+            }
+            return out.toByteArray();
+        }
+    }
+
+    private boolean isPdf(String fileUrl, byte[] data) {
+        String cleanUrl = fileUrl.split("\\?")[0].toLowerCase(Locale.ROOT);
+        if (cleanUrl.endsWith(".pdf")) {
+            return true;
+        }
+        if (data != null && data.length >= 4) {
+            String header = new String(data, 0, 4, StandardCharsets.US_ASCII);
+            return "%PDF".equals(header);
+        }
+        return false;
+    }
 }
+

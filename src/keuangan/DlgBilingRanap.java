@@ -54,6 +54,9 @@ import inventory.DlgResepPulang;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.ThreadLocalRandom;
 import javax.swing.event.DocumentEvent;
 import simrskhanza.DlgCariCaraBayar;
 import simrskhanza.DlgCariPeriksaLabMB;
@@ -4997,15 +5000,29 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     pssudahmasuk.setString(1,TNoRw.getText());
                     rsreg=pssudahmasuk.executeQuery();
                     while(rsreg.next()){
-                        if(!rsreg.getString("status").equals("Tagihan")){
-                            tabModeRwJlDr.addRow(new Object[]{true,rsreg.getString("no"),
-                                           rsreg.getString("nm_perawatan"),
-                                           rsreg.getString("pemisah"),
-                                           rsreg.getObject("satu"),
-                                           rsreg.getObject("dua"),
-                                           rsreg.getObject("tiga"),
-                                           rsreg.getObject("empat"),
-                                           rsreg.getString("status")});  
+                        if(!rsreg.getString("status").equals("Tagihan")) {
+                            String no = rsreg.getString("no");
+                            String statusItem = rsreg.getString("status");
+                            String namaPerawatan = rsreg.getString("nm_perawatan");
+
+                            boolean checked = true;
+                            if ("Obat".equals(statusItem)) {
+                                if ("PPN Obat".equals(namaPerawatan) || !no.trim().isEmpty()) {
+                                    checked = true;
+                                } else {
+                                    checked = "Yes".equals(pengaturanbillingranap.getCentangObatRanap());
+                                }
+                            }
+                            tabModeRwJlDr.addRow(new Object[]{
+                                checked,
+                                rsreg.getString("no"),
+                                rsreg.getString("nm_perawatan"),
+                                rsreg.getString("pemisah"),
+                                rsreg.getObject("satu"),
+                                rsreg.getObject("dua"),
+                                rsreg.getObject("tiga"),
+                                rsreg.getObject("empat"),
+                                rsreg.getString("status")});
                         }
                     }
                 } catch (Exception e) {
@@ -7703,5 +7720,165 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             System.out.println("Notifikasi : "+ex);            
             JOptionPane.showMessageDialog(null,"Maaf, gagal menyimpan data. Data yang sama dimasukkan sebelumnya...!");
         }
+    }
+    
+    public void exportNotaRanap(String type, String filename) {
+        i=Sequel.cariInteger("select count(billing.no_rawat) from billing where billing.no_rawat=?",TNoRw.getText());
+        if(TNoRw.getText().trim().equals("")||TNoRM.getText().trim().equals("")||TPasien.getText().trim().equals("")){
+            Valid.textKosong(TNoRw,"Pasien");
+            return;
+        }
+        
+        if(tbBilling.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            return;
+        }
+        
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        
+        String finger = "";
+        String[] daftar = {"1554", "1539", "1562", "1563"};
+        String kodepetugas = daftar[ThreadLocalRandom.current().nextInt(daftar.length)];
+        
+        try {
+            Sequel.queryu2("delete from temporary_bayar_ranap");
+            for (i = 0; i < tbBilling.getRowCount(); i++) {
+                if (tbBilling.getValueAt(i, 0).toString().equals("true")) {
+                    biaya = "";
+                    try {
+                        biaya = Valid.SetAngka(Double.parseDouble(tbBilling.getValueAt(i, 4).toString()));
+                    } catch (Exception e) {
+                        biaya = "";
+                    }
+                    tambahan = "";
+                    try {
+                        tambahan = Valid.SetAngka(Double.parseDouble(tbBilling.getValueAt(i, 6).toString()));
+                    } catch (Exception e) {
+                        tambahan = "";
+                    }
+                    totals = "";
+                    try {
+                        totals = Valid.SetAngka(Double.parseDouble(tbBilling.getValueAt(i, 7).toString()));
+                    } catch (Exception e) {
+                        totals = "";
+                    }
+                    pstemporary = koneksi.prepareStatement(sqlpstemporary);
+                    try {
+                        pstemporary.setString(1, i + "");
+                        pstemporary.setString(2, tbBilling.getValueAt(i, 1).toString().replaceAll("'", "`"));
+                        pstemporary.setString(3, tbBilling.getValueAt(i, 2).toString().replaceAll("'", "`"));
+                        pstemporary.setString(4, tbBilling.getValueAt(i, 3).toString().replaceAll("'", "`"));
+                        pstemporary.setString(5, biaya);
+                        try {
+                            pstemporary.setString(6, tbBilling.getValueAt(i, 5).toString().replaceAll("'", "`"));
+                        } catch (Exception e) {
+                            pstemporary.setString(6, "");
+                        }
+                        pstemporary.setString(7, tambahan);
+                        pstemporary.setString(8, totals);
+                        try {
+                            pstemporary.setString(9, tbBilling.getValueAt(i, 8).toString().replaceAll("'", "`"));
+                        } catch (Exception e) {
+                            pstemporary.setString(9, "");
+                        }
+                        pstemporary.executeUpdate();
+                    } catch (Exception e) {
+                        System.out.println("Notifikasi : " + e);
+                    } finally {
+                        if (pstemporary != null) {
+                            pstemporary.close();
+                        }
+                    }
+                }
+            }
+
+            if (ChkPiutang.isSelected() == false) {
+                i++;
+                Sequel.menyimpan("temporary_bayar_ranap", "'" + i + "','','','','','','','','Tagihan','','','','','','','','',''", "Rekap Harian Tindakan Dokter");
+                i++;
+                Sequel.menyimpan("temporary_bayar_ranap", "'" + i + "','TOTAL TAGIHAN',':','','','','','<b>" + TtlSemua.getText() + "</b>','Tagihan','','','','','','','','',''", "Rekap Harian Tindakan Dokter");
+                i++;
+                Sequel.menyimpan("temporary_bayar_ranap", "'" + i + "','PPN',':','','','','','<b>" + Valid.SetAngka(besarppn) + "</b>','Tagihan','','','','','','','','',''", "Rekap Harian Tindakan Dokter");
+                i++;
+                Sequel.menyimpan("temporary_bayar_ranap", "'" + i + "','TAGIHAN+PPN',':','','','','','<b>" + TagihanPPn.getText() + "</b>','Tagihan','','','','','','','','',''", "Rekap Harian Tindakan Dokter");
+                i++;
+                Sequel.menyimpan("temporary_bayar_ranap", "'" + i + "','','','','','','','','Tagihan','','','','','','','','',''", "Rekap Harian Tindakan Dokter");
+                i++;
+                Sequel.menyimpan("temporary_bayar_ranap", "'" + i + "','DEPOSIT',':','','','','','<b>" + Deposit.getText() + "</b>','Tagihan','','','','','','','','',''", "Rekap Harian Tindakan Dokter");
+                i++;
+                Sequel.menyimpan("temporary_bayar_ranap", "'" + i + "','BAYAR',':','','','','','<b>" + Valid.SetAngka(bayar) + "</b>','Tagihan','','','','','','','','',''", "Rekap Harian Tindakan Dokter");
+                i++;
+                row2 = tbAkunBayar.getRowCount();
+                for (r = 0; r < row2; r++) {
+                    if (Valid.SetAngka(tbAkunBayar.getValueAt(r, 2).toString()) > 0) {
+                        Sequel.menyimpan("temporary_bayar_ranap", "'" + i + "','-  " + tbAkunBayar.getValueAt(r, 0).toString() + "',':','','','','','<b>" + Valid.SetAngka((Valid.SetAngka(tbAkunBayar.getValueAt(r, 2).toString()) + Valid.SetAngka(tbAkunBayar.getValueAt(r, 4).toString()))) + "</b>','Tagihan','','','','','','','','',''", "Rekap Harian Tindakan Dokter");
+                        i++;
+                    }
+                }
+                Sequel.menyimpan("temporary_bayar_ranap", "'" + i + "','KEMBALI',':','','','','','<b>" + TKembali.getText() + "</b>','Tagihan','','','','','','','','',''", "Rekap Harian Tindakan Dokter");
+            } else if (ChkPiutang.isSelected() == true) {
+                i++;
+                Sequel.menyimpan("temporary_bayar_ranap", "'" + i + "','','','','','','','','Tagihan','','','','','','','','',''", "Rekap Harian Tindakan Dokter");
+                i++;
+                Sequel.menyimpan("temporary_bayar_ranap", "'" + i + "','TOTAL TAGIHAN',':','','','','','<b>" + TtlSemua.getText() + "</b>','Tagihan','','','','','','','','',''", "Rekap Harian Tindakan Dokter");
+                i++;
+                Sequel.menyimpan("temporary_bayar_ranap", "'" + i + "','PPN',':','','','','','<b>" + Valid.SetAngka(besarppn) + "</b>','Tagihan','','','','','','','','',''", "Rekap Harian Tindakan Dokter");
+                i++;
+                Sequel.menyimpan("temporary_bayar_ranap", "'" + i + "','TAGIHAN + PPN',':','','','','','<b>" + TagihanPPn.getText() + "</b>','Tagihan','','','','','','','','',''", "Rekap Harian Tindakan Dokter");
+                i++;
+                Sequel.menyimpan("temporary_bayar_ranap", "'" + i + "','','','','','','','','Tagihan','','','','','','','','',''", "Rekap Harian Tindakan Dokter");
+                i++;
+                Sequel.menyimpan("temporary_bayar_ranap", "'" + i + "','DEPOSIT',':','','','','','<b>" + Deposit.getText() + "</b>','Tagihan','','','','','','','','',''", "Rekap Harian Tindakan Dokter");
+                i++;
+                Sequel.menyimpan("temporary_bayar_ranap", "'" + i + "','EKSES',':','','','','','<b>" + Valid.SetAngka(bayar) + "</b>','Tagihan','','','','','','','','',''", "Rekap Harian Tindakan Dokter");
+                i++;
+                row2 = tbAkunBayar.getRowCount();
+                for (r = 0; r < row2; r++) {
+                    if (Valid.SetAngka(tbAkunBayar.getValueAt(r, 2).toString()) > 0) {
+                        Sequel.menyimpan("temporary_bayar_ranap", "'" + i + "','-  " + tbAkunBayar.getValueAt(r, 0).toString() + "',':','','','','','<b>" + Valid.SetAngka((Valid.SetAngka(tbAkunBayar.getValueAt(r, 2).toString()) + Valid.SetAngka(tbAkunBayar.getValueAt(r, 4).toString()))) + "</b>','Tagihan','','','','','','','','',''", "Rekap Harian Tindakan Dokter");
+                        i++;
+                    }
+                }
+                Sequel.menyimpan("temporary_bayar_ranap", "'" + i + "','SISA PIUTANG',':','','','','','<b>" + Valid.SetAngka(piutang) + "</b>','Tagihan','','','','','','','','',''", "Rekap Harian Tindakan Dokter");
+                i++;
+                row2 = tabModeAkunPiutang.getRowCount();
+                for (r = 0; r < row2; r++) {
+                    if (Valid.SetAngka(tabModeAkunPiutang.getValueAt(r, 3).toString()) > 0) {
+                        Sequel.menyimpan("temporary_bayar_ranap", "'" + i + "','-  " + tabModeAkunPiutang.getValueAt(r, 0).toString() + "',':','','','','','<b>" + Valid.SetAngka(Valid.SetAngka(tabModeAkunPiutang.getValueAt(r, 3).toString())) + "</b>','Tagihan','','','','','','','','',''", "Rekap Harian Tindakan Dokter");
+                        i++;
+                    }
+                }
+            }
+
+            i = 0;
+            
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars", akses.getnamars());
+            param.put("alamatrs", akses.getalamatrs());
+            param.put("kotars", akses.getkabupatenrs());
+            param.put("propinsirs", akses.getpropinsirs());
+            param.put("emailrs", akses.getemailrs());
+            param.put("kontakrs", akses.getkontakrs());
+            param.put("tanggal", Valid.SetTgl(DTPTgl.getSelectedItem() + ""));
+            param.put("penanggung", Sequel.cariIsi("select penjab.png_jawab from penjab where penjab.kd_pj=?", Sequel.cariIsi("select reg_periksa.kd_pj from reg_periksa where reg_periksa.no_rawat=?", TNoRw.getText())));
+            param.put("propinsirs", akses.getpropinsirs());
+            param.put("norawat", TNoRw.getText());
+            param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+            String namaPetugas = Sequel.cariIsi("select petugas.nama from petugas where petugas.nip=?", kodepetugas);
+            param.put("petugas", namaPetugas);
+            finger = Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?", kodepetugas);
+            param.put("finger", "Dikeluarkan di " + akses.getnamars() + ", Kabupaten/Kota " + akses.getkabupatenrs() + "\nDitandatangani secara elektronik oleh " + namaPetugas + "\nID " + (finger.equals("") ? kodepetugas : finger) + "\n" + Valid.SetTgl(DTPTgl.getSelectedItem() + ""));
+            if (type.equals("view")) {
+                Valid.MyReportqry("rptBillingRanap.jasper", "report", "::[ Nota Billing Rawat Jalan ]::", "select * from temporary_bayar_ranap order by temporary_bayar_ranap.no asc", param);
+            }
+            if (type.equals("download")) {
+                Valid.MyReportqrypdf("rptBillingRanap.jasper", "report", "::[ Nota Billing Rawat Jalan ]::", "select * from temporary_bayar_ranap order by temporary_bayar_ranap.no asc", param, "bpjs/temp", filename);
+            }
+        } catch (Exception ex) {
+            System.out.println(ex);
+        }
+        
+        this.setCursor(Cursor.getDefaultCursor());
+        this.dispose();
     }
 }

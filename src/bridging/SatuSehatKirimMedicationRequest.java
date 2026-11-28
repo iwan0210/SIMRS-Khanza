@@ -39,6 +39,7 @@ import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
+import org.springframework.web.client.HttpStatusCodeException;
 
 /**
  *
@@ -748,8 +749,11 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                     tbObat.setValueAt(false,i,0);
                                 }
                             }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Bridging : "+e);
+                        } catch (HttpStatusCodeException e) {
+                            System.out.println("Notifikasi Bridging (HTTP " + e.getStatusCode().value() + ") : " + e.getMessage());
+                            System.out.println("Error Response JSON : " + e.getResponseBodyAsString());
+                        } catch (Exception e) {
+                            System.out.println("Notifikasi Bridging : " + e);
                         }
                     }else if(!tbObat.getValueAt(i,27).toString().equals("")){
                         try{
@@ -855,8 +859,11 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                     tbObat.setValueAt(false,i,0);
                                 }
                             }
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Bridging : "+e);
+                        } catch (HttpStatusCodeException e) {
+                            System.out.println("Notifikasi Bridging (HTTP " + e.getStatusCode().value() + ") : " + e.getMessage());
+                            System.out.println("Error Response JSON : " + e.getResponseBodyAsString());
+                        } catch (Exception e) {
+                            System.out.println("Notifikasi Bridging : " + e);
                         }
                     }
                 } catch (Exception e) {
@@ -996,8 +1003,11 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                             json=api.getRest().exchange(link+"/MedicationRequest/"+tbObat.getValueAt(i,26).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                             tbObat.setValueAt(false,i,0);
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Bridging : "+e);
+                        } catch (HttpStatusCodeException e) {
+                            System.out.println("Notifikasi Bridging (HTTP " + e.getStatusCode().value() + ") : " + e.getMessage());
+                            System.out.println("Error Response JSON : " + e.getResponseBodyAsString());
+                        } catch (Exception e) {
+                            System.out.println("Notifikasi Bridging : " + e);
                         }
                     }else if(!tbObat.getValueAt(i,27).toString().equals("")){
                         try{
@@ -1095,8 +1105,11 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                             json=api.getRest().exchange(link+"/MedicationRequest/"+tbObat.getValueAt(i,26).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                             tbObat.setValueAt(false,i,0);
-                        }catch(Exception e){
-                            System.out.println("Notifikasi Bridging : "+e);
+                        } catch (HttpStatusCodeException e) {
+                            System.out.println("Notifikasi Bridging (HTTP " + e.getStatusCode().value() + ") : " + e.getMessage());
+                            System.out.println("Error Response JSON : " + e.getResponseBodyAsString());
+                        } catch (Exception e) {
+                            System.out.println("Notifikasi Bridging : " + e);
                         }
                     }
                 } catch (Exception e) {

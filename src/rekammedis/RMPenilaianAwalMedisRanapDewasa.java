@@ -396,6 +396,7 @@ public final class RMPenilaianAwalMedisRanapDewasa extends javax.swing.JDialog {
         jLabel105 = new widget.Label();
         rencana = new javax.swing.JComboBox<>();
         hari = new widget.TextBox();
+        BtnDataFromSOAPRalan = new javax.swing.JButton();
         internalFrame3 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -1363,7 +1364,7 @@ public final class RMPenilaianAwalMedisRanapDewasa extends javax.swing.JDialog {
         label11.setBounds(380, 40, 52, 23);
 
         TglAsuhan.setForeground(new java.awt.Color(50, 70, 50));
-        TglAsuhan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "07-08-2026 09:36:38" }));
+        TglAsuhan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "13-11-2026 15:54:45" }));
         TglAsuhan.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TglAsuhan.setName("TglAsuhan"); // NOI18N
         TglAsuhan.setOpaque(false);
@@ -1548,7 +1549,7 @@ public final class RMPenilaianAwalMedisRanapDewasa extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnDataFromPoliPD);
-        BtnDataFromPoliPD.setBounds(880, 450, 150, 50);
+        BtnDataFromPoliPD.setBounds(1050, 520, 150, 50);
 
         BtnDataFromPoliBDH.setText("Ambil dari poli Bedah");
         BtnDataFromPoliBDH.setName("BtnDataFromPoliBDH"); // NOI18N
@@ -1573,7 +1574,7 @@ public final class RMPenilaianAwalMedisRanapDewasa extends javax.swing.JDialog {
         PerawatanLnjt.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Perlu bantuan paramedis (homecare)", "Tidak Perlu Bantuan Paramedis", "Kontrol Rawat Jalan" }));
         PerawatanLnjt.setName("PerawatanLnjt"); // NOI18N
         FormInput.add(PerawatanLnjt);
-        PerawatanLnjt.setBounds(980, 900, 240, 22);
+        PerawatanLnjt.setBounds(980, 900, 240, 23);
 
         jLabel84.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel84.setText("Perawatan Lanjutan:");
@@ -1607,7 +1608,7 @@ public final class RMPenilaianAwalMedisRanapDewasa extends javax.swing.JDialog {
             }
         });
         FormInput.add(rencana);
-        rencana.setBounds(960, 870, 180, 22);
+        rencana.setBounds(960, 870, 180, 23);
 
         hari.setName("hari"); // NOI18N
         hari.setPreferredSize(new java.awt.Dimension(207, 23));
@@ -1618,6 +1619,16 @@ public final class RMPenilaianAwalMedisRanapDewasa extends javax.swing.JDialog {
         });
         FormInput.add(hari);
         hari.setBounds(1150, 870, 60, 23);
+
+        BtnDataFromSOAPRalan.setText("Ambil dari SOAP Poli");
+        BtnDataFromSOAPRalan.setName("BtnDataFromSOAPRalan"); // NOI18N
+        BtnDataFromSOAPRalan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDataFromSOAPRalanActionPerformed(evt);
+            }
+        });
+        FormInput.add(BtnDataFromSOAPRalan);
+        BtnDataFromSOAPRalan.setBounds(880, 450, 170, 50);
 
         scrollInput.setViewportView(FormInput);
 
@@ -1660,7 +1671,7 @@ public final class RMPenilaianAwalMedisRanapDewasa extends javax.swing.JDialog {
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "07-08-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "13-11-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
@@ -1674,7 +1685,7 @@ public final class RMPenilaianAwalMedisRanapDewasa extends javax.swing.JDialog {
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "07-08-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "13-11-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
@@ -1774,7 +1785,7 @@ public final class RMPenilaianAwalMedisRanapDewasa extends javax.swing.JDialog {
                 }) == false) {
                     System.out.println("Simpan SOAP dari medis inap gagal no_rawat = " + TNoRw.getText());
                     JOptionPane.showMessageDialog(null, "Maaf SOAP tidak tersimpan");
-                };
+                }
                 emptTeks();
             }
         }
@@ -2553,6 +2564,14 @@ public final class RMPenilaianAwalMedisRanapDewasa extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_formWindowOpened
 
+    private void BtnDataFromSOAPRalanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDataFromSOAPRalanActionPerformed
+        if (TNoRw.getText().trim().isEmpty()) {
+            return;
+        }
+        
+        getDataFromSOAPRalan(TNoRw.getText().trim());
+    }//GEN-LAST:event_BtnDataFromSOAPRalanActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -2580,6 +2599,7 @@ public final class RMPenilaianAwalMedisRanapDewasa extends javax.swing.JDialog {
     private javax.swing.JButton BtnDataFromIGD;
     private javax.swing.JButton BtnDataFromPoliBDH;
     private javax.swing.JButton BtnDataFromPoliPD;
+    private javax.swing.JButton BtnDataFromSOAPRalan;
     private widget.Button BtnDokter;
     private widget.Button BtnEdit;
     private javax.swing.JButton BtnFotoRontgen;
@@ -3145,6 +3165,44 @@ public final class RMPenilaianAwalMedisRanapDewasa extends javax.swing.JDialog {
                     Diagnosis.setText(rs.getString("diagnosis"));
                     Tatalaksana.setText(rs.getString("terapi"));
                     Edukasi.setText(rs.getString("edukasi"));
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : " + e);
+            } finally {
+                if (rs != null) {
+                    rs.close();
+                }
+                if (ps != null) {
+                    ps.close();
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notif : " + e);
+        }
+    }
+    
+    private void getDataFromSOAPRalan(String norwt) {
+        try {
+            ps = koneksi.prepareStatement("select * from pemeriksaan_ralan where no_rawat = ? and nip = ?");
+            try {
+                ps.setString(1, norwt);
+                ps.setString(2, KdDokter.getText());
+                rs = ps.executeQuery();
+                if (rs.next()) {
+                    
+                    KeluhanUtama.setText(rs.getString("keluhan"));
+                    KetFisik.setText(rs.getString("pemeriksaan"));
+                    Diagnosis.setText(rs.getString("penilaian"));
+                    Tatalaksana.setText(rs.getString("rtl"));
+                    Kesadaran.setSelectedItem(rs.getString("kesadaran"));
+                    GCS.setText(rs.getString("gcs"));
+                    TB.setText(rs.getString("tinggi"));
+                    BB.setText(rs.getString("berat"));
+                    TD.setText(rs.getString("tensi"));
+                    Nadi.setText(rs.getString("nadi"));
+                    RR.setText(rs.getString("respirasi"));
+                    Suhu.setText(rs.getString("suhu_tubuh"));
+                    SPO.setText(rs.getString("spo2"));
                 }
             } catch (Exception e) {
                 System.out.println("Notif : " + e);

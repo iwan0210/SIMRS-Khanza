@@ -37,6 +37,7 @@ import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
+import org.springframework.web.client.HttpStatusCodeException;
 
 /**
  *
@@ -602,8 +603,11 @@ public final class SatuSehatKirimProcedure extends javax.swing.JDialog {
                                 tbObat.setValueAt(false,i,0);
                             }
                         }
-                    }catch(Exception e){
-                        System.out.println("Notifikasi Bridging : "+e);
+                    } catch (HttpStatusCodeException e) {
+                        System.out.println("Notifikasi Bridging (HTTP " + e.getStatusCode().value() + ") : " + e.getMessage());
+                        System.out.println("Error Response JSON : " + e.getResponseBodyAsString());
+                    } catch (Exception e) {
+                        System.out.println("Notifikasi Bridging : " + e);
                     }
                 } catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -675,8 +679,11 @@ public final class SatuSehatKirimProcedure extends javax.swing.JDialog {
                         json=api.getRest().exchange(link+"/Procedure/"+tbObat.getValueAt(i,12).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                         System.out.println("Result JSON : "+json);
                         tbObat.setValueAt(false,i,0);
-                    }catch(Exception e){
-                        System.out.println("Notifikasi Bridging : "+e);
+                    } catch (HttpStatusCodeException e) {
+                        System.out.println("Notifikasi Bridging (HTTP " + e.getStatusCode().value() + ") : " + e.getMessage());
+                        System.out.println("Error Response JSON : " + e.getResponseBodyAsString());
+                    } catch (Exception e) {
+                        System.out.println("Notifikasi Bridging : " + e);
                     }
                 } catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
