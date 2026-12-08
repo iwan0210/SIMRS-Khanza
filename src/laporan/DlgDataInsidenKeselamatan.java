@@ -60,6 +60,8 @@ import org.jfree.data.general.DefaultPieDataset;
  * @author perpustakaan
  */
 public final class DlgDataInsidenKeselamatan extends javax.swing.JDialog {
+    private Timer timerJam;
+    private Timer timerJam2;
     private final DefaultTableModel tabMode;
     private Connection koneksi=koneksiDB.condb();
     private sekuel Sequel=new sekuel();
@@ -172,14 +174,14 @@ public final class DlgDataInsidenKeselamatan extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPopupMenu1 = new javax.swing.JPopupMenu();
-        ppGrafikBatangKejadianIKPPerDampak = new javax.swing.JMenuItem();
-        ppGrafikPieKejadianIKPPerDampak = new javax.swing.JMenuItem();
-        ppGrafikBatangKejadianIKPPerJenis = new javax.swing.JMenuItem();
-        ppGrafikPieKejadianIKPPerJenis = new javax.swing.JMenuItem();
-        ppGrafikBatangKejadianIKPPerTanggal = new javax.swing.JMenuItem();
-        ppGrafikBatangKejadianIKPPerbulan = new javax.swing.JMenuItem();
-        ppGrafikBatangKejadianIKPPerTahun = new javax.swing.JMenuItem();
+        jPopupMenu1 = new widget.PopupMenu();
+        ppGrafikBatangKejadianIKPPerDampak = new widget.MenuItem();
+        ppGrafikPieKejadianIKPPerDampak = new widget.MenuItem();
+        ppGrafikBatangKejadianIKPPerJenis = new widget.MenuItem();
+        ppGrafikPieKejadianIKPPerJenis = new widget.MenuItem();
+        ppGrafikBatangKejadianIKPPerTanggal = new widget.MenuItem();
+        ppGrafikBatangKejadianIKPPerbulan = new widget.MenuItem();
+        ppGrafikBatangKejadianIKPPerTahun = new widget.MenuItem();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -379,7 +381,7 @@ public final class DlgDataInsidenKeselamatan extends javax.swing.JDialog {
         Scroll.setOpaque(true);
         Scroll.setPreferredSize(new java.awt.Dimension(452, 200));
 
-        tbObat.setAutoCreateRowSorter(true);
+        tbObat.setAutoCreateRowSorter(false);
         tbObat.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
         tbObat.setComponentPopupMenu(jPopupMenu1);
         tbObat.setName("tbObat"); // NOI18N
@@ -1657,16 +1659,16 @@ public final class DlgDataInsidenKeselamatan extends javax.swing.JDialog {
     private widget.Label jLabel6;
     private widget.Label jLabel7;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JPopupMenu jPopupMenu1;
+    private widget.PopupMenu jPopupMenu1;
     private widget.panelisi panelGlass8;
     private widget.panelisi panelGlass9;
-    private javax.swing.JMenuItem ppGrafikBatangKejadianIKPPerDampak;
-    private javax.swing.JMenuItem ppGrafikBatangKejadianIKPPerJenis;
-    private javax.swing.JMenuItem ppGrafikBatangKejadianIKPPerTahun;
-    private javax.swing.JMenuItem ppGrafikBatangKejadianIKPPerTanggal;
-    private javax.swing.JMenuItem ppGrafikBatangKejadianIKPPerbulan;
-    private javax.swing.JMenuItem ppGrafikPieKejadianIKPPerDampak;
-    private javax.swing.JMenuItem ppGrafikPieKejadianIKPPerJenis;
+    private widget.MenuItem ppGrafikBatangKejadianIKPPerDampak;
+    private widget.MenuItem ppGrafikBatangKejadianIKPPerJenis;
+    private widget.MenuItem ppGrafikBatangKejadianIKPPerTahun;
+    private widget.MenuItem ppGrafikBatangKejadianIKPPerTanggal;
+    private widget.MenuItem ppGrafikBatangKejadianIKPPerbulan;
+    private widget.MenuItem ppGrafikPieKejadianIKPPerDampak;
+    private widget.MenuItem ppGrafikPieKejadianIKPPerJenis;
     private widget.Table tbObat;
     // End of variables declaration//GEN-END:variables
 
@@ -1924,7 +1926,8 @@ public final class DlgDataInsidenKeselamatan extends javax.swing.JDialog {
             }
         };
         // Timer
-        new Timer(1000, taskPerformer).start();
+        timerJam = new javax.swing.Timer(1000, taskPerformer);
+        timerJam.start();
     }
     
     private void jam2(){
@@ -1977,7 +1980,8 @@ public final class DlgDataInsidenKeselamatan extends javax.swing.JDialog {
             }
         };
         // Timer
-        new Timer(1000, taskPerformer).start();
+        timerJam2 = new javax.swing.Timer(1000, taskPerformer);
+        timerJam2.start();
     }
     
     private void runBackground(Runnable task) {
@@ -2008,7 +2012,24 @@ public final class DlgDataInsidenKeselamatan extends javax.swing.JDialog {
     
     @Override
     public void dispose() {
+        if (timerJam != null) {
+            timerJam.stop();
+        }
+        if (timerJam2 != null) {
+            timerJam2.stop();
+        }
         executor.shutdownNow();
         super.dispose();
+    }
+    
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        if (timerJam != null && !timerJam.isRunning()) {
+            timerJam.start();
+        }
+        if (timerJam2 != null && !timerJam2.isRunning()) {
+            timerJam2.start();
+        }
     }
 }

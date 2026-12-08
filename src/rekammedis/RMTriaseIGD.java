@@ -393,9 +393,8 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                 ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
         );
         
-        Document doc = kit.createDefaultDocument();
-        LoadHTML.setDocument(doc);
-        LoadHTML2.setDocument(doc);
+        LoadHTML.setDocument(kit.createDefaultDocument());
+        LoadHTML2.setDocument(kit.createDefaultDocument());
         
         ChkAccor.setSelected(false);
         isMenu();
@@ -414,10 +413,10 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         buttonGroup1 = new javax.swing.ButtonGroup();
         LoadHTML2 = new widget.editorpane();
         internalFrame1 = new widget.InternalFrame();
-        TabPilihan = new javax.swing.JTabbedPane();
+        TabPilihan = new widget.TabPane();
         ScrollTriase = new widget.ScrollPane();
         FormTriase = new widget.InternalFrame();
-        TabTriase = new javax.swing.JTabbedPane();
+        TabTriase = new widget.TabPane();
         internalFrame5 = new widget.InternalFrame();
         internalFrame7 = new widget.InternalFrame();
         scrollPane1 = new widget.ScrollPane();
@@ -467,7 +466,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         TCariSkala1 = new widget.TextBox();
         BtnCariSkala1 = new widget.Button();
         BtnTambahSkala1 = new widget.Button();
-        TabSkala1dan2 = new javax.swing.JTabbedPane();
+        TabSkala1dan2 = new widget.TabPane();
         Scroll3 = new widget.ScrollPane();
         tbSkala1 = new widget.Table();
         Scroll4 = new widget.ScrollPane();
@@ -519,7 +518,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         TCariSkala3 = new widget.TextBox();
         BtnCariSkala2 = new widget.Button();
         BtnTambahSkala2 = new widget.Button();
-        TabSkala3dan4dan5 = new javax.swing.JTabbedPane();
+        TabSkala3dan4dan5 = new widget.TabPane();
         Scroll6 = new widget.ScrollPane();
         tbSkala3 = new widget.Table();
         Scroll7 = new widget.ScrollPane();
@@ -598,7 +597,6 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         internalFrame1.setLayout(new java.awt.BorderLayout(1, 1));
 
         TabPilihan.setBackground(new java.awt.Color(255, 255, 254));
-        TabPilihan.setForeground(new java.awt.Color(50, 50, 50));
         TabPilihan.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabPilihan.setName("TabPilihan"); // NOI18N
         TabPilihan.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -607,7 +605,6 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
             }
         });
 
-        ScrollTriase.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 253)));
         ScrollTriase.setName("ScrollTriase"); // NOI18N
         ScrollTriase.setOpaque(true);
 
@@ -617,7 +614,6 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
 
         TabTriase.setBackground(new java.awt.Color(255, 255, 254));
         TabTriase.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
-        TabTriase.setForeground(new java.awt.Color(50, 50, 50));
         TabTriase.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabTriase.setName("TabTriase"); // NOI18N
         TabTriase.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -846,7 +842,6 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         PrimerTanggalTriase.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "05-05-2026 16:39:32" }));
         PrimerTanggalTriase.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         PrimerTanggalTriase.setName("PrimerTanggalTriase"); // NOI18N
-        PrimerTanggalTriase.setOpaque(false);
         PrimerTanggalTriase.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 PrimerTanggalTriaseKeyPressed(evt);
@@ -1046,7 +1041,6 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
 
         TabSkala1dan2.setBackground(new java.awt.Color(255, 255, 254));
         TabSkala1dan2.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        TabSkala1dan2.setForeground(new java.awt.Color(50, 50, 50));
         TabSkala1dan2.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabSkala1dan2.setName("TabSkala1dan2"); // NOI18N
         TabSkala1dan2.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1288,7 +1282,6 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         SekunderTanggalTriase.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "05-05-2026 16:39:36" }));
         SekunderTanggalTriase.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         SekunderTanggalTriase.setName("SekunderTanggalTriase"); // NOI18N
-        SekunderTanggalTriase.setOpaque(false);
         SekunderTanggalTriase.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 SekunderTanggalTriaseKeyPressed(evt);
@@ -1304,7 +1297,6 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
 
         buttonGroup1.add(SekunderZonaKuning);
         SekunderZonaKuning.setForeground(new java.awt.Color(200, 200, 0));
-        SekunderZonaKuning.setSelected(true);
         SekunderZonaKuning.setText("Zona Kuning");
         SekunderZonaKuning.setName("SekunderZonaKuning"); // NOI18N
         SekunderZonaKuning.setPreferredSize(new java.awt.Dimension(40, 20));
@@ -1488,7 +1480,6 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
 
         TabSkala3dan4dan5.setBackground(new java.awt.Color(255, 255, 254));
         TabSkala3dan4dan5.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        TabSkala3dan4dan5.setForeground(new java.awt.Color(50, 50, 50));
         TabSkala3dan4dan5.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabSkala3dan4dan5.setName("TabSkala3dan4dan5"); // NOI18N
         TabSkala3dan4dan5.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1552,13 +1543,12 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 89, 23);
 
-        TNoRw.setBackground(new java.awt.Color(245, 250, 240));
         TNoRw.setHighlighter(null);
         TNoRw.setName("TNoRw"); // NOI18N
         FormInput.add(TNoRw);
         TNoRw.setBounds(93, 10, 122, 23);
 
-        TPasien.setBackground(new java.awt.Color(245, 250, 240));
+        TPasien.setEditable(false);
         TPasien.setHighlighter(null);
         TPasien.setName("TPasien"); // NOI18N
         FormInput.add(TPasien);
@@ -1742,7 +1732,6 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "05-05-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
-        DTPCari1.setOpaque(false);
         DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari1);
 
@@ -1756,7 +1745,6 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "05-05-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
-        DTPCari2.setOpaque(false);
         DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari2);
 

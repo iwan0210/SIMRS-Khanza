@@ -23,6 +23,7 @@ import fungsi.akses;
 import fungsi.kodebpjs;
 import fungsi.ppnralan;
 import fungsi.lokasidepoutama;
+import fungsi.resepdokter;
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
@@ -61,12 +62,13 @@ import widget.Button;
  * @author dosen
  */
 public final class DlgPeresepanDokter extends javax.swing.JDialog {
+    private Timer timerJam;
     private final DefaultTableModel tabModeResep,tabModeDetailResepRacikan,tabModeResepRacikan;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
     private Connection koneksi=koneksiDB.condb();
     private DlgCariAturanPakai aturanpakai;
-    private PreparedStatement psresep,pscarikapasitas,psresepasuransi,ps2;
+    private PreparedStatement psresep,pscarikapasitas,ps2;
     private ResultSet rsobat,carikapasitas,rs2;
     private double y=0,kenaikan=0,ttl=0,ppnobat=0,jumlahracik=0,persenracik=0,kapasitasracik=0,MAKSIMALNOMINALRESEPRAJAL=0;
     private int i=0,z=0,row2=0,r=0;
@@ -75,8 +77,9 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
     private WarnaTable2 warna2=new WarnaTable2();
     private WarnaTable2 warna3=new WarnaTable2();
     private DlgCariDokter dokter;
-    private String pilihiterasi="",noracik="",aktifkanbatch="no",STOKKOSONGRESEP="no",qrystokkosong="",status="",bangsal="",resep="",DEPOAKTIFOBAT="",
-            kamar="",norawatibu="",kelas,RESEPRAJALKEPLAN="no",NOTIFMAKSIMALNOMINALRESEPRAJAL="no";
+    private String pilihiterasi="",noracik="",aktifkanbatch="no",STOKKOSONGRESEP="no",status="",bangsal="",resep="",DEPOAKTIFOBAT="",
+            kamar="",norawatibu="",kelas,RESEPRAJALKEPLAN="no",NOTIFMAKSIMALNOMINALRESEPRAJAL="no",qrystokkosong="",joinresepdokter="",
+            carabayarpasien="";
     private File file;
     private FileWriter fileWriter;
     private ObjectMapper mapper = new ObjectMapper();
@@ -86,7 +89,6 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
     private String TANGGALMUNDUR="yes";
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
-    private DlgCariMetodeRacik metoderacik = new DlgCariMetodeRacik(null, false);
     /** Creates new form DlgPenyakit
      * @param parent
      * @param modal */
@@ -96,8 +98,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
         this.setLocation(10,2);
         setSize(656,250);
         tabModeResep=new DefaultTableModel(null,new Object[]{
-                "K","Jumlah","Aturan Pakai","Kode Barang","Nama Barang","Satuan",
-                "Komposisi","Harga(Rp)","Jenis Obat","I.F.","H.Beli","Stok"
+                "K","Jumlah","Aturan Pakai","Kode Barang","Nama Barang","Satuan","Komposisi","Harga(Rp)","Jenis Obat","I.F.","H.Beli","Stok"
             }){
             @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
@@ -156,8 +157,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
         tbResep.setDefaultRenderer(Object.class,warna);
         
         tabModeResepRacikan=new DefaultTableModel(null,new Object[]{
-                "No","Nama Racikan","Kode Racik","Metode Racik","Jml.Racik",
-                "Aturan Pakai","Keterangan"
+                "No","Nama Racikan","Kode Racik","Metode Racik","Jml.Racik","Aturan Pakai","Keterangan"
             }){
              @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = true;
@@ -276,7 +276,6 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
         tbDetailResepObatRacikan.setDefaultRenderer(Object.class,warna3);
         
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
-
         jam();
         
         try {
@@ -318,6 +317,10 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
         } catch (Exception e) {
             TANGGALMUNDUR="yes";
         }
+        
+        if(resepdokter.getResepPerCaraBayar().equals("")){
+            resepdokter.SetResepPerCaraBayar();
+        }
     }    
     
 
@@ -330,9 +333,9 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        Popup = new javax.swing.JPopupMenu();
-        ppBersihkan = new javax.swing.JMenuItem();
-        ppStok1 = new javax.swing.JMenuItem();
+        Popup = new widget.PopupMenu();
+        ppBersihkan = new widget.MenuItem();
+        ppStok1 = new widget.MenuItem();
         KdPj = new widget.TextBox();
         LPpn = new widget.Label();
         jLabel6 = new widget.Label();
@@ -358,6 +361,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
         jLabel3 = new widget.Label();
         jLabel13 = new widget.Label();
         btnDokter = new widget.Button();
+        jLabel11 = new widget.Label();
         NoResep = new widget.TextBox();
         jLabel8 = new widget.Label();
         DTPBeri = new widget.Tanggal();
@@ -375,7 +379,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
         NmTemplate = new widget.TextBox();
         jLabel15 = new widget.Label();
         bb = new widget.TextBox();
-        TabRawat = new javax.swing.JTabbedPane();
+        TabRawat = new widget.TabPane();
         Scroll = new widget.ScrollPane();
         tbResep = new widget.Table();
         jPanel3 = new javax.swing.JPanel();
@@ -628,13 +632,13 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
             }
         });
         FormInput.add(KdDokter);
-        KdDokter.setBounds(75, 72, 100, 23);
+        KdDokter.setBounds(75, 72, 120, 23);
 
         NmDokter.setEditable(false);
         NmDokter.setHighlighter(null);
         NmDokter.setName("NmDokter"); // NOI18N
         FormInput.add(NmDokter);
-        NmDokter.setBounds(180, 72, 200, 23);
+        NmDokter.setBounds(196, 72, 230, 23);
 
         jLabel3.setText("No.Rawat :");
         jLabel3.setName("jLabel3"); // NOI18N
@@ -661,7 +665,12 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
             }
         });
         FormInput.add(btnDokter);
-        btnDokter.setBounds(380, 72, 28, 23);
+        btnDokter.setBounds(428, 72, 28, 23);
+
+        jLabel11.setText("No.Resep :");
+        jLabel11.setName("jLabel11"); // NOI18N
+        FormInput.add(jLabel11);
+        jLabel11.setBounds(455, 72, 70, 23);
 
         NoResep.setHighlighter(null);
         NoResep.setName("NoResep"); // NOI18N
@@ -671,7 +680,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
             }
         });
         FormInput.add(NoResep);
-        NoResep.setBounds(480, 72, 130, 23);
+        NoResep.setBounds(528, 72, 130, 23);
 
         jLabel8.setText("Tgl.Resep :");
         jLabel8.setName("jLabel8"); // NOI18N
@@ -679,7 +688,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
         jLabel8.setBounds(0, 42, 72, 23);
 
         DTPBeri.setForeground(new java.awt.Color(50, 70, 50));
-        DTPBeri.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "12-01-2026" }));
+        DTPBeri.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "03-01-2026" }));
         DTPBeri.setDisplayFormat("dd-MM-yyyy");
         DTPBeri.setName("DTPBeri"); // NOI18N
         DTPBeri.setOpaque(false);
@@ -738,13 +747,8 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
                 ChkRMItemStateChanged(evt);
             }
         });
-        ChkRM.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                ChkRMActionPerformed(evt);
-            }
-        });
         FormInput.add(ChkRM);
-        ChkRM.setBounds(610, 72, 23, 23);
+        ChkRM.setBounds(660, 72, 23, 23);
 
         ChkJln.setBorder(null);
         ChkJln.setSelected(true);
@@ -802,11 +806,6 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
 
         NmTemplate.setHighlighter(null);
         NmTemplate.setName("NmTemplate"); // NOI18N
-        NmTemplate.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                NmTemplateKeyPressed(evt);
-            }
-        });
         FormInput.add(NmTemplate);
         NmTemplate.setBounds(750, 72, 160, 24);
 
@@ -818,11 +817,6 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
 
         bb.setHighlighter(null);
         bb.setName("bb"); // NOI18N
-        bb.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                bbKeyPressed(evt);
-            }
-        });
         FormInput.add(bb);
         bb.setBounds(780, 12, 100, 24);
 
@@ -876,11 +870,6 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
         Scroll1.setPreferredSize(new java.awt.Dimension(454, 90));
 
         tbObatResepRacikan.setName("tbObatResepRacikan"); // NOI18N
-        tbObatResepRacikan.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                tbObatResepRacikanMouseClicked(evt);
-            }
-        });
         tbObatResepRacikan.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 tbObatResepRacikanKeyPressed(evt);
@@ -895,7 +884,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
         Scroll2.setName("Scroll2"); // NOI18N
         Scroll2.setOpaque(true);
 
-        tbDetailResepObatRacikan.setAutoCreateRowSorter(true);
+        tbDetailResepObatRacikan.setAutoCreateRowSorter(false);
         tbDetailResepObatRacikan.setComponentPopupMenu(Popup);
         tbDetailResepObatRacikan.setName("tbDetailResepObatRacikan"); // NOI18N
         tbDetailResepObatRacikan.addPropertyChangeListener(new java.beans.PropertyChangeListener() {
@@ -1141,7 +1130,7 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                             }
                         }
                     }
-                    
+
                     if (!NmTemplate.getText().trim().isEmpty()) {
                         Sequel.menyimpantf2("template_resep", "?,?", "Nomor Resep", 2, new String[]{
                             NoResep.getText(),NmTemplate.getText().trim() 
@@ -1434,107 +1423,89 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     }//GEN-LAST:event_TabRawatMouseClicked
 
     private void tbObatResepRacikanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbObatResepRacikanKeyPressed
-        if (tbObatResepRacikan.getRowCount() != 0) {
+        if(tbObatResepRacikan.getRowCount()!=0){
             try {
-                i = tbObatResepRacikan.getSelectedColumn();
-                if (evt.getKeyCode() == KeyEvent.VK_RIGHT) {
-                    if (i == 5) {
-                        pesanaktif = false;
+                i=tbObatResepRacikan.getSelectedColumn();
+                if(evt.getKeyCode()==KeyEvent.VK_RIGHT){
+                    if(i==5){
+                        pesanaktif=false;
                         if (aturanpakai == null || !aturanpakai.isDisplayable()) {
-                            aturanpakai = new DlgCariAturanPakai(null, false);
+                            aturanpakai=new DlgCariAturanPakai(null,false);
                             aturanpakai.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
                             aturanpakai.addWindowListener(new WindowAdapter() {
                                 @Override
                                 public void windowClosed(WindowEvent e) {
-                                    if (aturanpakai.getTable().getSelectedRow() != -1) {
-                                        tbObatResepRacikan.setValueAt(aturanpakai.getTable().getValueAt(aturanpakai.getTable().getSelectedRow(), 0).toString(), tbObatResepRacikan.getSelectedRow(), 5);
+                                    if(aturanpakai.getTable().getSelectedRow()!= -1){  
+                                        tbObatResepRacikan.setValueAt(aturanpakai.getTable().getValueAt(aturanpakai.getTable().getSelectedRow(),0).toString(),tbObatResepRacikan.getSelectedRow(),5);
                                         tbObatResepRacikan.requestFocus();
                                     }
-                                    aturanpakai = null;
+                                    aturanpakai=null;
                                 }
                             });
 
-                            aturanpakai.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
+                            aturanpakai.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                             aturanpakai.setLocationRelativeTo(internalFrame1);
                         }
-                        if (aturanpakai == null) {
-                            return;
-                        }
+                        if (aturanpakai == null) return;
                         if (aturanpakai.isVisible()) {
                             aturanpakai.toFront();
                             return;
-                        }
+                        }    
                         aturanpakai.setVisible(true);
-                    } else if (i == 3) {
-                        if (tbObatResepRacikan.getValueAt(tbObatResepRacikan.getSelectedRow(), 1).equals("")) {
-                            JOptionPane.showMessageDialog(null, "Silahkan masukkan nama racikan..!!");
+                    }else if(i==3){
+                        if(tbObatResepRacikan.getValueAt(tbObatResepRacikan.getSelectedRow(),1).equals("")){
+                            JOptionPane.showMessageDialog(null,"Silahkan masukkan nama racikan..!!");
                             tbObatResepRacikan.requestFocus();
-                        } else {
-                            DlgCariMetodeRacik metoderacik = new DlgCariMetodeRacik(null, false);
-
+                        }else{
+                            DlgCariMetodeRacik metoderacik=new DlgCariMetodeRacik(null,false);
+        
                             metoderacik.addWindowListener(new WindowListener() {
                                 @Override
-                                public void windowOpened(WindowEvent e) {
-                                }
-
+                                public void windowOpened(WindowEvent e) {}
                                 @Override
-                                public void windowClosing(WindowEvent e) {
-                                }
-
+                                public void windowClosing(WindowEvent e) {}
                                 @Override
                                 public void windowClosed(WindowEvent e) {
-                                    if (metoderacik.getTable().getSelectedRow() != -1) {
-                                        tbObatResepRacikan.setValueAt(metoderacik.getTable().getValueAt(metoderacik.getTable().getSelectedRow(), 1).toString(), tbObatResepRacikan.getSelectedRow(), 2);
-                                        tbObatResepRacikan.setValueAt(metoderacik.getTable().getValueAt(metoderacik.getTable().getSelectedRow(), 2).toString(), tbObatResepRacikan.getSelectedRow(), 3);
+                                    if(metoderacik.getTable().getSelectedRow()!= -1){  
+                                        tbObatResepRacikan.setValueAt(metoderacik.getTable().getValueAt(metoderacik.getTable().getSelectedRow(),1).toString(),tbObatResepRacikan.getSelectedRow(),2);
+                                        tbObatResepRacikan.setValueAt(metoderacik.getTable().getValueAt(metoderacik.getTable().getSelectedRow(),2).toString(),tbObatResepRacikan.getSelectedRow(),3);
                                         tbObatResepRacikan.requestFocus();
-                                    }
+                                    }  
                                 }
-
                                 @Override
-                                public void windowIconified(WindowEvent e) {
-                                }
-
+                                public void windowIconified(WindowEvent e) {}
                                 @Override
-                                public void windowDeiconified(WindowEvent e) {
-                                }
-
+                                public void windowDeiconified(WindowEvent e) {}
                                 @Override
-                                public void windowActivated(WindowEvent e) {
-                                }
-
+                                public void windowActivated(WindowEvent e) {}
                                 @Override
-                                public void windowDeactivated(WindowEvent e) {
-                                }
+                                public void windowDeactivated(WindowEvent e) {}
                             });
 
                             metoderacik.getTable().addKeyListener(new KeyListener() {
                                 @Override
-                                public void keyTyped(KeyEvent e) {
-                                }
-
+                                public void keyTyped(KeyEvent e) {}
                                 @Override
                                 public void keyPressed(KeyEvent e) {
-                                    if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+                                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
                                         metoderacik.dispose();
                                     }
                                 }
-
                                 @Override
-                                public void keyReleased(KeyEvent e) {
-                                }
-                            });
+                                public void keyReleased(KeyEvent e) {}
+                            }); 
                             metoderacik.isCek();
-                            metoderacik.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
+                            metoderacik.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                             metoderacik.setLocationRelativeTo(internalFrame1);
                             metoderacik.setVisible(true);
                         }
                     }
-                } else if (evt.getKeyCode() == KeyEvent.VK_SHIFT) {
-                    if (i == 6) {
+                }else if(evt.getKeyCode()==KeyEvent.VK_SHIFT){
+                    if(i==6){
                         TCari.requestFocus();
                     }
-                } else if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
-                    if (i == 6) {
+                }else if(evt.getKeyCode()==KeyEvent.VK_ENTER){
+                    if(i==6){
                         runBackground(() -> tampildetailracikanresep());
                     }
                 }
@@ -1646,22 +1617,6 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
         }
     }//GEN-LAST:event_DTPBeriItemStateChanged
 
-    private void NmTemplateKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NmTemplateKeyPressed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_NmTemplateKeyPressed
-
-    private void ChkRMActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ChkRMActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_ChkRMActionPerformed
-
-    private void bbKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_bbKeyPressed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_bbKeyPressed
-
-    private void tbObatResepRacikanMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbObatResepRacikanMouseClicked
-        // TODO add your handling code here:
-    }//GEN-LAST:event_tbObatResepRacikanMouseClicked
-    
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         if(ubah==false){
             emptTeksobat();
@@ -1731,25 +1686,26 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     private widget.TextBox NmDokter;
     private widget.TextBox NmTemplate;
     private widget.TextBox NoResep;
-    private javax.swing.JPopupMenu Popup;
+    private widget.PopupMenu Popup;
     private widget.ScrollPane Scroll;
     private widget.ScrollPane Scroll1;
     private widget.ScrollPane Scroll2;
     private widget.TextBox TCari;
     private widget.TextBox TNoRw;
     private widget.TextBox TPasien;
-    private javax.swing.JTabbedPane TabRawat;
+    private widget.TabPane TabRawat;
     private widget.TextBox bb;
     private widget.Button btnDokter;
     private widget.ComboBox cmbDtk;
     private widget.ComboBox cmbJam;
     private widget.ComboBox cmbMnt;
     private widget.InternalFrame internalFrame1;
+    private widget.Label jLabel11;
     private widget.Label jLabel12;
     private widget.Label jLabel13;
+    private widget.Label jLabel3;
     private widget.Label jLabel14;
     private widget.Label jLabel15;
-    private widget.Label jLabel3;
     private widget.Label jLabel5;
     private widget.Label jLabel6;
     private widget.Label jLabel7;
@@ -1758,8 +1714,8 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     private widget.Label label12;
     private widget.Label label9;
     private widget.panelisi panelisi3;
-    private javax.swing.JMenuItem ppBersihkan;
-    private javax.swing.JMenuItem ppStok1;
+    private widget.MenuItem ppBersihkan;
+    private widget.MenuItem ppStok1;
     private widget.Table tbDetailResepObatRacikan;
     private widget.Table tbObatResepRacikan;
     private widget.Table tbResep;
@@ -1776,41 +1732,45 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     
     private void buatcacheresep(){
         try{
+            if(STOKKOSONGRESEP.equals("no")){
+                qrystokkosong=" and gudangbarang.stok>0 ";
+            }
+            
+            if(resepdokter.getResepPerCaraBayar().equals("Yes")){
+                joinresepdokter="inner join set_resep_per_cara_bayar on set_resep_per_cara_bayar.kode_brng=databarang.kode_brng ";
+                carabayarpasien=" and (set_resep_per_cara_bayar.kd_pj=? or set_resep_per_cara_bayar.kd_pj='-') ";
+            }
+            
             file=new File("./cache/peresepandokter.iyem");
             file.createNewFile();
             fileWriter = new FileWriter(file);
             StringBuilder iyembuilder = new StringBuilder();
             if(kenaikan>0){
                 if(aktifkanbatch.equals("yes")){
-                    qrystokkosong="";
-                    if(STOKKOSONGRESEP.equals("no")){
-                        qrystokkosong=" and gudangbarang.stok>0 ";
-                    }
-                    psresepasuransi=koneksi.prepareStatement("select databarang.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,(databarang.h_beli+(databarang.h_beli*?)) as harga,"+
+                    psresep=koneksi.prepareStatement("select databarang.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,(databarang.h_beli+(databarang.h_beli*?)) as harga,"+
                         " databarang.letak_barang,industrifarmasi.nama_industri,databarang.h_beli,sum(gudangbarang.stok) as stok,databarang.kapasitas "+
                         " from databarang inner join jenis on databarang.kdjns=jenis.kdjns "+
                         " inner join industrifarmasi on industrifarmasi.kode_industri=databarang.kode_industri "+
-                        " inner join gudangbarang on databarang.kode_brng=gudangbarang.kode_brng "+
-                        " where databarang.status='1' "+qrystokkosong+" and gudangbarang.no_batch<>'' and gudangbarang.no_faktur<>'' and gudangbarang.kd_bangsal=? "+
+                        " inner join gudangbarang on databarang.kode_brng=gudangbarang.kode_brng "+joinresepdokter+
+                        " where databarang.status='1' "+qrystokkosong+" and gudangbarang.no_batch<>'' and gudangbarang.no_faktur<>'' and gudangbarang.kd_bangsal=? "+carabayarpasien+
                         " group by gudangbarang.kode_brng order by databarang.nama_brng");
                 }else{
-                    qrystokkosong="";
-                    if(STOKKOSONGRESEP.equals("no")){
-                        qrystokkosong=" and gudangbarang.stok>0 ";
-                    }
-                    psresepasuransi=koneksi.prepareStatement("select databarang.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,(databarang.h_beli+(databarang.h_beli*?)) as harga,"+
+                    psresep=koneksi.prepareStatement("select databarang.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,(databarang.h_beli+(databarang.h_beli*?)) as harga,"+
                         " databarang.letak_barang,industrifarmasi.nama_industri,databarang.h_beli,gudangbarang.stok,databarang.kapasitas "+
                         " from databarang inner join jenis on databarang.kdjns=jenis.kdjns "+
                         " inner join industrifarmasi on industrifarmasi.kode_industri=databarang.kode_industri "+
-                        " inner join gudangbarang on databarang.kode_brng=gudangbarang.kode_brng "+
-                        " where databarang.status='1' "+qrystokkosong+" and gudangbarang.no_batch='' and gudangbarang.no_faktur='' and gudangbarang.kd_bangsal=?  "+
+                        " inner join gudangbarang on databarang.kode_brng=gudangbarang.kode_brng "+joinresepdokter+
+                        " where databarang.status='1' "+qrystokkosong+" and gudangbarang.no_batch='' and gudangbarang.no_faktur='' and gudangbarang.kd_bangsal=? "+carabayarpasien+
                         " order by databarang.nama_brng");
                 }
                     
                 try{
-                    psresepasuransi.setDouble(1,kenaikan);
-                    psresepasuransi.setString(2,bangsal);
-                    rsobat=psresepasuransi.executeQuery();
+                    psresep.setDouble(1,kenaikan);
+                    psresep.setString(2,bangsal);
+                    if(resepdokter.getResepPerCaraBayar().equals("Yes")){
+                        psresep.setString(3,KdPj.getText());
+                    }
+                    rsobat=psresep.executeQuery();
                     while(rsobat.next()){
                         iyembuilder.append("{\"KodeBarang\":\"").append(rsobat.getString("kode_brng")).append("\",\"NamaBarang\":\"").append(rsobat.getString("nama_brng").replaceAll("\"","")).append("\",\"Satuan\":\"").append(rsobat.getString("kode_sat")).append("\",\"Kandungan\":\"").append(rsobat.getString("letak_barang")).append("\",\"HargaKaryawan\":\"").append(Valid.roundUp(rsobat.getDouble("harga"),100)).append("\",\"HargaRalan\":\"").append(Valid.roundUp(rsobat.getDouble("harga"),100)).append("\",\"HargaBeliLuar\":\"").append(Valid.roundUp(rsobat.getDouble("harga"),100)).append("\",\"HargaKelas1\":\"").append(Valid.roundUp(rsobat.getDouble("harga"),100)).append("\",\"HargaKelas2\":\"").append(Valid.roundUp(rsobat.getDouble("harga"),100)).append("\",\"HargaKelas3\":\"").append(Valid.roundUp(rsobat.getDouble("harga"),100)).append("\",\"HargaVIP\":\"").append(Valid.roundUp(rsobat.getDouble("harga"),100)).append("\",\"HargaVVIP\":\"").append(Valid.roundUp(rsobat.getDouble("harga"),100)).append("\",\"HargaUtama\":\"").append(Valid.roundUp(rsobat.getDouble("harga"),100)).append("\",\"Jenis\":\"").append(rsobat.getString("nama")).append("\",\"IndustriFarmasi\":\"").append(rsobat.getString("nama_industri")).append("\",\"HargaBeli\":\"").append(rsobat.getDouble("h_beli")).append("\",\"Stok\":\"").append(rsobat.getDouble("stok")).append("\",\"Kapasitas\":\"").append(rsobat.getDouble("kapasitas")).append("\"},");
                     }  
@@ -1821,16 +1781,12 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                         rsobat.close();
                     }
 
-                    if(psresepasuransi != null){
-                        psresepasuransi.close();
+                    if(psresep != null){
+                        psresep.close();
                     }
                 }                                   
             }else{    
                 if(aktifkanbatch.equals("yes")){
-                    qrystokkosong="";
-                    if(STOKKOSONGRESEP.equals("no")){
-                        qrystokkosong=" and gudangbarang.stok>0 ";
-                    }
                     psresep=koneksi.prepareStatement(
                         "select databarang.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,"+
                         " databarang.karyawan,databarang.ralan,databarang.beliluar,databarang.kelas1," +
@@ -1838,14 +1794,10 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                         " databarang.letak_barang,databarang.utama,industrifarmasi.nama_industri,databarang.h_beli,sum(gudangbarang.stok) as stok,databarang.kapasitas "+
                         " from databarang inner join jenis on databarang.kdjns=jenis.kdjns "+
                         " inner join industrifarmasi on industrifarmasi.kode_industri=databarang.kode_industri "+
-                        " inner join gudangbarang on databarang.kode_brng=gudangbarang.kode_brng "+
-                        " where  databarang.status='1' "+qrystokkosong+" and gudangbarang.no_batch<>'' and gudangbarang.no_faktur<>'' and gudangbarang.kd_bangsal=? "+
+                        " inner join gudangbarang on databarang.kode_brng=gudangbarang.kode_brng "+joinresepdokter+
+                        " where  databarang.status='1' "+qrystokkosong+" and gudangbarang.no_batch<>'' and gudangbarang.no_faktur<>'' and gudangbarang.kd_bangsal=? "+carabayarpasien+
                         " group by gudangbarang.kode_brng order by databarang.nama_brng");
                 }else{
-                    qrystokkosong="";
-                    if(STOKKOSONGRESEP.equals("no")){
-                        qrystokkosong=" and gudangbarang.stok>0 ";
-                    }
                     psresep=koneksi.prepareStatement(
                         "select databarang.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,"+
                         " databarang.karyawan,databarang.ralan,databarang.beliluar,databarang.kelas1," +
@@ -1853,13 +1805,16 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                         " databarang.letak_barang,databarang.utama,industrifarmasi.nama_industri,databarang.h_beli,gudangbarang.stok,databarang.kapasitas "+
                         " from databarang inner join jenis on databarang.kdjns=jenis.kdjns "+
                         " inner join industrifarmasi on industrifarmasi.kode_industri=databarang.kode_industri "+
-                        " inner join gudangbarang on databarang.kode_brng=gudangbarang.kode_brng "+
-                        " where  databarang.status='1' "+qrystokkosong+" and gudangbarang.no_batch='' and gudangbarang.no_faktur='' and gudangbarang.kd_bangsal=? "+
+                        " inner join gudangbarang on databarang.kode_brng=gudangbarang.kode_brng "+joinresepdokter+
+                        " where  databarang.status='1' "+qrystokkosong+" and gudangbarang.no_batch='' and gudangbarang.no_faktur='' and gudangbarang.kd_bangsal=? "+carabayarpasien+
                         " order by databarang.nama_brng");
                 }
                     
                 try{
                     psresep.setString(1,bangsal);
+                    if(resepdokter.getResepPerCaraBayar().equals("Yes")){
+                        psresep.setString(2,KdPj.getText());
+                    }
                     rsobat=psresep.executeQuery();
                     while(rsobat.next()){
                         iyembuilder.append("{\"KodeBarang\":\"").append(rsobat.getString("kode_brng")).append("\",\"NamaBarang\":\"").append(rsobat.getString("nama_brng").replaceAll("\"","")).append("\",\"Satuan\":\"").append(rsobat.getString("kode_sat")).append("\",\"Kandungan\":\"").append(rsobat.getString("letak_barang")).append("\",\"HargaKaryawan\":\"").append(Valid.roundUp(rsobat.getDouble("karyawan"),100)).append("\",\"HargaRalan\":\"").append(Valid.roundUp(rsobat.getDouble("ralan"),100)).append("\",\"HargaBeliLuar\":\"").append(Valid.roundUp(rsobat.getDouble("beliluar"),100)).append("\",\"HargaKelas1\":\"").append(Valid.roundUp(rsobat.getDouble("kelas1"),100)).append("\",\"HargaKelas2\":\"").append(Valid.roundUp(rsobat.getDouble("kelas2"),100)).append("\",\"HargaKelas3\":\"").append(Valid.roundUp(rsobat.getDouble("kelas3"),100)).append("\",\"HargaVIP\":\"").append(Valid.roundUp(rsobat.getDouble("vip"),100)).append("\",\"HargaVVIP\":\"").append(Valid.roundUp(rsobat.getDouble("vvip"),100)).append("\",\"HargaUtama\":\"").append(Valid.roundUp(rsobat.getDouble("utama"),100)).append("\",\"Jenis\":\"").append(rsobat.getString("nama")).append("\",\"IndustriFarmasi\":\"").append(rsobat.getString("nama_industri")).append("\",\"HargaBeli\":\"").append(rsobat.getDouble("h_beli")).append("\",\"Stok\":\"").append(rsobat.getDouble("stok")).append("\",\"Kapasitas\":\"").append(rsobat.getDouble("kapasitas")).append("\"},");
@@ -2252,7 +2207,6 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
         SetHarga();
         ubah=false;
         copy=false;
-        
         autoFillBB(norwt, status);
     }
     
@@ -2267,7 +2221,6 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
         SetHarga();
         ubah=false;
         copy=false;
-        
         autoFillBB(norwt, status);
     }
     
@@ -2289,7 +2242,6 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
         SetHarga();
         ubah=false;
         copy=false;
-        
         autoFillBB(norwt, status);
     }
     
@@ -2345,7 +2297,8 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
             }
         };
         // Timer
-        new Timer(1000, taskPerformer).start();
+        timerJam = new javax.swing.Timer(1000, taskPerformer);
+        timerJam.start();
     }
     
     private void tampildetailracikanresep() {   
@@ -2722,7 +2675,7 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                     if(STOKKOSONGRESEP.equals("no")){
                         qrystokkosong=" and gudangbarang.stok>0 ";
                     }
-                    psresepasuransi=koneksi.prepareStatement("select databarang.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,(databarang.h_beli+(databarang.h_beli*?)) as harga,"+
+                    psresep=koneksi.prepareStatement("select databarang.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,(databarang.h_beli+(databarang.h_beli*?)) as harga,"+
                         " databarang.letak_barang,industrifarmasi.nama_industri,databarang.h_beli,sum(gudangbarang.stok) as stok,resep_dokter.jml, resep_dokter.aturan_pakai "+
                         " from databarang inner join jenis on databarang.kdjns=jenis.kdjns "+
                         " inner join industrifarmasi on industrifarmasi.kode_industri=databarang.kode_industri "+
@@ -2735,7 +2688,7 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                     if(STOKKOSONGRESEP.equals("no")){
                         qrystokkosong=" and gudangbarang.stok>0 ";
                     }
-                    psresepasuransi=koneksi.prepareStatement("select databarang.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,(databarang.h_beli+(databarang.h_beli*?)) as harga,"+
+                    psresep=koneksi.prepareStatement("select databarang.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,(databarang.h_beli+(databarang.h_beli*?)) as harga,"+
                         " databarang.letak_barang,industrifarmasi.nama_industri,databarang.h_beli,gudangbarang.stok,resep_dokter.jml, resep_dokter.aturan_pakai "+
                         " from databarang inner join jenis on databarang.kdjns=jenis.kdjns "+
                         " inner join industrifarmasi on industrifarmasi.kode_industri=databarang.kode_industri "+
@@ -2745,10 +2698,10 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                         " resep_dokter.no_resep=? order by databarang.nama_brng");
                 }
                 try{
-                    psresepasuransi.setDouble(1,kenaikan);
-                    psresepasuransi.setString(2,bangsal);
-                    psresepasuransi.setString(3,no_resep);
-                    rsobat=psresepasuransi.executeQuery();
+                    psresep.setDouble(1,kenaikan);
+                    psresep.setString(2,bangsal);
+                    psresep.setString(3,no_resep);
+                    rsobat=psresep.executeQuery();
                     if(STOKKOSONGRESEP.equals("no")){
                         while(rsobat.next()){
                             if(rsobat.getDouble("jml")>rsobat.getDouble("stok")){
@@ -2782,8 +2735,8 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                         rsobat.close();
                     }
 
-                    if(psresepasuransi != null){
-                        psresepasuransi.close();
+                    if(psresep != null){
+                        psresep.close();
                     }
                 }                                   
             }else{    
@@ -3529,7 +3482,7 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
             copy=true;
             if(kenaikan>0){
                 if(aktifkanbatch.equals("yes")){
-                    psresepasuransi=koneksi.prepareStatement("select databarang.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,(databarang.h_beli+(databarang.h_beli*?)) as harga,"+
+                    psresep=koneksi.prepareStatement("select databarang.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,(databarang.h_beli+(databarang.h_beli*?)) as harga,"+
                         " databarang.letak_barang,industrifarmasi.nama_industri,databarang.h_beli,sum(gudangbarang.stok) as stok,resep_dokter.jml, resep_dokter.aturan_pakai "+
                         " from databarang inner join jenis on databarang.kdjns=jenis.kdjns "+
                         " inner join industrifarmasi on industrifarmasi.kode_industri=databarang.kode_industri "+
@@ -3538,7 +3491,7 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                         " where databarang.status='1' and gudangbarang.no_batch<>'' and gudangbarang.no_faktur<>'' and gudangbarang.kd_bangsal=? and "+
                         " resep_dokter.no_resep=? group by gudangbarang.kode_brng order by databarang.nama_brng");
                 }else{
-                    psresepasuransi=koneksi.prepareStatement("select databarang.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,(databarang.h_beli+(databarang.h_beli*?)) as harga,"+
+                    psresep=koneksi.prepareStatement("select databarang.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,(databarang.h_beli+(databarang.h_beli*?)) as harga,"+
                         " databarang.letak_barang,industrifarmasi.nama_industri,databarang.h_beli,gudangbarang.stok,resep_dokter.jml, resep_dokter.aturan_pakai "+
                         " from databarang inner join jenis on databarang.kdjns=jenis.kdjns "+
                         " inner join industrifarmasi on industrifarmasi.kode_industri=databarang.kode_industri "+
@@ -3549,10 +3502,10 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                 }
                 
                 try{
-                    psresepasuransi.setDouble(1,kenaikan);
-                    psresepasuransi.setString(2,bangsal);
-                    psresepasuransi.setString(3,no_resep);
-                    rsobat=psresepasuransi.executeQuery();
+                    psresep.setDouble(1,kenaikan);
+                    psresep.setString(2,bangsal);
+                    psresep.setString(3,no_resep);
+                    rsobat=psresep.executeQuery();
                     if(STOKKOSONGRESEP.equals("no")){
                         while(rsobat.next()){
                             if(rsobat.getDouble("jml")>rsobat.getDouble("stok")){
@@ -3586,8 +3539,8 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                         rsobat.close();
                     }
 
-                    if(psresepasuransi != null){
-                        psresepasuransi.close();
+                    if(psresep != null){
+                        psresep.close();
                     }
                 }                                   
             }else{    
@@ -4414,7 +4367,7 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
             bb.setText(Sequel.cariIsi("select berat from pemeriksaan_ralan where no_rawat = ? and berat != '' order by tgl_perawatan desc, jam_rawat desc limit 1", norawat));
         }
 	}
-	
+    
     public void pilihIterasi(String pilihaniterasi) {
         pilihiterasi=pilihaniterasi;
     }
@@ -4457,7 +4410,18 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     
     @Override
     public void dispose() {
+        if (timerJam != null) {
+            timerJam.stop();
+        }
         executor.shutdownNow();
         super.dispose();
+    }
+    
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        if (timerJam != null && !timerJam.isRunning()) {
+            timerJam.start();
+        }
     }
 }

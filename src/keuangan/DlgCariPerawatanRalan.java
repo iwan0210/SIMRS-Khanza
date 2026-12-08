@@ -61,6 +61,7 @@ import org.springframework.http.MediaType;
  * @author dosen
  */
 public final class DlgCariPerawatanRalan extends javax.swing.JDialog {
+    private Timer timerJam;
     private final DefaultTableModel TabModeTindakan;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
@@ -184,11 +185,11 @@ public final class DlgCariPerawatanRalan extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        Popup = new javax.swing.JPopupMenu();
-        ppBersihkan = new javax.swing.JMenuItem();
-        ppDokter = new javax.swing.JMenuItem();
-        ppPetugas = new javax.swing.JMenuItem();
-        ppPetugasDokter = new javax.swing.JMenuItem();
+        Popup = new widget.PopupMenu();
+        ppBersihkan = new widget.MenuItem();
+        ppDokter = new widget.MenuItem();
+        ppPetugas = new widget.MenuItem();
+        ppPetugasDokter = new widget.MenuItem();
         TNoRw = new widget.TextBox();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
@@ -308,7 +309,7 @@ public final class DlgCariPerawatanRalan extends javax.swing.JDialog {
         Scroll.setName("Scroll"); // NOI18N
         Scroll.setOpaque(true);
 
-        tbTindakan.setAutoCreateRowSorter(true);
+        tbTindakan.setAutoCreateRowSorter(false);
         tbTindakan.setToolTipText("");
         tbTindakan.setComponentPopupMenu(Popup);
         tbTindakan.setName("tbTindakan"); // NOI18N
@@ -1179,7 +1180,7 @@ private void ppPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     private widget.Label LCount;
     private widget.TextBox Nip2;
     private widget.TextBox NmPetugas2;
-    private javax.swing.JPopupMenu Popup;
+    private widget.PopupMenu Popup;
     private widget.ScrollPane Scroll;
     private widget.TextBox TCariTindakan;
     private widget.TextBox TNoRw;
@@ -1197,10 +1198,10 @@ private void ppPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     private widget.Label label9;
     private widget.TextBox nmdokter;
     private widget.panelisi panelisi3;
-    private javax.swing.JMenuItem ppBersihkan;
-    private javax.swing.JMenuItem ppDokter;
-    private javax.swing.JMenuItem ppPetugas;
-    private javax.swing.JMenuItem ppPetugasDokter;
+    private widget.MenuItem ppBersihkan;
+    private widget.MenuItem ppDokter;
+    private widget.MenuItem ppPetugas;
+    private widget.MenuItem ppPetugasDokter;
     private widget.Table tbTindakan;
     // End of variables declaration//GEN-END:variables
 
@@ -1527,7 +1528,8 @@ private void ppPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
             }
         };
         // Timer
-        new Timer(1000, taskPerformer).start();
+        timerJam = new javax.swing.Timer(1000, taskPerformer);
+        timerJam.start();
     }
     
     public void setPCare(String aktif,String nokunjung){
@@ -1616,7 +1618,18 @@ private void ppPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     
     @Override
     public void dispose() {
+        if (timerJam != null) {
+            timerJam.stop();
+        }
         executor.shutdownNow();
         super.dispose();
+    }
+    
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        if (timerJam != null && !timerJam.isRunning()) {
+            timerJam.start();
+        }
     }
 }

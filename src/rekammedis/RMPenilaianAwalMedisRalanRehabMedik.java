@@ -199,7 +199,7 @@ public final class RMPenilaianAwalMedisRalanRehabMedik extends javax.swing.JDial
         KeluhanUtama.setDocument(new batasInput((int)2000).getKata(KeluhanUtama));
         RPS.setDocument(new batasInput((int)2000).getKata(RPS));
         RPD.setDocument(new batasInput((int)1000).getKata(RPD));
-        Alergi.setDocument(new batasInput((int)50).getKata(Alergi));
+        Alergi.setDocument(new batasInput((int)80).getKata(Alergi));
         TD.setDocument(new batasInput((byte)8).getKata(TD));
         Nadi.setDocument(new batasInput((byte)5).getKata(Nadi));
         Suhu.setDocument(new batasInput((byte)5).getKata(Suhu));
@@ -254,8 +254,8 @@ public final class RMPenilaianAwalMedisRalanRehabMedik extends javax.swing.JDial
     private void initComponents() {
 
         LoadHTML = new widget.editorpane();
-        jPopupMenu1 = new javax.swing.JPopupMenu();
-        MnPenilaianMedis = new javax.swing.JMenuItem();
+        jPopupMenu1 = new widget.PopupMenu();
+        MnPenilaianMedis = new widget.MenuItem();
         internalFrame1 = new widget.InternalFrame();
         panelGlass8 = new widget.panelisi();
         BtnSimpan = new widget.Button();
@@ -265,7 +265,7 @@ public final class RMPenilaianAwalMedisRalanRehabMedik extends javax.swing.JDial
         BtnPrint = new widget.Button();
         BtnAll = new widget.Button();
         BtnKeluar = new widget.Button();
-        TabRawat = new javax.swing.JTabbedPane();
+        TabRawat = new widget.TabPane();
         internalFrame2 = new widget.InternalFrame();
         scrollInput = new widget.ScrollPane();
         FormInput = new widget.PanelBiasa();
@@ -1717,6 +1717,9 @@ public final class RMPenilaianAwalMedisRalanRehabMedik extends javax.swing.JDial
                     (ChkWicara.isSelected()==true?Valid.SetTgl(TglWicara.getSelectedItem()+""):"0000-00-00"),(ChkAkupungtur.isSelected()==true?Valid.SetTgl(TglAkupuntur.getSelectedItem()+""):"0000-00-00"),
                     (ChkTerapiLainnya.isSelected()==true?Valid.SetTgl(TglTerapilainnya.getSelectedItem()+""):"0000-00-00"),Edukasi.getText()
                 })==true){
+                    if(!Alergi.getText().equals("")){
+                        Sequel.menyimpan2("alergi_pasien","?,?",2,new String[]{TNoRM.getText(),Alergi.getText()},"no_rkm_medis=?","alergi=?",2,new String[]{Alergi.getText(),TNoRM.getText()});
+                    }
                     emptTeks();
             }
         }
@@ -2416,7 +2419,7 @@ public final class RMPenilaianAwalMedisRalanRehabMedik extends javax.swing.JDial
     private widget.Label LCount;
     private widget.TextArea Lainnya;
     private widget.editorpane LoadHTML;
-    private javax.swing.JMenuItem MnPenilaianMedis;
+    private widget.MenuItem MnPenilaianMedis;
     private widget.ComboBox Muskulos;
     private widget.TextBox Nadi;
     private widget.TextBox NmDokter;
@@ -2437,7 +2440,7 @@ public final class RMPenilaianAwalMedisRalanRehabMedik extends javax.swing.JDial
     private widget.TextBox TNoRM;
     private widget.TextBox TNoRw;
     private widget.TextBox TPasien;
-    private javax.swing.JTabbedPane TabRawat;
+    private widget.TabPane TabRawat;
     private widget.TextBox Tatalainnya;
     private widget.Tanggal TglAkupuntur;
     private widget.Tanggal TglAsuhan;
@@ -2501,7 +2504,7 @@ public final class RMPenilaianAwalMedisRalanRehabMedik extends javax.swing.JDial
     private widget.Label jLabel94;
     private widget.Label jLabel95;
     private widget.Label jLabel99;
-    private javax.swing.JPopupMenu jPopupMenu1;
+    private widget.PopupMenu jPopupMenu1;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator12;
     private javax.swing.JSeparator jSeparator13;
@@ -2748,8 +2751,8 @@ public final class RMPenilaianAwalMedisRalanRehabMedik extends javax.swing.JDial
     private void isRawat() {
         try {
             ps=koneksi.prepareStatement(
-                    "select reg_periksa.no_rkm_medis,pasien.nm_pasien, if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,reg_periksa.tgl_registrasi "+
-                    "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                    "select reg_periksa.no_rkm_medis,pasien.nm_pasien, if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,reg_periksa.tgl_registrasi,alergi_pasien.alergi "+
+                    "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis left join alergi_pasien on alergi_pasien.no_rkm_medis=pasien.no_rkm_medis "+
                     "where reg_periksa.no_rawat=?");
             try {
                 ps.setString(1,TNoRw.getText());
@@ -2760,6 +2763,7 @@ public final class RMPenilaianAwalMedisRalanRehabMedik extends javax.swing.JDial
                     TPasien.setText(rs.getString("nm_pasien"));
                     Jk.setText(rs.getString("jk"));
                     TglLahir.setText(rs.getString("tgl_lahir"));
+                    Alergi.setText(rs.getString("alergi"));
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -2831,6 +2835,9 @@ public final class RMPenilaianAwalMedisRalanRehabMedik extends javax.swing.JDial
                 (ChkWicara.isSelected()==true?Valid.SetTgl(TglWicara.getSelectedItem()+""):"0000-00-00"),(ChkAkupungtur.isSelected()==true?Valid.SetTgl(TglAkupuntur.getSelectedItem()+""):"0000-00-00"),
                 (ChkTerapiLainnya.isSelected()==true?Valid.SetTgl(TglTerapilainnya.getSelectedItem()+""):"0000-00-00"),Edukasi.getText(),tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
             })==true){
+               if(!Alergi.getText().equals("")){
+                   Sequel.menyimpan2("alergi_pasien","?,?",2,new String[]{TNoRM.getText(),Alergi.getText()},"no_rkm_medis=?","alergi=?",2,new String[]{Alergi.getText(),TNoRM.getText()});
+               }
                runBackground(() ->tampil());
                emptTeks();
                TabRawat.setSelectedIndex(1);

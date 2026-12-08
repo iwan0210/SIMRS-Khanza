@@ -46,6 +46,7 @@ import kepegawaian.DlgCariPetugas;
  * @author perpustakaan
  */
 public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
+    private Timer timerJam;
     private final DefaultTableModel tabMode;
     private Connection koneksi=koneksiDB.condb();
     private sekuel Sequel=new sekuel();
@@ -145,8 +146,8 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPopupMenu1 = new javax.swing.JPopupMenu();
-        MnPenilaianUlangNyeri = new javax.swing.JMenuItem();
+        jPopupMenu1 = new widget.PopupMenu();
+        MnPenilaianUlangNyeri = new widget.MenuItem();
         JK = new widget.TextBox();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
@@ -1290,7 +1291,7 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
     private widget.TextBox Lokasi;
     private widget.ComboBox Menit;
     private widget.ComboBox Menyebar;
-    private javax.swing.JMenuItem MnPenilaianUlangNyeri;
+    private widget.MenuItem MnPenilaianUlangNyeri;
     private widget.TextBox NmPetugas;
     private widget.ComboBox Nyeri;
     private widget.ComboBox NyeriHilang;
@@ -1328,7 +1329,7 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
     private widget.Label jLabel89;
     private widget.Label jLabel90;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JPopupMenu jPopupMenu1;
+    private widget.PopupMenu jPopupMenu1;
     private javax.swing.JSeparator jSeparator2;
     private javax.swing.JSeparator jSeparator9;
     private widget.panelisi panelGlass8;
@@ -1564,7 +1565,8 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
             }
         };
         // Timer
-        new Timer(1000, taskPerformer).start();
+        timerJam = new javax.swing.Timer(1000, taskPerformer);
+        timerJam.start();
     }
 
     private void ganti() {
@@ -1638,7 +1640,18 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
     
     @Override
     public void dispose() {
+        if (timerJam != null) {
+            timerJam.stop();
+        }
         executor.shutdownNow();
         super.dispose();
+    }
+    
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        if (timerJam != null && !timerJam.isRunning()) {
+            timerJam.start();
+        }
     }
 }

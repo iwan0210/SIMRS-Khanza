@@ -105,7 +105,7 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
         jLabel11 = new javax.swing.JLabel();
         BtnPrint = new widget.Button();
         BtnKeluar = new widget.Button();
-        TabRawat = new javax.swing.JTabbedPane();
+        TabRawat = new widget.TabPane();
         Scroll = new widget.ScrollPane();
         LoadHTML = new widget.editorpane();
         Scroll1 = new widget.ScrollPane();
@@ -500,7 +500,7 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
     private widget.ScrollPane Scroll;
     private widget.ScrollPane Scroll1;
     private widget.TextBox TCari;
-    private javax.swing.JTabbedPane TabRawat;
+    private widget.TabPane TabRawat;
     private widget.Tanggal Tgl1;
     private widget.Tanggal Tgl2;
     private widget.InternalFrame internalFrame1;
@@ -724,6 +724,7 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                 ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                 rs=ps.executeQuery();
                 while(rs.next()){                            
+                    nonota=rs.getString("no_nota");
                     if((rs.getString("nama_pasien").toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())||nonota.toLowerCase().trim().contains(TCari.getText().toLowerCase().trim()))){
                         htmlContent.append(                             
                             "<tr class='isi'>").append(
@@ -1136,6 +1137,7 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                 ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                 rs=ps.executeQuery();
                 while(rs.next()){                            
+                    nonota=rs.getString("no_nota");
                     if((rs.getString("nama_pasien").toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())||nonota.toLowerCase().trim().contains(TCari.getText().toLowerCase().trim()))){
                         htmlContent.append(                             
                             "<tr class='isi'>").append(

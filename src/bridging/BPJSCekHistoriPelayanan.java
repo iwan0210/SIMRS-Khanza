@@ -24,10 +24,6 @@ import fungsi.validasi;
 import fungsi.koneksiDB;
 import java.awt.Cursor;
 import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
-import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
-import java.time.LocalDate;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.concurrent.ExecutorService;
@@ -119,7 +115,9 @@ public final class BPJSCekHistoriPelayanan extends javax.swing.JDialog {
         }
         
         
-        Date Year = java.sql.Date.valueOf(LocalDate.now().minusDays(89));
+        Calendar cal = Calendar.getInstance();
+        cal.set(cal.get(Calendar.YEAR),cal.get(Calendar.MONTH)-2,1); // to get previous year add -1
+        Date Year = cal.getTime();
         DTPCari1.setDate(Year);
     }
     
@@ -163,7 +161,7 @@ public final class BPJSCekHistoriPelayanan extends javax.swing.JDialog {
         Scroll.setName("Scroll"); // NOI18N
         Scroll.setOpaque(true);
 
-        tbKamar.setAutoCreateRowSorter(true);
+        tbKamar.setAutoCreateRowSorter(false);
         tbKamar.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
         tbKamar.setName("tbKamar"); // NOI18N
         Scroll.setViewportView(tbKamar);

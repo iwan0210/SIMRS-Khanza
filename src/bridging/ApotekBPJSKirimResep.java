@@ -1314,7 +1314,6 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         
         String noKartu = Sequel.cariIsi("select no_peserta from pasien where no_rkm_medis = ?", tbResep.getValueAt(tbResep.getSelectedRow(), 3).toString());
         ApotekBPJSRiwayatPelayananObat form = new ApotekBPJSRiwayatPelayananObat(null, false);
-        form.setNoRm(noKartu);
         form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         form.setLocationRelativeTo(internalFrame1);
         form.setVisible(true);

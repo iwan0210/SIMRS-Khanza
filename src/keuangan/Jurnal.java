@@ -29,7 +29,7 @@ public class Jurnal {
             try {
                 rscek=pscek.executeQuery();
                 if(rscek.next()){
-                    if(rscek.getInt("debet")==rscek.getInt("kredit")){
+                    if(rscek.getDouble("debet")==rscek.getDouble("kredit")){
                         if(rscek.getInt("jml")>0){
                             nojur=Valid.autoNomer3("select ifnull(MAX(CONVERT(RIGHT(jurnal.no_jurnal,6),signed)),0) from jurnal where jurnal.tgl_jurnal='"+rscek.getString("tanggal")+"' ","JR"+rscek.getString("tanggal").replaceAll("-",""),6);
                             try {
@@ -43,6 +43,7 @@ public class Jurnal {
                                     ps.setString(5,jenis);
                                     ps.setString(6,keterangan);
                                     ps.executeUpdate();
+                                    Sequel.SimpanTrack("insert into jurnal values('"+nojur+"','"+nobukti+"','"+rscek.getString("tanggal")+"','"+rscek.getString("jam")+"','"+jenis+"','"+keterangan+"')");
                                  } catch (Exception e) {
                                     sukses=false;
                                     System.out.println("Notifikasi : "+e);
@@ -64,6 +65,7 @@ public class Jurnal {
                                         ps.setString(5,jenis);
                                         ps.setString(6,keterangan);
                                         ps.executeUpdate();
+                                        Sequel.SimpanTrack("insert into jurnal values('"+nojur+"','"+nobukti+"','"+rscek.getString("tanggal")+"','"+rscek.getString("jam")+"','"+jenis+"','"+keterangan+"')");
                                      } catch (Exception e) {
                                         sukses=false;
                                         System.out.println("Notifikasi : "+e);
@@ -85,6 +87,7 @@ public class Jurnal {
                                                ps2.setString(3,rs.getString(3));
                                                ps2.setString(4,rs.getString(4));
                                                ps2.addBatch();
+                                               Sequel.SimpanTrack("insert into detailjurnal values('"+nojur+"','"+rs.getString(1)+"','"+rs.getString(3)+"','"+rs.getString(4)+"')");
                                            } catch (Exception e) {
                                                sukses=false;
                                                System.out.println("Notifikasi sub : "+e);
@@ -104,7 +107,7 @@ public class Jurnal {
                                         try {
                                             rs=koneksi.prepareStatement("select sum(detailjurnal.debet),sum(detailjurnal.kredit) from detailjurnal where detailjurnal.no_jurnal='"+nojur+"'").executeQuery();
                                             while(rs.next()){
-                                                if(rs.getInt(1)!=rs.getInt(2)){
+                                                if(rs.getDouble(1)!=rs.getDouble(2)){
                                                     sukses=false;
                                                     System.out.println("Notif : Debet dan Kredit tidak sama");
                                                 }

@@ -181,13 +181,13 @@ public class DlgCariPeriksaRadiologi extends javax.swing.JDialog {
     private void initComponents() {
 
         Kd2 = new widget.TextBox();
-        jPopupMenu1 = new javax.swing.JPopupMenu();
-        MnCetakNota = new javax.swing.JMenuItem();
-        MnUbahDokterPetugas = new javax.swing.JMenuItem();
-        ppBerkasDigital = new javax.swing.JMenuItem();
-        ppRiwayat = new javax.swing.JMenuItem();
-        ppSudahKeluarBacaan = new javax.swing.JMenuItem();
-        ppBelumKeluarBacaan = new javax.swing.JMenuItem();
+        jPopupMenu1 = new widget.PopupMenu();
+        MnCetakNota = new widget.MenuItem();
+        MnUbahDokterPetugas = new widget.MenuItem();
+        ppBerkasDigital = new widget.MenuItem();
+        ppRiwayat = new widget.MenuItem();
+        ppSudahKeluarBacaan = new widget.MenuItem();
+        ppBelumKeluarBacaan = new widget.MenuItem();
         Penjab = new widget.TextBox();
         Jk = new widget.TextBox();
         Umur = new widget.TextBox();
@@ -240,7 +240,7 @@ public class DlgCariPeriksaRadiologi extends javax.swing.JDialog {
         BtnKeluar = new widget.Button();
         PanelAccor = new widget.PanelBiasa();
         ChkAccor = new widget.CekBox();
-        TabData = new javax.swing.JTabbedPane();
+        TabData = new widget.TabPane();
         FormPhoto = new widget.PanelBiasa();
         FormPass2 = new widget.PanelBiasa();
         btnAmbilPhoto = new widget.Button();
@@ -281,10 +281,10 @@ public class DlgCariPeriksaRadiologi extends javax.swing.JDialog {
         jPopupMenu1.setName("jPopupMenu1"); // NOI18N
 
         MnCetakNota.setBackground(new java.awt.Color(255, 255, 254));
-        MnCetakNota.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         MnCetakNota.setForeground(new java.awt.Color(50, 50, 50));
         MnCetakNota.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnCetakNota.setText("Cetak Nota Radiologi");
+        MnCetakNota.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         MnCetakNota.setName("MnCetakNota"); // NOI18N
         MnCetakNota.setPreferredSize(new java.awt.Dimension(220, 28));
         MnCetakNota.addActionListener(new java.awt.event.ActionListener() {
@@ -295,10 +295,10 @@ public class DlgCariPeriksaRadiologi extends javax.swing.JDialog {
         jPopupMenu1.add(MnCetakNota);
 
         MnUbahDokterPetugas.setBackground(new java.awt.Color(255, 255, 254));
-        MnUbahDokterPetugas.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         MnUbahDokterPetugas.setForeground(new java.awt.Color(50, 50, 50));
         MnUbahDokterPetugas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        MnUbahDokterPetugas.setText("Ubah P.J.Lab, Perujuk & Petugas");
+        MnUbahDokterPetugas.setText("Ubah P.J.Rad, Perujuk & Petugas");
+        MnUbahDokterPetugas.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         MnUbahDokterPetugas.setName("MnUbahDokterPetugas"); // NOI18N
         MnUbahDokterPetugas.setPreferredSize(new java.awt.Dimension(220, 28));
         MnUbahDokterPetugas.addActionListener(new java.awt.event.ActionListener() {
@@ -309,10 +309,10 @@ public class DlgCariPeriksaRadiologi extends javax.swing.JDialog {
         jPopupMenu1.add(MnUbahDokterPetugas);
 
         ppBerkasDigital.setBackground(new java.awt.Color(255, 255, 254));
-        ppBerkasDigital.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         ppBerkasDigital.setForeground(new java.awt.Color(50, 50, 50));
         ppBerkasDigital.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         ppBerkasDigital.setText("Berkas Digital Perawatan");
+        ppBerkasDigital.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         ppBerkasDigital.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         ppBerkasDigital.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         ppBerkasDigital.setName("ppBerkasDigital"); // NOI18N
@@ -840,7 +840,6 @@ public class DlgCariPeriksaRadiologi extends javax.swing.JDialog {
         PanelAccor.add(ChkAccor, java.awt.BorderLayout.WEST);
 
         TabData.setBackground(new java.awt.Color(254, 255, 254));
-        TabData.setForeground(new java.awt.Color(50, 50, 50));
         TabData.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabData.setName("TabData"); // NOI18N
         TabData.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -2003,7 +2002,43 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                     JOptionPane.showMessageDialog(rootPane,"Data billing sudah terverifikasi, data tidak boleh diubah.\nSilahkan hubungi bagian kasir/keuangan ..!!");
                     TCari.requestFocus();
                 }else{
-                    panggilMedis();
+                    try {
+                        ps5=koneksi.prepareStatement(
+                            "select periksa_radiologi.nip,petugas.nama,periksa_radiologi.dokter_perujuk,"+
+                            "periksa_radiologi.kd_dokter,dokter.nm_dokter from periksa_radiologi "+
+                            "inner join petugas on periksa_radiologi.nip=petugas.nip "+
+                            "inner join dokter on periksa_radiologi.kd_dokter=dokter.kd_dokter "+
+                            "where periksa_radiologi.no_rawat=? "+
+                            "and periksa_radiologi.tgl_periksa=? and periksa_radiologi.jam=?");  
+                        try {
+                            ps5.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
+                            ps5.setString(2,tbDokter.getValueAt(tbDokter.getSelectedRow(),3).toString());
+                            ps5.setString(3,tbDokter.getValueAt(tbDokter.getSelectedRow(),4).toString());
+                            rs5=ps5.executeQuery();
+                            if(rs5.next()){      
+                                KodePerujuk.setText(rs5.getString("dokter_perujuk"));
+                                NmPerujuk.setText(Sequel.CariDokter(rs5.getString("dokter_perujuk")));
+                                KodePj.setText(rs5.getString("kd_dokter"));
+                                NmDokterPj.setText(rs5.getString("nm_dokter"));
+                                KdPtgUbah.setText(rs5.getString("nip"));
+                                NmPtgUbah.setText(rs5.getString("nama"));
+                                WindowGantiDokterParamedis.setSize(600,130);
+                                WindowGantiDokterParamedis.setLocationRelativeTo(internalFrame1);
+                                WindowGantiDokterParamedis.setVisible(true);
+                            } 
+                        } catch (Exception e) {
+                            System.out.println("Notif : "+e);
+                        } finally{
+                            if(rs5!=null){
+                                rs5.close();
+                            }
+                            if(ps5!=null){
+                                ps5.close();
+                            }
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notif : "+e);
+                    }
                 }
             } 
         }
@@ -2243,8 +2278,8 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                 orthanc.AmbilJpg2(tbListDicom.getValueAt(tbListDicom.getSelectedRow(),2).toString());
                 try {
                     CloseableHttpClient httpClient = HttpClients.createDefault();
-                    HttpPost post = new HttpPost("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/radiologi/pages/upload/service.php");
-                    System.out.println("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/radiologi/pages/upload/service.php");
+                    HttpPost post = new HttpPost("https://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/radiologi/pages/upload/service.php");
+                    System.out.println("https://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/radiologi/pages/upload/service.php");
                     post.setHeader("Content-Type", "application/json");
                     post.addHeader("username", koneksiDB.USERHYBRIDWEB());
                     post.addHeader("password", koneksiDB.PASHYBRIDWEB());
@@ -2258,7 +2293,7 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                     "\"jam\":\""+JamDicari.getText()+"\"" +
                                 "}";
                     post.setEntity(new StringEntity(json));
-                    try (CloseableHttpResponse response = httpClient.execute(post)) {
+                    try (httpClient; CloseableHttpResponse response = httpClient.execute(post)) {
                         json=EntityUtils.toString(response.getEntity());
                         root = mapper.readTree(json);
                         JOptionPane.showMessageDialog(null,root.path("metadata").path("message").asText());
@@ -2321,8 +2356,8 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
     private widget.TextBox KodePerujuk;
     private widget.TextBox KodePj;
     private widget.editorpane LoadHTML;
-    private javax.swing.JMenuItem MnCetakNota;
-    private javax.swing.JMenuItem MnUbahDokterPetugas;
+    private widget.MenuItem MnCetakNota;
+    private widget.MenuItem MnUbahDokterPetugas;
     private widget.TextBox NmDokterPj;
     private widget.TextBox NmPerujuk;
     private widget.TextBox NmPtgUbah;
@@ -2338,7 +2373,7 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
     private widget.ScrollPane Scroll4;
     private widget.ScrollPane Scroll5;
     private widget.TextBox TCari;
-    private javax.swing.JTabbedPane TabData;
+    private widget.TabPane TabData;
     private widget.Tanggal Tgl1;
     private widget.Tanggal Tgl2;
     private widget.Label TglDicari;
@@ -2361,7 +2396,7 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
     private widget.Label jLabel6;
     private widget.Label jLabel7;
     private widget.Label jLabel9;
-    private javax.swing.JPopupMenu jPopupMenu1;
+    private widget.PopupMenu jPopupMenu1;
     private widget.TextBox kdmem;
     private widget.TextBox kdptg;
     private widget.Label label10;
@@ -2381,10 +2416,10 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
     private widget.panelisi panelisi1;
     private widget.panelisi panelisi3;
     private widget.panelisi panelisi8;
-    private javax.swing.JMenuItem ppBelumKeluarBacaan;
-    private javax.swing.JMenuItem ppBerkasDigital;
-    private javax.swing.JMenuItem ppRiwayat;
-    private javax.swing.JMenuItem ppSudahKeluarBacaan;
+    private widget.MenuItem ppBelumKeluarBacaan;
+    private widget.MenuItem ppBerkasDigital;
+    private widget.MenuItem ppRiwayat;
+    private widget.MenuItem ppSudahKeluarBacaan;
     private widget.ScrollPane scrollPane1;
     private widget.Table tbDokter;
     private widget.Table tbListDicom;
@@ -2582,46 +2617,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
         NoRawat.setText(pasien);
     }
 
-    private void panggilMedis() {
-        try {
-            ps5=koneksi.prepareStatement(
-                "select periksa_radiologi.nip,petugas.nama,periksa_radiologi.dokter_perujuk,"+
-                "periksa_radiologi.kd_dokter,dokter.nm_dokter from periksa_radiologi "+
-                "inner join petugas on periksa_radiologi.nip=petugas.nip "+
-                "inner join dokter on periksa_radiologi.kd_dokter=dokter.kd_dokter "+
-                "where periksa_radiologi.no_rawat=? "+
-                "and periksa_radiologi.tgl_periksa=? and periksa_radiologi.jam=?");  
-            try {
-                ps5.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
-                ps5.setString(2,tbDokter.getValueAt(tbDokter.getSelectedRow(),3).toString());
-                ps5.setString(3,tbDokter.getValueAt(tbDokter.getSelectedRow(),4).toString());
-                rs5=ps5.executeQuery();
-                if(rs5.next()){      
-                    KodePerujuk.setText(rs5.getString("dokter_perujuk"));
-                    NmPerujuk.setText(Sequel.CariDokter(rs5.getString("dokter_perujuk")));
-                    KodePj.setText(rs5.getString("kd_dokter"));
-                    NmDokterPj.setText(rs5.getString("nm_dokter"));
-                    KdPtgUbah.setText(rs5.getString("nip"));
-                    NmPtgUbah.setText(rs5.getString("nama"));
-                    WindowGantiDokterParamedis.setSize(600,130);
-                    WindowGantiDokterParamedis.setLocationRelativeTo(internalFrame1);
-                    WindowGantiDokterParamedis.setVisible(true);
-                } 
-            } catch (Exception e) {
-                System.out.println("Notif : "+e);
-            } finally{
-                if(rs5!=null){
-                    rs5.close();
-                }
-                if(ps5!=null){
-                    ps5.close();
-                }
-            }
-        } catch (Exception e) {
-            System.out.println("Notif : "+e);
-        }
-    }
- 
     private void isPhoto(){
         if(ChkAccor.isSelected()==true){
             PanelDataDicari.setVisible(true);
@@ -2762,11 +2757,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                 }
             }
         }
-    }
-    
-    public void tampil2() {
-        statushasil="";
-        runBackground(() -> tampil());
     }
     
     private void runBackground(Runnable task) {

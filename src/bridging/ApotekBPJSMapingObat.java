@@ -51,11 +51,10 @@ public final class ApotekBPJSMapingObat extends javax.swing.JDialog {
     private PreparedStatement ps;
     private ResultSet rs;    
     private int i=0;
-    private String generik="",prb="0",kronis="0",kemo="0";
-    private DlgBarang barang=new DlgBarang(null,false);
-    private ApotekBPJSCekReferensiDPHO barangbpjs=new ApotekBPJSCekReferensiDPHO(null,false);
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private DlgBarang barang;
+    private ApotekBPJSCekReferensiDPHO barangbpjs;
     
 
     /** Creates new form DlgJnsPerawatanRalan
@@ -69,7 +68,7 @@ public final class ApotekBPJSMapingObat extends javax.swing.JDialog {
         setSize(628,674);
 
         tabMode=new DefaultTableModel(null,new Object[]{
-            "Kode Obat RS","Nama Obat RS","Kode Obat BPJS","Nama Obat Apotek BPJS","PRB", "Kronis", "Kemo", "Generik"}){
+            "Kode Obat RS","Nama Obat RS","Kode Obat BPJS","Nama Obat Apotek BPJS"}){
              @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
         tbJnsPerawatan.setModel(tabMode);
@@ -77,7 +76,7 @@ public final class ApotekBPJSMapingObat extends javax.swing.JDialog {
         tbJnsPerawatan.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbJnsPerawatan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < 4; i++) {
             TableColumn column = tbJnsPerawatan.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(100);
@@ -87,22 +86,13 @@ public final class ApotekBPJSMapingObat extends javax.swing.JDialog {
                 column.setPreferredWidth(100);
             }else if(i==3){
                 column.setPreferredWidth(260);
-            }else if(i==4){
-                column.setPreferredWidth(30);
-            }else if(i==5){
-                column.setPreferredWidth(30);
-            }else if(i==6){
-                column.setPreferredWidth(30);
-            }else if(i==7){
-                column.setPreferredWidth(100);
             }
         }
         tbJnsPerawatan.setDefaultRenderer(Object.class, new WarnaTable());
 
         kdobat.setDocument(new batasInput((byte)5).getKata(kdobat)); 
         KdObatBPJS.setDocument(new batasInput((byte)15).getKata(KdObatBPJS)); 
-        TCari.setDocument(new batasInput((byte)100).getKata(TCari));
-
+        TCari.setDocument(new batasInput((byte)100).getKata(TCari)); 
     }
 
     /** This method is called from within the constructor to
@@ -158,7 +148,7 @@ public final class ApotekBPJSMapingObat extends javax.swing.JDialog {
         Scroll.setName("Scroll"); // NOI18N
         Scroll.setOpaque(true);
 
-        tbJnsPerawatan.setAutoCreateRowSorter(true);
+        tbJnsPerawatan.setAutoCreateRowSorter(false);
         tbJnsPerawatan.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
         tbJnsPerawatan.setName("tbJnsPerawatan"); // NOI18N
         tbJnsPerawatan.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -485,8 +475,8 @@ public final class ApotekBPJSMapingObat extends javax.swing.JDialog {
         }else if(KdObatBPJS.getText().trim().equals("")||NmObatBPJS.getText().trim().equals("")){
             Valid.textKosong(KdObatBPJS,"Obat Apotek BPJS");
         }else{
-            if(Sequel.menyimpantf("maping_obat_apotek_bpjs","?,?,?,?,?,?,?","Mapping Obat",7,new String[]{
-                kdobat.getText(),KdObatBPJS.getText(),NmObatBPJS.getText(),prb,kronis,kemo,generik
+            if(Sequel.menyimpantf("maping_obat_apotek_bpjs","?,?,?","Mapping Obat",3,new String[]{
+                kdobat.getText(),KdObatBPJS.getText(),NmObatBPJS.getText()
             })==true){
                 tabMode.addRow(new Object[]{
                     kdobat.getText(),TObat.getText(),KdObatBPJS.getText(),NmObatBPJS.getText()
@@ -535,8 +525,8 @@ public final class ApotekBPJSMapingObat extends javax.swing.JDialog {
             Valid.textKosong(KdObatBPJS,"Obat Apotek BPJS");
         }else{
             if(tbJnsPerawatan.getSelectedRow()>-1){
-                if(Sequel.mengedittf("maping_obat_apotek_bpjs","kode_brng=?","kode_brng=?,kode_brng_apotek_bpjs=?,nama_brng_apotek_bpjs=?,prb=?,kronis=?,kemo=?,generik=?",8,new String[]{
-                        kdobat.getText(),KdObatBPJS.getText(),NmObatBPJS.getText(),prb,kronis,kemo,generik,tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),0).toString()
+                if(Sequel.mengedittf("maping_obat_apotek_bpjs","kode_brng=?","kode_brng=?,kode_brng_apotek_bpjs=?,nama_brng_apotek_bpjs=?",4,new String[]{
+                        kdobat.getText(),KdObatBPJS.getText(),NmObatBPJS.getText(),tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),0).toString()
                     })==true){
                     tabMode.setValueAt(kdobat.getText(),tbJnsPerawatan.getSelectedRow(),0);
                     tabMode.setValueAt(TObat.getText(),tbJnsPerawatan.getSelectedRow(),1);
@@ -659,10 +649,6 @@ private void btnPoliBPJSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                 if(barangbpjs.getTable().getSelectedRow()!= -1){                   
                     KdObatBPJS.setText(barangbpjs.getTable().getValueAt(barangbpjs.getTable().getSelectedRow(),0).toString());
                     NmObatBPJS.setText(barangbpjs.getTable().getValueAt(barangbpjs.getTable().getSelectedRow(),1).toString());
-                    prb=barangbpjs.getTable().getValueAt(barangbpjs.getTable().getSelectedRow(),2).toString().equals("True") ? "1" : "0";
-                    kronis=barangbpjs.getTable().getValueAt(barangbpjs.getTable().getSelectedRow(),3).toString().equals("True") ? "1" : "0";
-                    kemo=barangbpjs.getTable().getValueAt(barangbpjs.getTable().getSelectedRow(),4).toString().equals("True") ? "1" : "0";
-                    generik=barangbpjs.getTable().getValueAt(barangbpjs.getTable().getSelectedRow(),7).toString();
                     KdObatBPJS.requestFocus();
                 }   
                 barangbpjs=null;
@@ -763,12 +749,10 @@ private void btnPoliBPJSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     private void tampil() {
         Valid.tabelKosong(tabMode);
         try{
-           ps=koneksi.prepareStatement(
-                   "select maping_obat_apotek_bpjs.kode_brng,databarang.nama_brng,maping_obat_apotek_bpjs.kode_brng_apotek_bpjs,maping_obat_apotek_bpjs.nama_brng_apotek_bpjs,"+
-                   "maping_obat_apotek_bpjs.prb,maping_obat_apotek_bpjs.kronis,maping_obat_apotek_bpjs.kemo,maping_obat_apotek_bpjs.generik " +
-                   "from maping_obat_apotek_bpjs inner join databarang on maping_obat_apotek_bpjs.kode_brng=databarang.kode_brng where "+
-                   "maping_obat_apotek_bpjs.kode_brng like ? or databarang.nama_brng like ? or maping_obat_apotek_bpjs.kode_brng_apotek_bpjs like ? or maping_obat_apotek_bpjs.nama_brng_apotek_bpjs like ? order by databarang.nama_brng");
-
+            ps=koneksi.prepareStatement(
+               "select maping_obat_apotek_bpjs.kode_brng,databarang.nama_brng,maping_obat_apotek_bpjs.kode_brng_apotek_bpjs,maping_obat_apotek_bpjs.nama_brng_apotek_bpjs from maping_obat_apotek_bpjs inner join databarang on maping_obat_apotek_bpjs.kode_brng=databarang.kode_brng "+
+               (TCari.getText().trim().equals("")?"":"where maping_obat_apotek_bpjs.kode_brng like ? or databarang.nama_brng like ? or maping_obat_apotek_bpjs.kode_brng_apotek_bpjs like ? or maping_obat_apotek_bpjs.nama_brng_apotek_bpjs like ?")+"order by databarang.nama_brng"
+            );
             try {
                 if(!TCari.getText().trim().equals("")){
                     ps.setString(1,"%"+TCari.getText()+"%");
@@ -780,8 +764,7 @@ private void btnPoliBPJSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabMode.addRow(new Object[]{
-                        rs.getString("kode_brng"),rs.getString("nama_brng"),rs.getString("kode_brng_apotek_bpjs"),rs.getString("nama_brng_apotek_bpjs"),
-                        (rs.getInt("prb") == 1) ? "Ya" : "Tidak",(rs.getInt("kronis") == 1) ? "Ya" : "Tidak",(rs.getInt("kemo") == 1) ? "Ya" : "Tidak",rs.getString("generik")
+                        rs.getString("kode_brng"),rs.getString("nama_brng"),rs.getString("kode_brng_apotek_bpjs"),rs.getString("nama_brng_apotek_bpjs")
                     });
                 }
             } catch (Exception e) {
@@ -814,10 +797,6 @@ private void btnPoliBPJSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
            TObat.setText(tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),1).toString());
            KdObatBPJS.setText(tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),2).toString());
            NmObatBPJS.setText(tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),3).toString());
-           prb=tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),3).toString().equals("Ya") ? "1" : "0";
-           kronis=tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),3).toString().equals("Ya") ? "1" : "0";
-           kemo=tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),3).toString().equals("Ya") ? "1" : "0";
-           generik=tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),3).toString();
         }
     }
     

@@ -616,6 +616,15 @@ public final class validasi {
         cmb.setSelectedItem(year);
     }
 
+    public void LoadTahun2(JComboBox cmb){        
+        cmb.removeAllItems();
+        cmb.addItem("");
+        for(i =year;i>=1980;i--){
+            cmb.addItem(i);
+        }
+        cmb.setSelectedItem("");
+    }
+
     public void LoadTahunAkd(JComboBox cmb){
         cmb.removeAllItems();
         for(i = 1950;i<=year;i++){
@@ -1020,6 +1029,22 @@ public final class validasi {
         } catch (Exception ex) {
            System.out.println("Notifikasi : "+ex);
         } 
+    }
+
+    public void pindah(java.awt.event.KeyEvent evt,java.awt.Component kiri,java.awt.Component kanan){
+        if(evt.getKeyCode()==KeyEvent.VK_ENTER){
+            kanan.requestFocus();
+        }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
+            kiri.requestFocus();
+        }
+    }
+    
+    public void pindah2(java.awt.event.KeyEvent evt,java.awt.Component kiri,java.awt.Component kanan){
+        if(evt.getKeyCode()==KeyEvent.VK_TAB){
+            kanan.requestFocus();
+        }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
+            kiri.requestFocus();
+        }
     }
 
 

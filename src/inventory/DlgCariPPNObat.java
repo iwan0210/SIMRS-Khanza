@@ -136,13 +136,12 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
         tbPembelian.setDefaultRenderer(Object.class, new WarnaTable());
 
         tabMode3=new DefaultTableModel(null,new String[]{
-                "Tgl.Nota","No.Nota","Nama Pasien","Total","PPN","Total+PPN","Dokter"
+                "Tgl.Nota","No.Nota","Nama Pasien","Total","PPN","Total+PPN"
             }){
              @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
              Class[] types = new Class[] {
                 java.lang.String.class,java.lang.String.class,java.lang.String.class,
-                java.lang.Double.class,java.lang.Double.class,java.lang.Double.class,
-                java.lang.String.class
+                java.lang.Double.class,java.lang.Double.class,java.lang.Double.class
              };
              @Override
              public Class getColumnClass(int columnIndex) {
@@ -154,7 +153,7 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
         tbRawatJalan.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbRawatJalan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 7; i++) {
+        for (i = 0; i < 6; i++) {
             TableColumn column = tbRawatJalan.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(70);
@@ -168,8 +167,6 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
                 column.setPreferredWidth(70);
             }else if(i==5){
                 column.setPreferredWidth(90);
-            }else if(i==6){
-                column.setPreferredWidth(200);
             }
         }
         tbRawatJalan.setDefaultRenderer(Object.class, new WarnaTable());
@@ -300,7 +297,7 @@ public final class DlgCariPPNObat extends javax.swing.JDialog {
 
         TKd = new widget.TextBox();
         internalFrame1 = new widget.InternalFrame();
-        TabRawat = new javax.swing.JTabbedPane();
+        TabRawat = new widget.TabPane();
         Scroll = new widget.ScrollPane();
         tbPengadaan = new widget.Table();
         Scroll2 = new widget.ScrollPane();
@@ -876,7 +873,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     private widget.ScrollPane Scroll6;
     private widget.TextBox TCari;
     private widget.TextBox TKd;
-    private javax.swing.JTabbedPane TabRawat;
+    private widget.TabPane TabRawat;
     private widget.Tanggal Tgl1;
     private widget.Tanggal Tgl2;
     private widget.InternalFrame internalFrame1;
@@ -1005,11 +1002,10 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         try {
             Valid.tabelKosong(tabMode3);
             ps=koneksi.prepareStatement(
-                    "select nota_jalan.tanggal,nota_jalan.no_nota,pasien.no_rkm_medis,pasien.nm_pasien,nota_jalan.no_rawat, dokter.nm_dokter "+
+                    "select nota_jalan.tanggal,nota_jalan.no_nota,pasien.no_rkm_medis,pasien.nm_pasien,nota_jalan.no_rawat "+
                     "from nota_jalan inner join reg_periksa on nota_jalan.no_rawat=reg_periksa.no_rawat "+
-                    "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis " +
-                    "inner join dokter on reg_periksa.kd_dokter = dokter.kd_dokter where nota_jalan.tanggal between ? and ? "+
-                    (!TCari.getText().trim().equals("")?"and (nota_jalan.no_nota like ? or pasien.no_rkm_medis like ? or pasien.nm_pasien like ? or dokter.nm_dokter like ?) ":"")+
+                    "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis where nota_jalan.tanggal between ? and ? "+
+                    (!TCari.getText().trim().equals("")?"and (nota_jalan.no_nota like ? or pasien.no_rkm_medis like ? or pasien.nm_pasien like ?) ":"")+
                     "order by nota_jalan.tanggal,nota_jalan.no_nota ");
             try {
                 ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
@@ -1018,7 +1014,6 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     ps.setString(3,"%"+TCari.getText()+"%");
                     ps.setString(4,"%"+TCari.getText()+"%");
                     ps.setString(5,"%"+TCari.getText()+"%");
-                    ps.setString(6,"%"+TCari.getText()+"%");
                 }
                 rs=ps.executeQuery();
                 total=0;
@@ -1033,12 +1028,12 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     totalsemua=totalsemua+obatdibayar;
                     tabMode3.addRow(new Object[]{
                         rs.getString("tanggal"),rs.getString("no_nota"),rs.getString("no_rkm_medis")+" "+rs.getString("nm_pasien"),
-                        obat,ppnobat,obatdibayar,rs.getString("nm_dokter")
+                        obat,ppnobat,obatdibayar
                     });
                 }
                 if(total>0){
                     tabMode3.addRow(new Object[]{
-                        "","","Total :",total,totalppn,totalsemua,""
+                        "","","Total :",total,totalppn,totalsemua
                     });
                 }
             } catch (Exception e) {

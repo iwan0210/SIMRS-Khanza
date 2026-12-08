@@ -143,7 +143,7 @@ public final class SiranapKetersediaanKamar extends javax.swing.JDialog {
         isForm(); 
         
         try {
-            prop.loadFromXML(new FileInputStream("setting/database.xml"));
+            try (FileInputStream fisx = new FileInputStream("setting/database.xml")) { prop.loadFromXML(fisx); }
             URL = prop.getProperty("URLAPISIRS");
             idrs=koneksiDB.IDSIRS();
         } catch (Exception e) {
@@ -227,7 +227,7 @@ public final class SiranapKetersediaanKamar extends javax.swing.JDialog {
         Scroll.setName("Scroll"); // NOI18N
         Scroll.setOpaque(true);
 
-        tbJnsPerawatan.setAutoCreateRowSorter(true);
+        tbJnsPerawatan.setAutoCreateRowSorter(false);
         tbJnsPerawatan.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
         tbJnsPerawatan.setName("tbJnsPerawatan"); // NOI18N
         tbJnsPerawatan.addMouseListener(new java.awt.event.MouseAdapter() {

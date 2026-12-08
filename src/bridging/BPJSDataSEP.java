@@ -428,32 +428,32 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        Popup = new javax.swing.JPopupMenu();
-        ppSEP = new javax.swing.JMenuItem();
-        ppSEP1 = new javax.swing.JMenuItem();
-        ppSEP2 = new javax.swing.JMenuItem();
-        ppSEP3 = new javax.swing.JMenuItem();
-        ppSEP4 = new javax.swing.JMenuItem();
-        ppSEP5 = new javax.swing.JMenuItem();
-        ppSEP6 = new javax.swing.JMenuItem();
-        ppSEP7 = new javax.swing.JMenuItem();
-        ppPulang = new javax.swing.JMenuItem();
-        ppDetailSEPPeserta = new javax.swing.JMenuItem();
-        ppRujukan = new javax.swing.JMenuItem();
-        ppDaftarRujukan = new javax.swing.JMenuItem();
-        MnRujukanKhusus = new javax.swing.JMenuItem();
-        ppSuratKontrol = new javax.swing.JMenuItem();
-        ppSuratPRI = new javax.swing.JMenuItem();
-        ppProgramPRB = new javax.swing.JMenuItem();
-        ppSuplesiJasaRaharja = new javax.swing.JMenuItem();
-        ppDataIndukKecelakaan = new javax.swing.JMenuItem();
-        ppDataSEPInternal = new javax.swing.JMenuItem();
-        ppRiwayatPerawatan = new javax.swing.JMenuItem();
-        ppSepRujukSama = new javax.swing.JMenuItem();
-        ppSepRujukBeda = new javax.swing.JMenuItem();
-        ppCekSEPApotekBPJS = new javax.swing.JMenuItem();
-        ppTampilSEPRawatJalan = new javax.swing.JMenuItem();
-        ppTampilSEPRawatInap = new javax.swing.JMenuItem();
+        Popup = new widget.PopupMenu();
+        ppSEP = new widget.MenuItem();
+        ppSEP1 = new widget.MenuItem();
+        ppSEP2 = new widget.MenuItem();
+        ppSEP3 = new widget.MenuItem();
+        ppSEP4 = new widget.MenuItem();
+        ppSEP5 = new widget.MenuItem();
+        ppSEP6 = new widget.MenuItem();
+        ppSEP7 = new widget.MenuItem();
+        ppPulang = new widget.MenuItem();
+        ppDetailSEPPeserta = new widget.MenuItem();
+        ppRujukan = new widget.MenuItem();
+        ppDaftarRujukan = new widget.MenuItem();
+        MnRujukanKhusus = new widget.MenuItem();
+        ppSuratKontrol = new widget.MenuItem();
+        ppSuratPRI = new widget.MenuItem();
+        ppProgramPRB = new widget.MenuItem();
+        ppSuplesiJasaRaharja = new widget.MenuItem();
+        ppDataIndukKecelakaan = new widget.MenuItem();
+        ppDataSEPInternal = new widget.MenuItem();
+        ppRiwayatPerawatan = new widget.MenuItem();
+        ppSepRujukSama = new widget.MenuItem();
+        ppSepRujukBeda = new widget.MenuItem();
+        ppCekSEPApotekBPJS = new widget.MenuItem();
+        ppTampilSEPRawatJalan = new widget.MenuItem();
+        ppTampilSEPRawatInap = new widget.MenuItem();
         WindowUpdatePulang = new javax.swing.JDialog();
         internalFrame5 = new widget.InternalFrame();
         BtnCloseIn4 = new widget.Button();
@@ -495,13 +495,13 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         Catatan1 = new widget.TextBox();
         jLabel50 = new widget.Label();
         TanggalKunjungRujukan = new widget.Tanggal();
-        Popup1 = new javax.swing.JPopupMenu();
-        ppPengajuan = new javax.swing.JMenuItem();
-        ppPengajuan1 = new javax.swing.JMenuItem();
-        ppPengajuan2 = new javax.swing.JMenuItem();
-        ppPengajuan3 = new javax.swing.JMenuItem();
-        ppAmbilSep = new javax.swing.JMenuItem();
-        ppStatusFinger = new javax.swing.JMenuItem();
+        Popup1 = new widget.PopupMenu();
+        ppPengajuan = new widget.MenuItem();
+        ppPengajuan1 = new widget.MenuItem();
+        ppPengajuan2 = new widget.MenuItem();
+        ppPengajuan3 = new widget.MenuItem();
+        ppAmbilSep = new widget.MenuItem();
+        ppStatusFinger = new widget.MenuItem();
         WindowCariSEP = new javax.swing.JDialog();
         internalFrame7 = new widget.InternalFrame();
         BtnCloseIn6 = new widget.Button();
@@ -510,14 +510,14 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         NoSEP = new widget.TextBox();
         BtnCari1 = new widget.Button();
         NIK = new widget.TextBox();
-        popupRujukan = new javax.swing.JPopupMenu();
-        ppCekRujukan = new javax.swing.JMenuItem();
-        ppCekRujukan1 = new javax.swing.JMenuItem();
-        ppCetakRujukan = new javax.swing.JMenuItem();
-        popupSuplesi = new javax.swing.JPopupMenu();
-        ppCekSuplesi = new javax.swing.JMenuItem();
+        popupRujukan = new widget.PopupMenu();
+        ppCekRujukan = new widget.MenuItem();
+        ppCekRujukan1 = new widget.MenuItem();
+        ppCetakRujukan = new widget.MenuItem();
+        popupSuplesi = new widget.PopupMenu();
+        ppCekSuplesi = new widget.MenuItem();
         internalFrame1 = new widget.InternalFrame();
-        TabRawat = new javax.swing.JTabbedPane();
+        TabRawat = new widget.TabPane();
         internalFrame2 = new widget.InternalFrame();
         Scroll1 = new widget.ScrollPane();
         FormInput = new widget.PanelBiasa();
@@ -3229,7 +3229,11 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
 }//GEN-LAST:event_TCariKeyPressed
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
-        runBackground(() ->tampil());
+        if(TabRawat.getSelectedIndex()==1){
+            runBackground(() ->tampil());
+        }else if(TabRawat.getSelectedIndex()==2){
+            runBackground(() ->tampilInternal());
+        }
 }//GEN-LAST:event_BtnCariActionPerformed
 
     private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCariKeyPressed
@@ -6263,7 +6267,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
     private widget.Label LabelPoli5;
     private widget.Label LabelPoli6;
     private widget.ComboBox LakaLantas;
-    private javax.swing.JMenuItem MnRujukanKhusus;
+    private widget.MenuItem MnRujukanKhusus;
     private widget.TextBox NIK;
     private widget.ComboBox NaikKelas;
     private widget.TextBox NmDPJP;
@@ -6291,8 +6295,8 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
     private widget.ComboBox Pembiayaan;
     private widget.TextBox PenanggungJawab;
     private widget.ComboBox Penunjang;
-    private javax.swing.JPopupMenu Popup;
-    private javax.swing.JPopupMenu Popup1;
+    private widget.PopupMenu Popup;
+    private widget.PopupMenu Popup1;
     private widget.ScrollPane Scroll;
     private widget.ScrollPane Scroll1;
     private widget.ScrollPane Scroll2;
@@ -6304,7 +6308,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
     private widget.TextBox TNoRM;
     private widget.TextBox TNoRw;
     private widget.TextBox TPasien;
-    private javax.swing.JTabbedPane TabRawat;
+    private widget.TabPane TabRawat;
     private widget.Tanggal TanggalKKL;
     private widget.Tanggal TanggalKematian;
     private widget.Tanggal TanggalKunjungRujukan;
@@ -6396,42 +6400,42 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
     private widget.panelisi panelGlass10;
     private widget.panelisi panelGlass8;
     private widget.panelisi panelGlass9;
-    private javax.swing.JPopupMenu popupRujukan;
-    private javax.swing.JPopupMenu popupSuplesi;
-    private javax.swing.JMenuItem ppAmbilSep;
-    private javax.swing.JMenuItem ppCekRujukan;
-    private javax.swing.JMenuItem ppCekRujukan1;
-    private javax.swing.JMenuItem ppCekSEPApotekBPJS;
-    private javax.swing.JMenuItem ppCekSuplesi;
-    private javax.swing.JMenuItem ppCetakRujukan;
-    private javax.swing.JMenuItem ppDaftarRujukan;
-    private javax.swing.JMenuItem ppDataIndukKecelakaan;
-    private javax.swing.JMenuItem ppDataSEPInternal;
-    private javax.swing.JMenuItem ppDetailSEPPeserta;
-    private javax.swing.JMenuItem ppPengajuan;
-    private javax.swing.JMenuItem ppPengajuan1;
-    private javax.swing.JMenuItem ppPengajuan2;
-    private javax.swing.JMenuItem ppPengajuan3;
-    private javax.swing.JMenuItem ppProgramPRB;
-    private javax.swing.JMenuItem ppPulang;
-    private javax.swing.JMenuItem ppRiwayatPerawatan;
-    private javax.swing.JMenuItem ppRujukan;
-    private javax.swing.JMenuItem ppSEP;
-    private javax.swing.JMenuItem ppSEP1;
-    private javax.swing.JMenuItem ppSEP2;
-    private javax.swing.JMenuItem ppSEP3;
-    private javax.swing.JMenuItem ppSEP4;
-    private javax.swing.JMenuItem ppSEP5;
-    private javax.swing.JMenuItem ppSEP6;
-    private javax.swing.JMenuItem ppSEP7;
-    private javax.swing.JMenuItem ppSepRujukBeda;
-    private javax.swing.JMenuItem ppSepRujukSama;
-    private javax.swing.JMenuItem ppStatusFinger;
-    private javax.swing.JMenuItem ppSuplesiJasaRaharja;
-    private javax.swing.JMenuItem ppSuratKontrol;
-    private javax.swing.JMenuItem ppSuratPRI;
-    private javax.swing.JMenuItem ppTampilSEPRawatInap;
-    private javax.swing.JMenuItem ppTampilSEPRawatJalan;
+    private widget.PopupMenu popupRujukan;
+    private widget.PopupMenu popupSuplesi;
+    private widget.MenuItem ppAmbilSep;
+    private widget.MenuItem ppCekRujukan;
+    private widget.MenuItem ppCekRujukan1;
+    private widget.MenuItem ppCekSEPApotekBPJS;
+    private widget.MenuItem ppCekSuplesi;
+    private widget.MenuItem ppCetakRujukan;
+    private widget.MenuItem ppDaftarRujukan;
+    private widget.MenuItem ppDataIndukKecelakaan;
+    private widget.MenuItem ppDataSEPInternal;
+    private widget.MenuItem ppDetailSEPPeserta;
+    private widget.MenuItem ppPengajuan;
+    private widget.MenuItem ppPengajuan1;
+    private widget.MenuItem ppPengajuan2;
+    private widget.MenuItem ppPengajuan3;
+    private widget.MenuItem ppProgramPRB;
+    private widget.MenuItem ppPulang;
+    private widget.MenuItem ppRiwayatPerawatan;
+    private widget.MenuItem ppRujukan;
+    private widget.MenuItem ppSEP;
+    private widget.MenuItem ppSEP1;
+    private widget.MenuItem ppSEP2;
+    private widget.MenuItem ppSEP3;
+    private widget.MenuItem ppSEP4;
+    private widget.MenuItem ppSEP5;
+    private widget.MenuItem ppSEP6;
+    private widget.MenuItem ppSEP7;
+    private widget.MenuItem ppSepRujukBeda;
+    private widget.MenuItem ppSepRujukSama;
+    private widget.MenuItem ppStatusFinger;
+    private widget.MenuItem ppSuplesiJasaRaharja;
+    private widget.MenuItem ppSuratKontrol;
+    private widget.MenuItem ppSuratPRI;
+    private widget.MenuItem ppTampilSEPRawatInap;
+    private widget.MenuItem ppTampilSEPRawatJalan;
     private widget.Table tbDataSEP;
     private widget.Table tbDataSEPInternal;
     // End of variables declaration//GEN-END:variables
@@ -7235,6 +7239,8 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
                                prb="";
                            } 
                         }
+
+                        JOptionPane.showMessageDialog(null,"No.SEP ini sudah terbit sebelumnya, terdeteksi sebagai SEP internal.\nBerpotensi tidak dibayar BPJS...!!");
 
                         emptTeks();
                     }

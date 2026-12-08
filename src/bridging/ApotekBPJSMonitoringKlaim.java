@@ -168,7 +168,7 @@ public final class ApotekBPJSMonitoringKlaim extends javax.swing.JDialog {
         Scroll.setName("Scroll"); // NOI18N
         Scroll.setOpaque(true);
 
-        tbKamar.setAutoCreateRowSorter(true);
+        tbKamar.setAutoCreateRowSorter(false);
         tbKamar.setName("tbKamar"); // NOI18N
         Scroll.setViewportView(tbKamar);
 
@@ -492,7 +492,7 @@ public final class ApotekBPJSMonitoringKlaim extends javax.swing.JDialog {
                     }else{
                         for(JsonNode list:response.path("listsep")){
                             if(list.path("nosepapotek").asText().contains(TCari.getText())||list.path("nosepaasal").asText().contains(TCari.getText())||
-                                    list.path("nokapst").asText().contains(TCari.getText())||list.path("nmpst").asText().contains(TCari.getText())||
+                                    list.path("nokartu").asText().contains(TCari.getText())||list.path("namapeserta").asText().contains(TCari.getText())||
                                     list.path("tglpelayanan").asText().contains(TCari.getText())){
                                 tabMode.addRow(new Object[]{
                                     list.path("nosepapotek").asText(),list.path("nosepaasal").asText(),list.path("nokapst").asText(),

@@ -49,6 +49,7 @@ import keuangan.Jurnal;
  * @author dosen
  */
 public final class LabKeslingBayarTagihanPengujianSampel extends javax.swing.JDialog {
+    private Timer timerJam;
     private final DefaultTableModel tabMode,tabModeAkunBayar;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
@@ -256,7 +257,7 @@ public final class LabKeslingBayarTagihanPengujianSampel extends javax.swing.JDi
         NoBayar = new widget.TextBox();
         jLabel6 = new widget.Label();
         DibayarOleh = new widget.TextBox();
-        TabData = new javax.swing.JTabbedPane();
+        TabData = new widget.TabPane();
         Scroll2 = new widget.ScrollPane();
         tbValidasi = new widget.Table();
         scrollPane8 = new widget.ScrollPane();
@@ -986,7 +987,7 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
     private widget.ScrollPane Scroll2;
     private widget.TextBox TCari;
     public widget.TextBox TKembali;
-    private javax.swing.JTabbedPane TabData;
+    private widget.TabPane TabData;
     private widget.TextBox TagihanPPn;
     private widget.Tanggal TanggalValidasi;
     private widget.TextBox TitikSampel;
@@ -1102,7 +1103,8 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
             }
         };
         // Timer
-        new Timer(1000, taskPerformer).start();
+        timerJam = new javax.swing.Timer(1000, taskPerformer);
+        timerJam.start();
     }
 
     public void isCek(){        
@@ -1361,7 +1363,18 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
     
     @Override
     public void dispose() {
+        if (timerJam != null) {
+            timerJam.stop();
+        }
         executor.shutdownNow();
         super.dispose();
+    }
+    
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        if (timerJam != null && !timerJam.isRunning()) {
+            timerJam.start();
+        }
     }
 }

@@ -37,7 +37,6 @@ import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
-import org.springframework.web.client.HttpStatusCodeException;
 
 /**
  *
@@ -168,9 +167,9 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPopupMenu1 = new javax.swing.JPopupMenu();
-        ppPilihSemua = new javax.swing.JMenuItem();
-        ppBersihkan = new javax.swing.JMenuItem();
+        jPopupMenu1 = new widget.PopupMenu();
+        ppPilihSemua = new widget.MenuItem();
+        ppBersihkan = new widget.MenuItem();
         LoadHTML = new widget.editorpane();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
@@ -629,11 +628,8 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
                                 tbObat.setValueAt(false,i,0);
                             }
                         }
-                    } catch (HttpStatusCodeException e) {
-                        System.out.println("Notifikasi Bridging (HTTP " + e.getStatusCode().value() + ") : " + e.getMessage());
-                        System.out.println("Error Response JSON : " + e.getResponseBodyAsString());
-                    } catch (Exception e) {
-                        System.out.println("Notifikasi Bridging : " + e);
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Bridging : "+e);
                     }
                 } catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -735,11 +731,8 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
                         json=api.getRest().exchange(link+"/Composition/"+tbObat.getValueAt(i,11).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                         System.out.println("Result JSON : "+json);
                         tbObat.setValueAt(false,i,0);
-                    } catch (HttpStatusCodeException e) {
-                        System.out.println("Notifikasi Bridging (HTTP " + e.getStatusCode().value() + ") : " + e.getMessage());
-                        System.out.println("Error Response JSON : " + e.getResponseBodyAsString());
-                    } catch (Exception e) {
-                        System.out.println("Notifikasi Bridging : " + e);
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Bridging : "+e);
                     }
                 } catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
@@ -822,11 +815,11 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
     private widget.Label jLabel17;
     private widget.Label jLabel7;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JPopupMenu jPopupMenu1;
+    private widget.PopupMenu jPopupMenu1;
     private widget.panelisi panelGlass8;
     private widget.panelisi panelGlass9;
-    private javax.swing.JMenuItem ppBersihkan;
-    private javax.swing.JMenuItem ppPilihSemua;
+    private widget.MenuItem ppBersihkan;
+    private widget.MenuItem ppPilihSemua;
     private widget.Table tbObat;
     // End of variables declaration//GEN-END:variables
     

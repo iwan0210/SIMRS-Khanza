@@ -10,6 +10,7 @@ import java.awt.Cursor;
 import java.awt.Desktop;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
+import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
 import static java.awt.image.ImageObserver.HEIGHT;
@@ -28,6 +29,7 @@ import java.util.concurrent.RejectedExecutionException;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
+import javax.swing.WindowConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -55,6 +57,7 @@ public class DlgCariPermintaanLayananProgramKFR extends javax.swing.JDialog {
     private StringBuilder htmlContent;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private RMRiwayatPerawatan riwayat;
     
 
     /** Creates new form DlgPemberianInfus
@@ -145,13 +148,13 @@ public class DlgCariPermintaanLayananProgramKFR extends javax.swing.JDialog {
 
         buttonGroup1 = new javax.swing.ButtonGroup();
         LoadHTML = new widget.editorpane();
-        Popup = new javax.swing.JPopupMenu();
-        Tinggi70 = new javax.swing.JMenuItem();
-        Tinggi200 = new javax.swing.JMenuItem();
-        Tinggi250 = new javax.swing.JMenuItem();
-        Tinggi300 = new javax.swing.JMenuItem();
-        Tinggi350 = new javax.swing.JMenuItem();
-        Tinggi400 = new javax.swing.JMenuItem();
+        Popup = new widget.PopupMenu();
+        Tinggi70 = new widget.MenuItem();
+        Tinggi200 = new widget.MenuItem();
+        Tinggi250 = new widget.MenuItem();
+        Tinggi300 = new widget.MenuItem();
+        Tinggi350 = new widget.MenuItem();
+        Tinggi400 = new widget.MenuItem();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -956,11 +959,29 @@ public class DlgCariPermintaanLayananProgramKFR extends javax.swing.JDialog {
             TCari.requestFocus();
         }else{
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            RMRiwayatPerawatan resume=new RMRiwayatPerawatan(null,true);
-            resume.setNoRm(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString(),tbObat.getValueAt(tbObat.getSelectedRow(),3).toString());
-            resume.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            resume.setLocationRelativeTo(internalFrame1);
-            resume.setVisible(true);
+            if (riwayat == null || !riwayat.isDisplayable()) {
+                riwayat=new RMRiwayatPerawatan(null,false);
+                riwayat.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                riwayat.addWindowListener(new WindowAdapter() {
+                    @Override
+                    public void windowClosed(WindowEvent e) {
+                        riwayat=null;
+                    }
+                });
+
+                riwayat.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                riwayat.setLocationRelativeTo(internalFrame1);
+            }
+            if (riwayat == null) return;
+            if (!riwayat.isVisible()) {
+                riwayat.setNoRm(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString(),tbObat.getValueAt(tbObat.getSelectedRow(),3).toString());
+            }
+
+            if (riwayat.isVisible()) {
+                riwayat.toFront();
+                return;
+            }
+            riwayat.setVisible(true);
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_BtnRiwayatPasienActionPerformed
@@ -1257,19 +1278,19 @@ public class DlgCariPermintaanLayananProgramKFR extends javax.swing.JDialog {
     private widget.Label LCount2;
     private widget.editorpane LoadHTML;
     private widget.PanelBiasa PanelAccor;
-    private javax.swing.JPopupMenu Popup;
+    private widget.PopupMenu Popup;
     private widget.RadioButton R1;
     private widget.RadioButton R2;
     private widget.RadioButton R3;
     private widget.ScrollPane Scroll;
     private widget.ScrollPane ScrollMenu;
     private widget.TextBox TCari;
-    private javax.swing.JMenuItem Tinggi200;
-    private javax.swing.JMenuItem Tinggi250;
-    private javax.swing.JMenuItem Tinggi300;
-    private javax.swing.JMenuItem Tinggi350;
-    private javax.swing.JMenuItem Tinggi400;
-    private javax.swing.JMenuItem Tinggi70;
+    private widget.MenuItem Tinggi200;
+    private widget.MenuItem Tinggi250;
+    private widget.MenuItem Tinggi300;
+    private widget.MenuItem Tinggi350;
+    private widget.MenuItem Tinggi400;
+    private widget.MenuItem Tinggi70;
     private javax.swing.ButtonGroup buttonGroup1;
     private widget.InternalFrame internalFrame1;
     private widget.Label jLabel25;

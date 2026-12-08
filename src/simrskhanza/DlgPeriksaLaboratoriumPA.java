@@ -54,6 +54,7 @@ import keuangan.Jurnal;
  * @author dosen
  */
 public final class DlgPeriksaLaboratoriumPA extends javax.swing.JDialog {
+    private Timer timerJam;
     private final DefaultTableModel tabMode,tabMode2;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
@@ -206,13 +207,13 @@ public final class DlgPeriksaLaboratoriumPA extends javax.swing.JDialog {
         Umur = new widget.TextBox();
         buttonGroup1 = new javax.swing.ButtonGroup();
         Alamat = new widget.TextBox();
-        Popup = new javax.swing.JPopupMenu();
-        Tinggi150 = new javax.swing.JMenuItem();
-        Tinggi200 = new javax.swing.JMenuItem();
-        Tinggi250 = new javax.swing.JMenuItem();
-        Tinggi300 = new javax.swing.JMenuItem();
-        Tinggi350 = new javax.swing.JMenuItem();
-        Tinggi400 = new javax.swing.JMenuItem();
+        Popup = new widget.PopupMenu();
+        Tinggi150 = new widget.MenuItem();
+        Tinggi200 = new widget.MenuItem();
+        Tinggi250 = new widget.MenuItem();
+        Tinggi300 = new widget.MenuItem();
+        Tinggi350 = new widget.MenuItem();
+        Tinggi400 = new widget.MenuItem();
         internalFrame1 = new widget.InternalFrame();
         panelGlass8 = new widget.panelisi();
         BtnSimpan = new widget.Button();
@@ -1305,7 +1306,7 @@ private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     private widget.PanelBiasa PanelInput;
     private widget.TextBox Pemeriksaan;
     private widget.TextBox Penjab;
-    private javax.swing.JPopupMenu Popup;
+    private widget.PopupMenu Popup;
     private widget.ScrollPane Scroll;
     private widget.ScrollPane Scroll1;
     private widget.TextBox TNoRM;
@@ -1313,12 +1314,12 @@ private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     private widget.TextBox TPasien;
     private widget.TextBox TUmur;
     private widget.Tanggal Tanggal;
-    private javax.swing.JMenuItem Tinggi150;
-    private javax.swing.JMenuItem Tinggi200;
-    private javax.swing.JMenuItem Tinggi250;
-    private javax.swing.JMenuItem Tinggi300;
-    private javax.swing.JMenuItem Tinggi350;
-    private javax.swing.JMenuItem Tinggi400;
+    private widget.MenuItem Tinggi150;
+    private widget.MenuItem Tinggi200;
+    private widget.MenuItem Tinggi250;
+    private widget.MenuItem Tinggi300;
+    private widget.MenuItem Tinggi350;
+    private widget.MenuItem Tinggi400;
     private widget.TextBox Umur;
     private widget.Button btnDokter;
     private widget.Button btnDokterPj;
@@ -1554,7 +1555,8 @@ private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             }
         };
         // Timer
-        new Timer(1000, taskPerformer).start();
+        timerJam = new javax.swing.Timer(1000, taskPerformer);
+        timerJam.start();
     }
 
     public void setNoRm(String norwt,String posisi) {
@@ -2098,7 +2100,18 @@ private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     
     @Override
     public void dispose() {
+        if (timerJam != null) {
+            timerJam.stop();
+        }
         executor.shutdownNow();
         super.dispose();
+    }
+    
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        if (timerJam != null && !timerJam.isRunning()) {
+            timerJam.start();
+        }
     }
 }

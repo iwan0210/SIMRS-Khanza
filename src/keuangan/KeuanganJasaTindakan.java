@@ -67,9 +67,8 @@ public class KeuanganJasaTindakan extends javax.swing.JDialog {
                 ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
                 ".isi4 td{font: 11px tahoma;height:12px;background: #ffffff;color:#323232;}"
         );
-        Document doc = kit.createDefaultDocument();
-        LoadHTML.setDocument(doc);
-        LoadHTML2.setDocument(doc);
+        LoadHTML.setDocument(kit.createDefaultDocument());
+        LoadHTML2.setDocument(kit.createDefaultDocument());
     }
     
 
@@ -117,7 +116,7 @@ public class KeuanganJasaTindakan extends javax.swing.JDialog {
         CmbDetik2 = new widget.ComboBox();
         cmbStatus = new widget.ComboBox();
         jLabel12 = new widget.Label();
-        TabRawat = new javax.swing.JTabbedPane();
+        TabRawat = new widget.TabPane();
         scrollPane2 = new widget.ScrollPane();
         LoadHTML = new widget.editorpane();
         scrollPane3 = new widget.ScrollPane();
@@ -795,7 +794,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     private widget.TextBox NmCaraBayar;
     private widget.TextBox NmDokter;
     private javax.swing.JPanel PanelInput;
-    private javax.swing.JTabbedPane TabRawat;
+    private widget.TabPane TabRawat;
     private widget.Tanggal Tgl1;
     private widget.Tanggal Tgl2;
     private widget.Button btnDokter;

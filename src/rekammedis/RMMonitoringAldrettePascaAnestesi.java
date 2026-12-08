@@ -44,6 +44,7 @@ import kepegawaian.DlgCariDokter;
  * @author perpustakaan
  */
 public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog {
+    private Timer timerJam;
     private final DefaultTableModel tabMode;
     private Connection koneksi=koneksiDB.condb();
     private sekuel Sequel=new sekuel();
@@ -159,9 +160,9 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPopupMenu1 = new javax.swing.JPopupMenu();
-        MnMonitoringSkorAldrette = new javax.swing.JMenuItem();
-        MnMonitoringSkorAldrette2 = new javax.swing.JMenuItem();
+        jPopupMenu1 = new widget.PopupMenu();
+        MnMonitoringSkorAldrette = new widget.MenuItem();
+        MnMonitoringSkorAldrette2 = new widget.MenuItem();
         JK = new widget.TextBox();
         TanggalRegistrasi = new widget.TextBox();
         internalFrame1 = new widget.InternalFrame();
@@ -1586,8 +1587,8 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
     private widget.TextArea Keluar;
     private widget.Label LCount;
     private widget.ComboBox Menit;
-    private javax.swing.JMenuItem MnMonitoringSkorAldrette;
-    private javax.swing.JMenuItem MnMonitoringSkorAldrette2;
+    private widget.MenuItem MnMonitoringSkorAldrette;
+    private widget.MenuItem MnMonitoringSkorAldrette2;
     private widget.TextBox NilaKriteria1;
     private widget.TextBox NilaKriteria2;
     private widget.TextBox NilaKriteria3;
@@ -1641,7 +1642,7 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
     private widget.Label jLabel7;
     private widget.Label jLabel8;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JPopupMenu jPopupMenu1;
+    private widget.PopupMenu jPopupMenu1;
     private javax.swing.JSeparator jSeparator2;
     private javax.swing.JSeparator jSeparator3;
     private javax.swing.JSeparator jSeparator4;
@@ -1920,7 +1921,8 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
             }
         };
         // Timer
-        new Timer(1000, taskPerformer).start();
+        timerJam = new javax.swing.Timer(1000, taskPerformer);
+        timerJam.start();
     }
 
     private void ganti() {
@@ -2033,7 +2035,18 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
     
     @Override
     public void dispose() {
+        if (timerJam != null) {
+            timerJam.stop();
+        }
         executor.shutdownNow();
         super.dispose();
+    }
+    
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        if (timerJam != null && !timerJam.isRunning()) {
+            timerJam.start();
+        }
     }
 }

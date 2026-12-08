@@ -141,7 +141,7 @@ public final class DlgDkkPenyakitTidakMenularRanap extends javax.swing.JDialog {
         label12 = new widget.Label();
         BtnPrint = new widget.Button();
         BtnKeluar = new widget.Button();
-        TabRawat = new javax.swing.JTabbedPane();
+        TabRawat = new widget.TabPane();
         Scroll = new widget.ScrollPane();
         tbBangsal = new widget.Table();
         Scroll1 = new widget.ScrollPane();
@@ -478,7 +478,7 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
     private widget.ScrollPane Scroll;
     private widget.ScrollPane Scroll1;
     private widget.TextBox TKd;
-    private javax.swing.JTabbedPane TabRawat;
+    private widget.TabPane TabRawat;
     private widget.Tanggal Tgl1;
     private widget.Tanggal Tgl2;
     private widget.InternalFrame internalFrame1;
@@ -524,12 +524,12 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                         while(rs2.next()){   
                             switch (rs2.getString("jk")) {
                                 case "L":
-                                    matil=matil+Sequel.cariInteger("select ifnull(count(pasien_meninggal.no_rkm_medis),0) from pasien_meninggal where pasien_meninggal.no_rkm_medis=?",rs2.getString("no_rkm_medis"));
-                                    tmatil=tmatil+Sequel.cariInteger("select ifnull(count(pasien_meninggal.no_rkm_medis),0) from pasien_meninggal where pasien_meninggal.no_rkm_medis=?",rs2.getString("no_rkm_medis"));
+                                    matil=matil+Sequel.cariInteger("select ifnull(count(pasien_mati.no_rkm_medis),0) from pasien_mati where pasien_mati.no_rkm_medis=?",rs2.getString("no_rkm_medis"));
+                                    tmatil=tmatil+Sequel.cariInteger("select ifnull(count(pasien_mati.no_rkm_medis),0) from pasien_mati where pasien_mati.no_rkm_medis=?",rs2.getString("no_rkm_medis"));
                                     break;
                                 case "P": 
-                                    matip=matip+Sequel.cariInteger("select ifnull(count(pasien_meninggal.no_rkm_medis),0) from pasien_meninggal where pasien_meninggal.no_rkm_medis=?",rs2.getString("no_rkm_medis"));
-                                    tmatip=tmatip+Sequel.cariInteger("select ifnull(count(pasien_meninggal.no_rkm_medis),0) from pasien_meninggal where pasien_meninggal.no_rkm_medis=?",rs2.getString("no_rkm_medis"));
+                                    matip=matip+Sequel.cariInteger("select ifnull(count(pasien_mati.no_rkm_medis),0) from pasien_mati where pasien_mati.no_rkm_medis=?",rs2.getString("no_rkm_medis"));
+                                    tmatip=tmatip+Sequel.cariInteger("select ifnull(count(pasien_mati.no_rkm_medis),0) from pasien_mati where pasien_mati.no_rkm_medis=?",rs2.getString("no_rkm_medis"));
                                     break;
                             }
 
@@ -677,12 +677,12 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                         while(rs2.next()){   
                             switch (rs2.getString("jk")) {
                                 case "L":
-                                    matil=matil+Sequel.cariInteger("select ifnull(count(pasien_meninggal.no_rkm_medis),0) from pasien_meninggal where pasien_meninggal.no_rkm_medis=?",rs2.getString("no_rkm_medis"));
-                                    tmatil=tmatil+Sequel.cariInteger("select ifnull(count(pasien_meninggal.no_rkm_medis),0) from pasien_meninggal where pasien_meninggal.no_rkm_medis=?",rs2.getString("no_rkm_medis"));
+                                    matil=matil+Sequel.cariInteger("select ifnull(count(pasien_mati.no_rkm_medis),0) from pasien_mati where pasien_mati.no_rkm_medis=?",rs2.getString("no_rkm_medis"));
+                                    tmatil=tmatil+Sequel.cariInteger("select ifnull(count(pasien_mati.no_rkm_medis),0) from pasien_mati where pasien_mati.no_rkm_medis=?",rs2.getString("no_rkm_medis"));
                                     break;
                                 case "P": 
-                                    matip=matip+Sequel.cariInteger("select ifnull(count(pasien_meninggal.no_rkm_medis),0) from pasien_meninggal where pasien_meninggal.no_rkm_medis=?",rs2.getString("no_rkm_medis"));
-                                    tmatip=tmatip+Sequel.cariInteger("select ifnull(count(pasien_meninggal.no_rkm_medis),0) from pasien_meninggal where pasien_meninggal.no_rkm_medis=?",rs2.getString("no_rkm_medis"));
+                                    matip=matip+Sequel.cariInteger("select ifnull(count(pasien_mati.no_rkm_medis),0) from pasien_mati where pasien_mati.no_rkm_medis=?",rs2.getString("no_rkm_medis"));
+                                    tmatip=tmatip+Sequel.cariInteger("select ifnull(count(pasien_mati.no_rkm_medis),0) from pasien_mati where pasien_mati.no_rkm_medis=?",rs2.getString("no_rkm_medis"));
                                     break;
                             }
 
