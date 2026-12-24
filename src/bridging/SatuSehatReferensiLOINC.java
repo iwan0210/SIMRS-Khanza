@@ -260,7 +260,9 @@ public final class SatuSehatReferensiLOINC extends javax.swing.JDialog {
                     }
                 }
             });
-        } 
+        } else {
+            runBackground(() ->tampil(Keyword.getText()));
+        }
     }//GEN-LAST:event_formWindowOpened
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed

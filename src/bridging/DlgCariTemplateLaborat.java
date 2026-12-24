@@ -62,7 +62,7 @@ public final class DlgCariTemplateLaborat extends javax.swing.JDialog {
         this.setLocation(10,2);
         setSize(656,250);
 
-        Object[] row={"ID Periksa","Pemeriksaan","ID Detail","Detail Pemeriksaan","Satuan"};
+        Object[] row={"ID Periksa","Pemeriksaan","ID Detail","Detail Pemeriksaan","Satuan", "status"};
         tabMode=new DefaultTableModel(null,row){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -71,7 +71,7 @@ public final class DlgCariTemplateLaborat extends javax.swing.JDialog {
         tbKamar.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbKamar.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < 6; i++) {
             TableColumn column = tbKamar.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(80);
@@ -83,6 +83,8 @@ public final class DlgCariTemplateLaborat extends javax.swing.JDialog {
                 column.setPreferredWidth(320);
             }else if(i==4){
                 column.setPreferredWidth(80);
+            }else if(i==5){
+                column.setPreferredWidth(120);
             }
         }
         tbKamar.setDefaultRenderer(Object.class, new WarnaTable());
@@ -238,7 +240,7 @@ public final class DlgCariTemplateLaborat extends javax.swing.JDialog {
 }//GEN-LAST:event_TCariKeyPressed
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
-        runBackground(() ->tampil2());
+        runBackground(() ->tampil3());
 }//GEN-LAST:event_BtnCariActionPerformed
 
     private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCariKeyPressed
@@ -251,7 +253,7 @@ public final class DlgCariTemplateLaborat extends javax.swing.JDialog {
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
         TCari.setText("");
-        runBackground(() ->tampil());
+        runBackground(() ->tampil3());
 }//GEN-LAST:event_BtnAllActionPerformed
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
@@ -291,22 +293,24 @@ public final class DlgCariTemplateLaborat extends javax.swing.JDialog {
                 @Override
                 public void insertUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        runBackground(() ->tampil2());
+                        runBackground(() ->tampil3());
                     }
                 }
                 @Override
                 public void removeUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        runBackground(() ->tampil2());
+                        runBackground(() ->tampil3());
                     }
                 }
                 @Override
                 public void changedUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        runBackground(() ->tampil2());
+                        runBackground(() ->tampil3());
                     }
                 }
             });
+        } else {
+            runBackground(() ->tampil3());
         }
     }//GEN-LAST:event_formWindowOpened
 
@@ -426,6 +430,60 @@ public final class DlgCariTemplateLaborat extends javax.swing.JDialog {
         }
         LCount.setText(""+tabMode.getRowCount());
     } 
+    
+    private void tampil3() {
+        Valid.tabelKosong(tabMode);
+        try {
+            ps = koneksi.prepareStatement(
+                    "SELECT "
+                    + "template_laboratorium.kd_jenis_prw, "
+                    + "jns_perawatan_lab.nm_perawatan, "
+                    + "template_laboratorium.id_template, "
+                    + "template_laboratorium.Pemeriksaan, "
+                    + "template_laboratorium.satuan, "
+                    + "CASE "
+                    + "WHEN mapping.id_template IS NULL THEN 'Belum' "
+                    + "ELSE 'Sudah' "
+                    + "END AS status_mapping "
+                    + "FROM template_laboratorium "
+                    + "INNER JOIN jns_perawatan_lab ON jns_perawatan_lab.kd_jenis_prw = template_laboratorium.kd_jenis_prw "
+                    + "LEFT JOIN satu_sehat_mapping_lab AS mapping ON mapping.id_template = template_laboratorium.id_template "
+                    + "WHERE jns_perawatan_lab.status = '1' "
+                    + "AND (jns_perawatan_lab.nm_perawatan LIKE ? "
+                    + "OR template_laboratorium.Pemeriksaan LIKE ?) "
+                    + "ORDER BY template_laboratorium.kd_jenis_prw, template_laboratorium.id_template, template_laboratorium.urut"
+            );
+
+            try {
+                ps.setString(1, "%" + TCari.getText() + "%");
+                ps.setString(2, "%" + TCari.getText() + "%");
+                rs = ps.executeQuery();
+                while (rs.next()) {
+                    tabMode.addRow(new Object[]{
+                        rs.getString(1),
+                        rs.getString(2),
+                        rs.getString(3),
+                        rs.getString(4),
+                        rs.getString(5),
+                        rs.getString(6)
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : " + e);
+            } finally {
+                if (rs != null) {
+                    rs.close();
+                }
+
+                if (ps != null) {
+                    ps.close();
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notifikasi : " + e);
+        }
+        LCount.setText(""+tabMode.getRowCount());
+    }
     
     private void runBackground(Runnable task) {
         if (ceksukses) return;

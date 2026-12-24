@@ -536,7 +536,7 @@ public class DlgDpjp extends javax.swing.JDialog {
         Scroll1.setViewportView(tbDiagnosa);
 
         FormInput.add(Scroll1);
-        Scroll1.setBounds(458, 38, 380, 90);
+        Scroll1.setBounds(458, 38, 380, 160);
 
         Dokter.setHighlighter(null);
         Dokter.setName("Dokter"); // NOI18N
@@ -1118,7 +1118,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     private void isForm(){
         if(ChkInput.isSelected()==true){
             ChkInput.setVisible(false);
-            PanelInput.setPreferredSize(new Dimension(WIDTH,158));
+            PanelInput.setPreferredSize(new Dimension(WIDTH,225));
             FormInput.setVisible(true);      
             ChkInput.setVisible(true);
         }else if(ChkInput.isSelected()==false){           

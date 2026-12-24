@@ -1,11 +1,11 @@
 /*
-  Dilarang keras menggandakan/mengcopy/menyebarkan/membajak/mendecompile 
+  Dilarang keras menggandakan/mengcopy/menyebarkan/membajak/mendecompile
   Software ini dalam bentuk apapun tanpa seijin pembuat software
   (Khanza.Soft Media). Bagi yang sengaja membajak softaware ini ta
   npa ijin, kami sumpahi sial 1000 turunan, miskin sampai 500 turu
   nan. Selalu mendapat kecelakaan sampai 400 turunan. Anak pertama
   nya cacat tidak punya kaki sampai 300 turunan. Susah cari jodoh
-  sampai umur 50 tahun sampai 200 turunan. Ya Alloh maafkan kami 
+  sampai umur 50 tahun sampai 200 turunan. Ya Alloh maafkan kami
   karena telah berdoa buruk, semua ini kami lakukan karena kami ti
   dak pernah rela karya kami dibajak tanpa ijin.
  */
@@ -156,7 +156,7 @@ public final class RMDaftarTilikKeselamatanOperasi extends javax.swing.JDialog {
                 column.setPreferredWidth(150);
             }
         }
-                
+
         tbPreOp.setDefaultRenderer(Object.class, new WarnaTable());
 
         tabModeSignIn = new DefaultTableModel(null, new Object[]{
@@ -234,7 +234,7 @@ public final class RMDaftarTilikKeselamatanOperasi extends javax.swing.JDialog {
         }) {
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
-        
+
         tbTimeOut.setModel(tabModeTimeOut);
         tbTimeOut.setPreferredScrollableViewportSize(new Dimension(500, 500));
         tbTimeOut.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
@@ -314,7 +314,7 @@ public final class RMDaftarTilikKeselamatanOperasi extends javax.swing.JDialog {
             }) {
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
-        
+
         tbSignOut.setModel(tabModeSignOut);
         tbSignOut.setPreferredScrollableViewportSize(new Dimension(500, 500));
         tbSignOut.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
@@ -371,7 +371,7 @@ public final class RMDaftarTilikKeselamatanOperasi extends javax.swing.JDialog {
             }
         }
         tbSignOut.setDefaultRenderer(Object.class, new WarnaTable());
-        
+
         tabModePostOp = new DefaultTableModel(null, new Object[]{
             "No.Rawat","No.RM","Nama Pasien","Tgl.Lahir","J.K.","Tanggal","SN/CN","Tindakan","Kode Dokter Bedah","Nama Dokter Bedah",
             "Kode Dokter Anest","Nama Dokter Anestesi","Keadaan Umum","Radiologi","Keterangan Radiologi","EKG","Keterangan EKG","USG",
@@ -381,7 +381,7 @@ public final class RMDaftarTilikKeselamatanOperasi extends javax.swing.JDialog {
             }) {
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
-        
+
         tbPostOp.setModel(tabModePostOp);
         tbPostOp.setPreferredScrollableViewportSize(new Dimension(500, 500));
         tbPostOp.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
@@ -467,11 +467,11 @@ public final class RMDaftarTilikKeselamatanOperasi extends javax.swing.JDialog {
         }
         tbPostOp.setDefaultRenderer(Object.class, new WarnaTable());
 
-        
+
 
         TNoRw.setDocument(new batasInput((byte) 17).getKata(TNoRw));
         TCari.setDocument(new batasInput((int) 100).getKata(TCari));
-        
+
 
         if (koneksiDB.CARICEPAT().equals("aktif")) {
             TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
@@ -661,7 +661,7 @@ public final class RMDaftarTilikKeselamatanOperasi extends javax.swing.JDialog {
         isForm5();
 
     }
-   
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -693,7 +693,7 @@ public final class RMDaftarTilikKeselamatanOperasi extends javax.swing.JDialog {
         jLabel6 = new widget.Label();
         TCari = new widget.TextBox();
         BtnCari = new widget.Button();
-        TabRawat = new javax.swing.JTabbedPane();
+        TabRawat = new widget.TabPane();
         internalFrame5 = new widget.InternalFrame();
         Scroll3 = new widget.ScrollPane();
         tbPreOp = new widget.Table();
@@ -3184,7 +3184,7 @@ public final class RMDaftarTilikKeselamatanOperasi extends javax.swing.JDialog {
             Valid.textKosong(SNCN,"SN/CN");
             return;
         }
-        
+
         simpan();
 }//GEN-LAST:event_BtnSimpanActionPerformed
 
@@ -3220,7 +3220,7 @@ public final class RMDaftarTilikKeselamatanOperasi extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         switch (TabRawat.getSelectedIndex()) {
-            
+
             case 0:
                 hapusPreOp();
                 break;
@@ -4140,7 +4140,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     private widget.TextBox TNoRM;
     private widget.TextBox TNoRw;
     private widget.TextBox TPasien;
-    private javax.swing.JTabbedPane TabRawat;
+    private widget.TabPane TabRawat;
     private widget.Tanggal Tanggal;
     private widget.Tanggal TanggalKateter;
     private widget.Tanggal TanggalSeteril;
@@ -4334,10 +4334,10 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         isForm4();
         ChkInput4.setSelected(true);
         isForm5();
-        
+
         TabRawatMouseClicked(null);
         isCek();
-        
+
     }
 
     private void isForm() {
@@ -4353,7 +4353,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             ChkInput.setVisible(true);
         }
     }
-    
+
     private void isForm2() {
         if (ChkInput1.isSelected() == true) {
             ChkInput1.setVisible(false);
@@ -4367,7 +4367,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             ChkInput1.setVisible(true);
         }
     }
-    
+
     private void isForm3() {
         if (ChkInput2.isSelected() == true) {
             ChkInput2.setVisible(false);
@@ -4381,7 +4381,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             ChkInput2.setVisible(true);
         }
     }
-    
+
     private void isForm4() {
         if (ChkInput3.isSelected() == true) {
             ChkInput3.setVisible(false);
@@ -4395,7 +4395,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             ChkInput3.setVisible(true);
         }
     }
-    
+
     private void isForm5() {
         if (ChkInput4.isSelected() == true) {
             ChkInput4.setVisible(false);
@@ -4453,7 +4453,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             KdPetugasOK.setText(tbPreOp.getValueAt(tbPreOp.getSelectedRow(),33).toString());
             NmPetugasOK.setText(tbPreOp.getValueAt(tbPreOp.getSelectedRow(),34).toString());
             Valid.SetTgl2(Tanggal,tbPreOp.getValueAt(tbPreOp.getSelectedRow(),5).toString());
-            
+
         }
     }
 
@@ -4482,10 +4482,10 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             KdPetugasOK1.setText(tbSignIn.getValueAt(tbSignIn.getSelectedRow(),22).toString());
             NmPetugasOK1.setText(tbSignIn.getValueAt(tbSignIn.getSelectedRow(),23).toString());
             Valid.SetTgl2(Tanggal,tbSignIn.getValueAt(tbSignIn.getSelectedRow(),5).toString());
-           
+
         }
     }
-    
+
     private void getDataTimeOut() {
         if (tbTimeOut.getSelectedRow() != -1) {
             TNoRw.setText(tbTimeOut.getValueAt(tbTimeOut.getSelectedRow(),0).toString());
@@ -4518,10 +4518,10 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             NmPetugasOK2.setText(tbTimeOut.getValueAt(tbTimeOut.getSelectedRow(),30).toString());
             Valid.SetTgl2(Tanggal,tbTimeOut.getValueAt(tbTimeOut.getSelectedRow(),5).toString());
             Valid.SetTgl(TanggalSeteril,tbTimeOut.getValueAt(tbTimeOut.getSelectedRow(),26).toString());
-           
+
         }
     }
-    
+
     private void getDataSignOut() {
         if (tbSignOut.getSelectedRow() != -1) {
             TNoRw.setText(tbSignOut.getValueAt(tbSignOut.getSelectedRow(),0).toString());
@@ -4547,10 +4547,10 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             KdPetugasOK3.setText(tbSignOut.getValueAt(tbSignOut.getSelectedRow(),22).toString());
             NmPetugasOK3.setText(tbSignOut.getValueAt(tbSignOut.getSelectedRow(),23).toString());
             Valid.SetTgl2(Tanggal,tbSignOut.getValueAt(tbSignOut.getSelectedRow(),5).toString());
-           
+
         }
     }
-    
+
     private void getDataPostOp() {
         if (tbPostOp.getSelectedRow() != -1) {
             TNoRw.setText(tbPostOp.getValueAt(tbPostOp.getSelectedRow(),0).toString());
@@ -4593,7 +4593,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             if(!tbPostOp.getValueAt(tbPostOp.getSelectedRow(),25).toString().equals("")){
                 Valid.SetTgl2(TanggalKateter,tbPostOp.getValueAt(tbPostOp.getSelectedRow(),25).toString());
             }
-           
+
         }
     }
 
@@ -4618,7 +4618,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 break;
         }
     }
-    
+
     private void tampilkanPreOp() {
         Valid.tabelKosong(tabModePreOp);
         try {
@@ -4668,7 +4668,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     ps.setString(7, "%" + TCari.getText().trim() + "%");
                     ps.setString(8, "%" + TCari.getText().trim() + "%");
                 }
-                
+
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabModePreOp.addRow(new Object[]{
@@ -4743,7 +4743,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     ps.setString(7, "%" + TCari.getText().trim() + "%");
                     ps.setString(8, "%" + TCari.getText().trim() + "%");
                 }
-                
+
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabModeSignIn.addRow(new Object[]{
@@ -4817,7 +4817,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     ps.setString(7, "%" + TCari.getText().trim() + "%");
                     ps.setString(8, "%" + TCari.getText().trim() + "%");
                 }
-                
+
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabModeTimeOut.addRow(new Object[]{
@@ -4846,7 +4846,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         }
         LCount.setText("" + tabModeTimeOut.getRowCount());
     }
-    
+
     private void tampilkanSignOut() {
         Valid.tabelKosong(tabModeSignOut);
         try {
@@ -4892,7 +4892,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     ps.setString(7, "%" + TCari.getText().trim() + "%");
                     ps.setString(8, "%" + TCari.getText().trim() + "%");
                 }
-                
+
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabModeSignOut.addRow(new Object[]{
@@ -4920,7 +4920,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         }
         LCount.setText("" + tabModeSignOut.getRowCount());
     }
-    
+
     private void tampilkanPostOp() {
         Valid.tabelKosong(tabModePostOp);
         try {
@@ -4971,7 +4971,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     ps.setString(7, "%" + TCari.getText().trim() + "%");
                     ps.setString(8, "%" + TCari.getText().trim() + "%");
                 }
-                
+
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabModePostOp.addRow(new Object[]{
@@ -5025,7 +5025,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 break;
         }
     }
-    
+
     public void emptTeksSemua() {
         emptTeksHeader();
         emptTeksPreOp();
@@ -5034,7 +5034,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         emptTeksSignOut();
         emptTeksPostOp();
     }
-    
+
     private void emptTeksHeader() {
         Tanggal.setDate(new Date());
         SNCN.setText("");
@@ -5044,7 +5044,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         KodeDokterAnestesi.setText("");
         NamaDokterAnestesi.setText("");
     }
-    
+
     private void emptTeksPreOp() {
         ChkInput.setSelected(true);
         Identitas.setSelectedIndex(0);
@@ -5071,7 +5071,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         KdPetugasOK.setText("");
         NmPetugasOK.setText("");
     }
-    
+
     private void emptTeksSignIn() {
         ChkInput1.setSelected(true);
         Identitas1.setSelectedIndex(0);
@@ -5087,7 +5087,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         KdPetugasOK1.setText("");
         NmPetugasOK2.setText("");
     }
-    
+
     private void emptTeksTimeOut() {
         ChkInput2.setSelected(true);
         VerbalIdentitas.setSelectedIndex(0);
@@ -5109,7 +5109,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         KdPetugasOK2.setText("");
         NmPetugasOK2.setText("");
     }
-    
+
     private void emptTeksSignOut() {
         ChkInput3.setSelected(true);
         VerbalTindakan1.setSelectedIndex(0);
@@ -5125,7 +5125,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         KdPetugasOK3.setText("");
         NmPetugasOK3.setText("");
     }
-    
+
     private void emptTeksPostOp() {
         ChkInput4.setSelected(true);
         KeadaanUmum1.setSelectedIndex(0);
@@ -5177,22 +5177,22 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 break;
         }
     }
-    
+
     private void simpanPreOp() {
         if(Sequel.menyimpantf("checklist_pre_operasi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",27,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),SNCN.getText(),Tindakan.getText(),
-            KodeDokterBedah.getText(),KodeDokterAnestesi.getText(),Identitas.getSelectedItem().toString(),IjinBedah.getSelectedItem().toString(), 
-            IjinAnestesi.getSelectedItem().toString(),IjinTransfusi.getSelectedItem().toString(),AreaOperasi.getSelectedItem().toString(), 
-            KeadaanUmum.getSelectedItem().toString(),Radiologi.getSelectedItem().toString(),KeteranganRadiologi.getText(),EKG.getSelectedItem().toString(), 
-            KeteranganEKG.getText(),USG.getSelectedItem().toString(),KeteranganUSG.getText(),CTScan.getSelectedItem().toString(),KeteranganCTScan.getText(), 
-            MRI.getSelectedItem().toString(),KeteranganMRI.getText(),PersiapanDarah.getSelectedItem().toString(),KeteranganPersiapanDarah.getText(), 
+            KodeDokterBedah.getText(),KodeDokterAnestesi.getText(),Identitas.getSelectedItem().toString(),IjinBedah.getSelectedItem().toString(),
+            IjinAnestesi.getSelectedItem().toString(),IjinTransfusi.getSelectedItem().toString(),AreaOperasi.getSelectedItem().toString(),
+            KeadaanUmum.getSelectedItem().toString(),Radiologi.getSelectedItem().toString(),KeteranganRadiologi.getText(),EKG.getSelectedItem().toString(),
+            KeteranganEKG.getText(),USG.getSelectedItem().toString(),KeteranganUSG.getText(),CTScan.getSelectedItem().toString(),KeteranganCTScan.getText(),
+            MRI.getSelectedItem().toString(),KeteranganMRI.getText(),PersiapanDarah.getSelectedItem().toString(),KeteranganPersiapanDarah.getText(),
             PerlengkapanKhusus.getSelectedItem().toString(),KdPetugasRuangan.getText(),KdPetugasOK.getText()
         })==true){
             TampilkanData();
             emptTeks();
-        } 
+        }
     }
-    
+
     private void simpanSignIn() {
         if (Sequel.menyimpantf("signin_sebelum_anestesi", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "Data", 17, new String[]{
             TNoRw.getText(), Valid.SetTgl(Tanggal.getSelectedItem() + "") + " " + Tanggal.getSelectedItem().toString().substring(11, 19), SNCN.getText(), Tindakan.getText(),
@@ -5202,9 +5202,9 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         }) == true) {
             TampilkanData();
             emptTeks();
-        } 
+        }
     }
-    
+
     private void simpanTimeOut() {
         if (Sequel.menyimpantf("timeout_sebelum_insisi", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "Data", 24, new String[]{
             TNoRw.getText(), Valid.SetTgl(Tanggal.getSelectedItem() + "") + " " + Tanggal.getSelectedItem().toString().substring(11, 19), SNCN.getText(), Tindakan.getText(),
@@ -5219,7 +5219,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             emptTeks();
         }
     }
-    
+
     private void simpanSignOut() {
         if(Sequel.menyimpantf("signout_sebelum_menutup_luka", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "Data", 17, new String[]{
             TNoRw.getText(), Valid.SetTgl(Tanggal.getSelectedItem() + "") + " " + Tanggal.getSelectedItem().toString().substring(11, 19), SNCN.getText(), Tindakan.getText(),
@@ -5232,211 +5232,211 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             emptTeks();
         }
     }
-    
+
     private void simpanPostOp() {
         if(Sequel.menyimpantf("checklist_post_operasi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",30,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),SNCN.getText(),Tindakan.getText(),
-            KodeDokterBedah.getText(),KodeDokterAnestesi.getText(),KeadaanUmum1.getSelectedItem().toString(),Radiologi1.getSelectedItem().toString(),KeteranganRadiologi1.getText(), 
+            KodeDokterBedah.getText(),KodeDokterAnestesi.getText(),KeadaanUmum1.getSelectedItem().toString(),Radiologi1.getSelectedItem().toString(),KeteranganRadiologi1.getText(),
             EKG1.getSelectedItem().toString(),KeteranganEKG1.getText(),USG1.getSelectedItem().toString(),KeteranganUSG1.getText(),CTScan1.getSelectedItem().toString(),
-            KeteranganCTScan1.getText(),MRI1.getSelectedItem().toString(),KeteranganMRI1.getText(),CairanInfus.getText(),KateterUrine.getSelectedItem().toString(), 
+            KeteranganCTScan1.getText(),MRI1.getSelectedItem().toString(),KeteranganMRI1.getText(),CairanInfus.getText(),KateterUrine.getSelectedItem().toString(),
             (KateterUrine.getSelectedIndex()==0?Valid.SetTgl(TanggalKateter.getSelectedItem()+"")+" "+TanggalKateter.getSelectedItem().toString().substring(11,19):"0000-00-00 00:00:0"),
             WarnaUrine.getSelectedItem().toString(),JumlahUrine.getText(),AreaLukaOperasi.getText(),Drain.getSelectedItem().toString(),JumlahDrain.getText(),LetakDrain.getText(),
             WarnaDrain.getText(),JaringanPA.getSelectedItem().toString(),KdPetugasOK4.getText(),KdPetugasAnest.getText()
         })==true){
             TampilkanData();
             emptTeks();
-        } 
+        }
     }
-    
+
     private void hapusPreOp() {
         if (tabModePreOp.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data sudah habis...!!!!");
             TNoRw.requestFocus();
             return;
         }
-        
+
         if (tbPreOp.getSelectedRow() < 0) {
              JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
              return;
         }
-        
+
         boolean sukses = Sequel.queryu2tf("delete from checklist_pre_operasi where no_rawat=? and tanggal=?",2,new String[]{
             tbPreOp.getValueAt(tbPreOp.getSelectedRow(),0).toString(),tbPreOp.getValueAt(tbPreOp.getSelectedRow(),5).toString()
         });
-            
+
         if (!sukses) {
             JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
             return;
         }
-        
-        
+
+
         tabModePreOp.removeRow(tbPreOp.getSelectedRow());
         emptTeks();
         LCount.setText(""+tabModePreOp.getRowCount());
     }
-    
+
     private void hapusSignIn() {
         if (tabModeSignIn.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data sudah habis...!!!!");
             TNoRw.requestFocus();
             return;
         }
-        
+
         if (tbSignIn.getSelectedRow() < 0) {
              JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
              return;
         }
-        
+
         boolean sukses = Sequel.queryu2tf("delete from signin_sebelum_anestesi where no_rawat=? and tanggal=?",2,new String[]{
             tbSignIn.getValueAt(tbSignIn.getSelectedRow(),0).toString(),tbSignIn.getValueAt(tbSignIn.getSelectedRow(),5).toString()
         });
-        
+
         if (!sukses) {
             JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
             return;
         }
-        
+
         tabModeSignIn.removeRow(tbSignIn.getSelectedRow());
         emptTeks();
         LCount.setText(""+tabModeSignIn.getRowCount());
     }
-    
+
     private void hapusTimeOut() {
         if (tabModeTimeOut.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data sudah habis...!!!!");
             TNoRw.requestFocus();
             return;
         }
-        
+
         if (tbTimeOut.getSelectedRow() < 0) {
              JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
              return;
         }
-        
+
         boolean sukses = Sequel.queryu2tf("delete from timeout_sebelum_insisi where no_rawat=? and tanggal=?",2,new String[]{
             tbTimeOut.getValueAt(tbTimeOut.getSelectedRow(),0).toString(),tbTimeOut.getValueAt(tbTimeOut.getSelectedRow(),5).toString()
         });
-        
+
         if (!sukses) {
             JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
             return;
         }
-        
+
         tabModeTimeOut.removeRow(tbTimeOut.getSelectedRow());
         emptTeks();
         LCount.setText(""+tabModeTimeOut.getRowCount());
     }
-    
+
     private void hapusSignOut() {
         if (tabModeSignOut.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data sudah habis...!!!!");
             TNoRw.requestFocus();
             return;
         }
-        
+
         if (tbSignOut.getSelectedRow() < 0) {
              JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
              return;
         }
-        
+
         boolean sukses = Sequel.queryu2tf("delete from signout_sebelum_menutup_luka where no_rawat=? and tanggal=?",2,new String[]{
             tbSignOut.getValueAt(tbSignOut.getSelectedRow(),0).toString(),tbSignOut.getValueAt(tbSignOut.getSelectedRow(),5).toString()
         });
-        
+
         if (!sukses) {
             JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
             return;
         }
-        
+
         tabModeSignOut.removeRow(tbSignOut.getSelectedRow());
         emptTeks();
         LCount.setText(""+tabModeSignOut.getRowCount());
     }
-    
+
     private void hapusPostOp() {
         if (tabModePostOp.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data sudah habis...!!!!");
             TNoRw.requestFocus();
             return;
         }
-        
+
         if (tbPostOp.getSelectedRow() < 0) {
              JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
              return;
         }
-        
+
         boolean sukses = Sequel.queryu2tf("delete from checklist_post_operasi where no_rawat=? and tanggal=?",2,new String[]{
             tbPostOp.getValueAt(tbPostOp.getSelectedRow(),0).toString(),tbPostOp.getValueAt(tbPostOp.getSelectedRow(),5).toString()
         });
-        
+
         if (!sukses) {
             JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
             return;
         }
-        
+
         tabModePostOp.removeRow(tbPostOp.getSelectedRow());
         emptTeks();
         LCount.setText(""+tabModePostOp.getRowCount());
     }
-    
+
     private void gantiPreOp() {
         if (tabModePreOp.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data sudah habis...!!!!");
             TNoRw.requestFocus();
             return;
         }
-        
+
         if (tbPreOp.getSelectedRow() < 0) {
              JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
              return;
         }
-        
+
         boolean sukses = Sequel.mengedittf("checklist_pre_operasi","no_rawat=? and tanggal=?","no_rawat=?,tanggal=?,sncn=?,tindakan=?,kd_dokter_bedah=?,kd_dokter_anestesi=?,identitas=?,"+
             "surat_ijin_bedah=?,surat_ijin_anestesi=?,surat_ijin_transfusi=?,penandaan_area_operasi=?,keadaan_umum=?,pemeriksaan_penunjang_rontgen=?,keterangan_pemeriksaan_penunjang_rontgen=?,"+
             "pemeriksaan_penunjang_ekg=?,keterangan_pemeriksaan_penunjang_ekg=?,pemeriksaan_penunjang_usg=?,keterangan_pemeriksaan_penunjang_usg=?,pemeriksaan_penunjang_ctscan=?,"+
             "keterangan_pemeriksaan_penunjang_ctscan=?,pemeriksaan_penunjang_mri=?,keterangan_pemeriksaan_penunjang_mri=?,persiapan_darah=?,keterangan_persiapan_darah=?,perlengkapan_khusus=?,"+
             "nip_petugas_ruangan=?,nip_perawat_ok=?",29,new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),SNCN.getText(),Tindakan.getText(),
-                KodeDokterBedah.getText(),KodeDokterAnestesi.getText(),Identitas.getSelectedItem().toString(),IjinBedah.getSelectedItem().toString(), 
-                IjinAnestesi.getSelectedItem().toString(),IjinTransfusi.getSelectedItem().toString(),AreaOperasi.getSelectedItem().toString(), 
-                KeadaanUmum.getSelectedItem().toString(),Radiologi.getSelectedItem().toString(),KeteranganRadiologi.getText(),EKG.getSelectedItem().toString(), 
-                KeteranganEKG.getText(),USG.getSelectedItem().toString(),KeteranganUSG.getText(),CTScan.getSelectedItem().toString(),KeteranganCTScan.getText(), 
-                MRI.getSelectedItem().toString(),KeteranganMRI.getText(),PersiapanDarah.getSelectedItem().toString(),KeteranganPersiapanDarah.getText(), 
+                KodeDokterBedah.getText(),KodeDokterAnestesi.getText(),Identitas.getSelectedItem().toString(),IjinBedah.getSelectedItem().toString(),
+                IjinAnestesi.getSelectedItem().toString(),IjinTransfusi.getSelectedItem().toString(),AreaOperasi.getSelectedItem().toString(),
+                KeadaanUmum.getSelectedItem().toString(),Radiologi.getSelectedItem().toString(),KeteranganRadiologi.getText(),EKG.getSelectedItem().toString(),
+                KeteranganEKG.getText(),USG.getSelectedItem().toString(),KeteranganUSG.getText(),CTScan.getSelectedItem().toString(),KeteranganCTScan.getText(),
+                MRI.getSelectedItem().toString(),KeteranganMRI.getText(),PersiapanDarah.getSelectedItem().toString(),KeteranganPersiapanDarah.getText(),
                 PerlengkapanKhusus.getSelectedItem().toString(),KdPetugasRuangan.getText(),KdPetugasOK.getText(),tbPreOp.getValueAt(tbPreOp.getSelectedRow(),0).toString(),
                 tbPreOp.getValueAt(tbPreOp.getSelectedRow(),5).toString()
         });
-            
+
         if (!sukses) {
             JOptionPane.showMessageDialog(null,"Gagal mengubah..!!");
             return;
         }
-        
+
         if(tabModePreOp.getRowCount()!=0){TampilkanData();}
         emptTeks();
     }
-    
+
     private void gantiSignIn() {
         if (tabModeSignIn.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data sudah habis...!!!!");
             TNoRw.requestFocus();
             return;
         }
-        
+
         if (tbSignIn.getSelectedRow() < 0) {
              JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
              return;
         }
-        
+
         boolean sukses = Sequel.mengedittf("signin_sebelum_anestesi","no_rawat=? and tanggal=?","no_rawat=?,tanggal=?,sncn=?,tindakan=?,kd_dokter_bedah=?,kd_dokter_anestesi=?,identitas=?,"+
             "penandaan_area_operasi=?,alergi=?,resiko_aspirasi=?,resiko_aspirasi_rencana_antisipasi=?,resiko_kehilangan_darah=?,resiko_kehilangan_darah_line=?,"+
             "resiko_kehilangan_darah_rencana_antisipasi=?,kesiapan_alat_obat_anestesi=?,kesiapan_alat_obat_anestesi_rencana_antisipasi=?,nip_perawat_ok=?",19,new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),SNCN.getText(),Tindakan.getText(),
-                KodeDokterBedah.getText(),KodeDokterAnestesi.getText(),Identitas1.getSelectedItem().toString(),AreaOperasi1.getSelectedItem().toString(),Alergi.getText(), 
-                ResikoAspirasi.getSelectedItem().toString(),AntisipasiResikoAspirasi.getText(),ResikoKehilanganDarah.getSelectedItem().toString(),JalurIVLine.getText(), 
+                KodeDokterBedah.getText(),KodeDokterAnestesi.getText(),Identitas1.getSelectedItem().toString(),AreaOperasi1.getSelectedItem().toString(),Alergi.getText(),
+                ResikoAspirasi.getSelectedItem().toString(),AntisipasiResikoAspirasi.getText(),ResikoKehilanganDarah.getSelectedItem().toString(),JalurIVLine.getText(),
                 RencanaAntisipasiKehilanganDarah.getText(),KesiapanAlatAnes.getSelectedItem().toString(),RencanaAntisipasiKesiapanAlat.getText(),KdPetugasOK1.getText(),
                 tbSignIn.getValueAt(tbSignIn.getSelectedRow(),0).toString(),tbSignIn.getValueAt(tbSignIn.getSelectedRow(),5).toString()
         });
-            
+
         if (!sukses) {
             JOptionPane.showMessageDialog(null,"Gagal mengubah..!!");
             return;
@@ -5444,19 +5444,19 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         if(tabModeSignIn.getRowCount()!=0){TampilkanData();}
         emptTeks();
     }
-    
+
     private void gantiTimeOut() {
         if (tabModeTimeOut.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data sudah habis...!!!!");
             TNoRw.requestFocus();
             return;
         }
-        
+
         if (tbTimeOut.getSelectedRow() < 0) {
              JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
              return;
         }
-        
+
         boolean sukses = Sequel.mengedittf("timeout_sebelum_insisi","no_rawat=? and tanggal=?","no_rawat=?,tanggal=?,sncn=?,tindakan=?,kd_dokter_bedah=?,kd_dokter_anestesi=?,verbal_identitas=?,verbal_tindakan=?,"+
             "verbal_area_insisi=?,penandaan_area_operasi=?,lama_operasi=?,penayangan_radiologi=?,penayangan_ctscan=?,penayangan_mri=?,antibiotik_profilaks=?,nama_antibiotik=?,jam_pemberian=?,"+
             "antisipasi_kehilangan_darah=?,hal_khusus=?,hal_khusus_diperhatikan=?,tanggal_steril=?,petujuk_sterilisasi=?,verifikasi_preoperatif=?,nip_perawat_ok=?",26,new String[]{
@@ -5469,83 +5469,83 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 VerifikasiOperatif.getSelectedItem().toString(),KdPetugasOK2.getText(),tbTimeOut.getValueAt(tbTimeOut.getSelectedRow(),0).toString(),
                 tbTimeOut.getValueAt(tbTimeOut.getSelectedRow(),5).toString()
         });
-            
+
         if (!sukses) {
             JOptionPane.showMessageDialog(null,"Gagal mengubah..!!");
             return;
         }
-        
+
         if(tabModeTimeOut.getRowCount()!=0){TampilkanData();}
         emptTeks();
     }
-    
+
     private void gantiSignOut() {
         if (tabModeSignOut.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data sudah habis...!!!!");
             TNoRw.requestFocus();
             return;
         }
-        
+
         if (tbSignOut.getSelectedRow() < 0) {
              JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
              return;
         }
-        
+
         boolean sukses = Sequel.mengedittf("signout_sebelum_menutup_luka","no_rawat=? and tanggal=?","no_rawat=?,tanggal=?,sncn=?,tindakan=?,kd_dokter_bedah=?,kd_dokter_anestesi=?,"+
                 "verbal_tindakan=?,verbal_kelengkapan_kasa=?,verbal_instrumen=?,verbal_alat_tajam=?,kelengkapan_specimen_label=?,kelengkapan_specimen_formulir=?,"+
                 "peninjauan_kegiatan_dokter_bedah=?,peninjauan_kegiatan_dokter_anestesi=?,peninjauan_kegiatan_perawat_kamar_ok=?,perhatian_utama_fase_pemulihan=?,"+
                 "nip_perawat_ok=?",19,new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),SNCN.getText(),Tindakan.getText(),
-                KodeDokterBedah.getText(),KodeDokterAnestesi.getText(),VerbalTindakan1.getSelectedItem().toString(),VerbalKasa.getSelectedItem().toString(), 
-                VerbalInstrumen.getSelectedItem().toString(),VerbalAlatTajam.getSelectedItem().toString(),KelengkapanSpesimenLabel.getSelectedItem().toString(), 
-                KelengkapanSpesimenFormulir.getSelectedItem().toString(),PeninjauanKembaliDokterBedah.getSelectedItem().toString(),PeninjauanKembaliDokterAnestesi.getSelectedItem().toString(), 
+                KodeDokterBedah.getText(),KodeDokterAnestesi.getText(),VerbalTindakan1.getSelectedItem().toString(),VerbalKasa.getSelectedItem().toString(),
+                VerbalInstrumen.getSelectedItem().toString(),VerbalAlatTajam.getSelectedItem().toString(),KelengkapanSpesimenLabel.getSelectedItem().toString(),
+                KelengkapanSpesimenFormulir.getSelectedItem().toString(),PeninjauanKembaliDokterBedah.getSelectedItem().toString(),PeninjauanKembaliDokterAnestesi.getSelectedItem().toString(),
                 PeninjauanKembaliPerawatKamarOK.getSelectedItem().toString(),PerhatianUtamaFasePemulihan.getText(),KdPetugasOK3.getText(),
                 tbSignOut.getValueAt(tbSignOut.getSelectedRow(),0).toString(),tbSignOut.getValueAt(tbSignOut.getSelectedRow(),5).toString()
         });
-            
+
         if (!sukses) {
             JOptionPane.showMessageDialog(null,"Gagal mengubah..!!");
             return;
         }
-        
+
         if(tabModeSignOut.getRowCount()!=0){TampilkanData();}
         emptTeks();
     }
-    
+
     private void gantiPostOp() {
         if (tabModePostOp.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data sudah habis...!!!!");
             TNoRw.requestFocus();
             return;
         }
-        
+
         if (tbPostOp.getSelectedRow() < 0) {
              JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
              return;
         }
-        
+
         boolean sukses = Sequel.mengedittf("checklist_post_operasi","no_rawat=? and tanggal=?","no_rawat=?,tanggal=?,sncn=?,tindakan=?,kd_dokter_bedah=?,kd_dokter_anestesi=?,keadaan_umum=?,"+
                 "pemeriksaan_penunjang_rontgen=?,keterangan_pemeriksaan_penunjang_rontgen=?,pemeriksaan_penunjang_ekg=?,keterangan_pemeriksaan_penunjang_ekg=?,"+
                 "pemeriksaan_penunjang_usg=?,keterangan_pemeriksaan_penunjang_usg=?,pemeriksaan_penunjang_ctscan=?,keterangan_pemeriksaan_penunjang_ctscan=?,pemeriksaan_penunjang_mri=?,"+
                 "keterangan_pemeriksaan_penunjang_mri=?,jenis_cairan_infus=?,kateter_urine=?,tanggal_pemasangan_kateter=?,warna_kateter=?,jumlah_kateter=?,area_luka_operasi=?,"+
                 "drain=?,jumlah_drain=?,letak_drain=?,warna_drain=?,jaringan_pa=?,nip_perawat_ok=?,nip_perawat_anestesi=?",32,new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),SNCN.getText(),Tindakan.getText(),
-                KodeDokterBedah.getText(),KodeDokterAnestesi.getText(),KeadaanUmum1.getSelectedItem().toString(),Radiologi1.getSelectedItem().toString(),KeteranganRadiologi1.getText(), 
+                KodeDokterBedah.getText(),KodeDokterAnestesi.getText(),KeadaanUmum1.getSelectedItem().toString(),Radiologi1.getSelectedItem().toString(),KeteranganRadiologi1.getText(),
                 EKG1.getSelectedItem().toString(),KeteranganEKG1.getText(),USG1.getSelectedItem().toString(),KeteranganUSG1.getText(),CTScan1.getSelectedItem().toString(),
-                KeteranganCTScan1.getText(),MRI1.getSelectedItem().toString(),KeteranganMRI1.getText(),CairanInfus.getText(),KateterUrine.getSelectedItem().toString(), 
+                KeteranganCTScan1.getText(),MRI1.getSelectedItem().toString(),KeteranganMRI1.getText(),CairanInfus.getText(),KateterUrine.getSelectedItem().toString(),
                 (KateterUrine.getSelectedIndex()==0?Valid.SetTgl(TanggalKateter.getSelectedItem()+"")+" "+TanggalKateter.getSelectedItem().toString().substring(11,19):"0000-00-00 00:00:0"),
                 WarnaUrine.getSelectedItem().toString(),JumlahUrine.getText(),AreaLukaOperasi.getText(),Drain.getSelectedItem().toString(),JumlahDrain.getText(),LetakDrain.getText(),
                 WarnaDrain.getText(),JaringanPA.getSelectedItem().toString(),KdPetugasOK4.getText(),KdPetugasAnest.getText(),tbPostOp.getValueAt(tbPostOp.getSelectedRow(),0).toString(),
                 tbPostOp.getValueAt(tbPostOp.getSelectedRow(),5).toString()
         });
-            
+
         if (!sukses) {
             JOptionPane.showMessageDialog(null,"Gagal mengubah..!!");
             return;
         }
-        
+
         if(tabModePostOp.getRowCount()!=0){TampilkanData();}
         emptTeks();
     }
-    
+
 }

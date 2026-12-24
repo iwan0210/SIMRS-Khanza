@@ -1,11 +1,11 @@
 /*
-  Dilarang keras menggandakan/mengcopy/menyebarkan/membajak/mendecompile 
+  Dilarang keras menggandakan/mengcopy/menyebarkan/membajak/mendecompile
   Software ini dalam bentuk apapun tanpa seijin pembuat software
   (Khanza.Soft Media). Bagi yang sengaja membajak softaware ini ta
   npa ijin, kami sumpahi sial 1000 turunan, miskin sampai 500 turu
   nan. Selalu mendapat kecelakaan sampai 400 turunan. Anak pertama
   nya cacat tidak punya kaki sampai 300 turunan. Susah cari jodoh
-  sampai umur 50 tahun sampai 200 turunan. Ya Alloh maafkan kami 
+  sampai umur 50 tahun sampai 200 turunan. Ya Alloh maafkan kami
   karena telah berdoa buruk, semua ini kami lakukan karena kami ti
   dak pernah rela karya kami dibajak tanpa ijin.
  */
@@ -59,7 +59,7 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
     private String finger="",finger2="";
     private DlgCariPenyakit penyakit=new DlgCariPenyakit(null,false);
     private DlgCariDokter dokter=new DlgCariDokter(null,false);
-    public  DlgCariPetugas perawat=new DlgCariPetugas(null,false); 
+    public  DlgCariPetugas perawat=new DlgCariPetugas(null,false);
     /** Creates new form DlgRujuk
      * @param parent
      * @param modal */
@@ -81,9 +81,9 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
                 return a;
              }
              Class[] types = new Class[] {
-                 java.lang.Boolean.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, 
-                 java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, 
-                 java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, 
+                 java.lang.Boolean.class, java.lang.String.class, java.lang.String.class, java.lang.String.class,
+                 java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class,
+                 java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class,
                  java.lang.String.class, java.lang.String.class, java.lang.String.class
              };
              @Override
@@ -137,12 +137,12 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
             }
         }
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());
-        
+
 
         Diagnosa.setDocument(new batasInput((byte)100).getKata(Diagnosa));
         TNoRw.setDocument(new batasInput((byte)17).getKata(TNoRw));
         NoSurat.setDocument(new batasInput((byte)20).getKata(NoSurat));
-        TCari.setDocument(new batasInput((byte)100).getKata(TCari));          
+        TCari.setDocument(new batasInput((byte)100).getKata(TCari));
         if(koneksiDB.CARICEPAT().equals("aktif")){
             TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
                 @Override
@@ -164,8 +164,8 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
                     }
                 }
             });
-        }  
-        
+        }
+
         penyakit.addWindowListener(new WindowListener() {
             @Override
             public void windowOpened(WindowEvent e) {}
@@ -175,7 +175,7 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
             public void windowClosed(WindowEvent e) {
                 if( penyakit.getTable().getSelectedRow()!= -1){
                     Diagnosa.setText(penyakit.getTable().getValueAt(penyakit.getTable().getSelectedRow(),1).toString());
-                }  
+                }
                 Diagnosa.requestFocus();
             }
             @Override
@@ -187,7 +187,7 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
             @Override
             public void windowDeactivated(WindowEvent e) {}
         });
-        
+
         dokter.addWindowListener(new WindowListener() {
             @Override
             public void windowOpened(WindowEvent e) {}
@@ -195,7 +195,7 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
             public void windowClosing(WindowEvent e) {}
             @Override
             public void windowClosed(WindowEvent e) {
-                if(dokter.getTable().getSelectedRow()!= -1){   
+                if(dokter.getTable().getSelectedRow()!= -1){
                     KdDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
                     NmDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
                     KdDokter.requestFocus();
@@ -210,7 +210,7 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
             @Override
             public void windowDeactivated(WindowEvent e) {}
         });
-        
+
         perawat.addWindowListener(new WindowListener() {
             @Override
             public void windowOpened(WindowEvent e) {}
@@ -218,7 +218,7 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
             public void windowClosing(WindowEvent e) {}
             @Override
             public void windowClosed(WindowEvent e) {
-                if(perawat.getTable().getSelectedRow()!= -1){   
+                if(perawat.getTable().getSelectedRow()!= -1){
                     KdPerawat.setText(perawat.getTable().getValueAt(perawat.getTable().getSelectedRow(),0).toString());
                     NmPerawat.setText(perawat.getTable().getValueAt(perawat.getTable().getSelectedRow(),1).toString());
                     KdPerawat.requestFocus();
@@ -233,7 +233,7 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
             @Override
             public void windowDeactivated(WindowEvent e) {}
         });
-        
+
         ChkInput.setSelected(false);
         isForm();
     }
@@ -300,15 +300,14 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
         NmDokter = new widget.TextBox();
         btnCariDokter = new widget.Button();
         jLabel15 = new widget.Label();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        Tindakan = new javax.swing.JTextArea();
+        jScrollPane1 = new widget.ScrollPane();
+        Tindakan = new widget.TextArea();
 
         DTPReg.setEditable(false);
         DTPReg.setForeground(new java.awt.Color(50, 70, 50));
-        DTPReg.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "09-05-2025" }));
+        DTPReg.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "22-12-2026" }));
         DTPReg.setDisplayFormat("dd-MM-yyyy");
         DTPReg.setName("DTPReg"); // NOI18N
-        DTPReg.setOpaque(false);
 
         kd2.setText("kd2");
         kd2.setName("kd2"); // NOI18N
@@ -349,7 +348,7 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
         setUndecorated(true);
         setResizable(false);
 
-        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Data Rujukan Masuk ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Surat Perintah Rawat Inap ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
         internalFrame1.setFont(new java.awt.Font("Tahoma", 2, 12)); // NOI18N
         internalFrame1.setName("internalFrame1"); // NOI18N
         internalFrame1.setLayout(new java.awt.BorderLayout(1, 1));
@@ -541,10 +540,9 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "09-05-2025" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "22-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
-        DTPCari1.setOpaque(false);
         DTPCari1.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass9.add(DTPCari1);
 
@@ -555,10 +553,9 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "09-05-2025" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "22-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
-        DTPCari2.setOpaque(false);
         DTPCari2.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass9.add(DTPCari2);
 
@@ -647,7 +644,7 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
             }
         });
         FormInput.add(KdPerawat);
-        KdPerawat.setBounds(83, 70, 64, 23);
+        KdPerawat.setBounds(83, 70, 80, 23);
 
         jLabel4.setText("No.Rawat :");
         jLabel4.setName("jLabel4"); // NOI18N
@@ -701,7 +698,7 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
             }
         });
         FormInput.add(btnCariPerawat);
-        btnCariPerawat.setBounds(350, 70, 28, 23);
+        btnCariPerawat.setBounds(370, 70, 28, 23);
 
         jLabel5.setText("No.Surat :");
         jLabel5.setName("jLabel5"); // NOI18N
@@ -766,10 +763,9 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
         jLabel10.setBounds(10, 130, 70, 23);
 
         DTPTgl.setForeground(new java.awt.Color(50, 70, 50));
-        DTPTgl.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "09-05-2025" }));
+        DTPTgl.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "22-12-2026" }));
         DTPTgl.setDisplayFormat("dd-MM-yyyy");
         DTPTgl.setName("DTPTgl"); // NOI18N
-        DTPTgl.setOpaque(false);
         DTPTgl.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
                 DTPTglItemStateChanged(evt);
@@ -781,7 +777,7 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
             }
         });
         FormInput.add(DTPTgl);
-        DTPTgl.setBounds(90, 130, 90, 23);
+        DTPTgl.setBounds(83, 130, 90, 23);
 
         NmPerawat.setEditable(false);
         NmPerawat.setHighlighter(null);
@@ -792,7 +788,7 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
             }
         });
         FormInput.add(NmPerawat);
-        NmPerawat.setBounds(150, 70, 190, 23);
+        NmPerawat.setBounds(170, 70, 190, 23);
 
         jLabel13.setText("Dokter Inap :");
         jLabel13.setName("jLabel13"); // NOI18N
@@ -808,7 +804,7 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
             }
         });
         FormInput.add(KdDokter);
-        KdDokter.setBounds(83, 100, 64, 23);
+        KdDokter.setBounds(83, 100, 80, 23);
 
         NmDokter.setEditable(false);
         NmDokter.setHighlighter(null);
@@ -819,7 +815,7 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
             }
         });
         FormInput.add(NmDokter);
-        NmDokter.setBounds(150, 100, 190, 23);
+        NmDokter.setBounds(170, 100, 190, 23);
 
         btnCariDokter.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnCariDokter.setMnemonic('2');
@@ -836,7 +832,7 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
             }
         });
         FormInput.add(btnCariDokter);
-        btnCariDokter.setBounds(350, 100, 28, 23);
+        btnCariDokter.setBounds(370, 100, 28, 23);
 
         jLabel15.setText("Dokter Perujuk :");
         jLabel15.setName("jLabel15"); // NOI18N
@@ -903,7 +899,7 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
 }//GEN-LAST:event_BtnBatalKeyPressed
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
-        for(int i=0;i<tbObat.getRowCount();i++){ 
+        for(int i=0;i<tbObat.getRowCount();i++){
             if(tbObat.getValueAt(i,0).toString().equals("true")){
                 if(Sequel.meghapustf("perintah_inap","no_rawat",tbObat.getValueAt(i,2).toString())==true){
                     tabMode.removeRow(i);
@@ -935,7 +931,7 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
             Valid.textKosong(Diagnosa,"Diagnosa Masuk");
         }else if(Tindakan.getText().trim().equals("")){
             Valid.textKosong(Diagnosa,"Tindakan");
-        }else{    
+        }else{
             Sequel.mengedit("perintah_inap","no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),2).toString()+"'",
                     "no_surat='"+NoSurat.getText()+"',diagnosa='"+Diagnosa.getText()+"',kd_perawat='"+KdPerawat.getText()+"',"+
                     "kd_dokter='"+KdDokter.getText()+"',tanggal='"+Valid.SetTgl(DTPTgl.getSelectedItem()+"")+"',tindakan='"+Tindakan.getText()+"'");
@@ -970,7 +966,7 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
             TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
-            for(int i=0;i<tabMode.getRowCount();i++){  
+            for(int i=0;i<tabMode.getRowCount();i++){
                 Sequel.menyimpan("temporary","'"+i+"','"+
                                 tabMode.getValueAt(i,1).toString()+"','"+
                                 tabMode.getValueAt(i,2).toString()+"','"+
@@ -983,16 +979,16 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
                                 tabMode.getValueAt(i,11).toString()+"','"+
                                 tabMode.getValueAt(i,12).toString()+"','"+
                                 tabMode.getValueAt(i,13).toString()+"','"+
-                                tabMode.getValueAt(i,14).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Perintah Inap"); 
+                                tabMode.getValueAt(i,14).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Perintah Inap");
             }
-            Map<String, Object> param = new HashMap<>(); 
+            Map<String, Object> param = new HashMap<>();
                 param.put("namars",akses.getnamars());
                 param.put("alamatrs",akses.getalamatrs());
                 param.put("kotars",akses.getkabupatenrs());
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
-                param.put("emailrs",akses.getemailrs());   
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
             Valid.MyReportqry("rptRujukMasuk.jasper","report","::[ Data Rujukan Yang Masuk ]::",
                "select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
         }
@@ -1162,14 +1158,14 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
                 param.put("kotars",akses.getkabupatenrs());
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
-                param.put("emailrs",akses.getemailrs());  
-                param.put(JRParameter.REPORT_LOCALE,new Locale("id"));  
+                param.put("emailrs",akses.getemailrs());
+                param.put(JRParameter.REPORT_LOCALE,new Locale("id"));
                 String dokterPerujuk = Sequel.cariIsi("select reg_periksa.kd_dokter from reg_periksa WHERE reg_periksa.no_rawat = ?",TNoRw.getText());
                 finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",dokterPerujuk);
                 finger2=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KdPerawat.getText());
-                param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+Dokter.getText()+"\nID "+(finger.equals("")?dokterPerujuk:finger)+"\n"+DTPTgl.getSelectedItem()); 
-                param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+NmPerawat.getText()+"\nID "+(finger2.equals("")?KdPerawat.getText():finger2)+"\n"+DTPTgl.getSelectedItem()); 
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+Dokter.getText()+"\nID "+(finger.equals("")?dokterPerujuk:finger)+"\n"+DTPTgl.getSelectedItem());
+                param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+NmPerawat.getText()+"\nID "+(finger2.equals("")?KdPerawat.getText():finger2)+"\n"+DTPTgl.getSelectedItem());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                 Valid.MyReportqry("rptSPRIPoli.jasper","report","::[ Surat Perintah Rawat Inap Poli SPesialis ]::",
                         " select perintah_inap.no_surat, reg_periksa.no_rawat, reg_periksa.no_rkm_medis, pasien.nm_pasien, pasien.jk, pasien.tgl_lahir, "
                                 + "concat(pasien.alamat, ', ', kelurahan.nm_kel, ', ', kecamatan.nm_kec, ', ', kabupaten.nm_kab) as alamat, concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur) as umur, "
@@ -1202,14 +1198,14 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
                 param.put("kotars",akses.getkabupatenrs());
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
-                param.put("emailrs",akses.getemailrs());  
-                param.put(JRParameter.REPORT_LOCALE,new Locale("id"));  
+                param.put("emailrs",akses.getemailrs());
+                param.put(JRParameter.REPORT_LOCALE,new Locale("id"));
                 String dokterPerujuk = Sequel.cariIsi("select reg_periksa.kd_dokter from reg_periksa WHERE reg_periksa.no_rawat = ?",TNoRw.getText());
                 finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",dokterPerujuk);
                 finger2=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KdPerawat.getText());
-                param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+Dokter.getText()+"\nID "+(finger.equals("")?dokterPerujuk:finger)+"\n"+DTPTgl.getSelectedItem()); 
-                param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+NmPerawat.getText()+"\nID "+(finger2.equals("")?KdPerawat.getText():finger2)+"\n"+DTPTgl.getSelectedItem()); 
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+Dokter.getText()+"\nID "+(finger.equals("")?dokterPerujuk:finger)+"\n"+DTPTgl.getSelectedItem());
+                param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+NmPerawat.getText()+"\nID "+(finger2.equals("")?KdPerawat.getText():finger2)+"\n"+DTPTgl.getSelectedItem());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                 Valid.MyReportqry("rptSPRIGawat.jasper","report","::[ Surat Perintah Rawat Inap Gawat Darurat ]::",
                         " select perintah_inap.no_surat, reg_periksa.no_rawat, reg_periksa.no_rkm_medis, pasien.nm_pasien, pasien.jk, pasien.tgl_lahir, "
                                 + "concat(pasien.alamat, ', ', kelurahan.nm_kel, ', ', kecamatan.nm_kec, ', ', kabupaten.nm_kab) as alamat, concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur) as umur, "
@@ -1234,7 +1230,7 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
         if (TNoRw.getText().trim().isEmpty()) {
             return;
         }
-        
+
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             DlgPermintaanKonsultasiMedik form=new DlgPermintaanKonsultasiMedik(null,false);
             form.isCek();
@@ -1299,7 +1295,7 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
     private widget.TextBox TNoRM;
     private widget.TextBox TNoRw;
     private widget.TextBox TPasien;
-    private javax.swing.JTextArea Tindakan;
+    private widget.TextArea Tindakan;
     private widget.Button btnCariDokter;
     private widget.Button btnCariPenyakit;
     private widget.Button btnCariPerawat;
@@ -1318,14 +1314,14 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
     private widget.Label jLabel9;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPopupMenu jPopupMenu1;
-    private javax.swing.JScrollPane jScrollPane1;
+    private widget.ScrollPane jScrollPane1;
     private javax.swing.JTextField kd2;
     private widget.panelisi panelGlass8;
     private widget.panelisi panelGlass9;
     private widget.Table tbObat;
     // End of variables declaration//GEN-END:variables
 
-    public void tampil() {        
+    public void tampil() {
         Valid.tabelKosong(tabMode);
         try{
             pstampil=koneksi.prepareStatement(
@@ -1378,7 +1374,7 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
                     pstampil.close();
                 }
             }
-                
+
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
@@ -1415,7 +1411,7 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
             NmDokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(),10).toString());
             Dokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
             Tindakan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),14).toString());
-            Valid.SetTgl(DTPTgl,tbObat.getValueAt(tbObat.getSelectedRow(),7).toString()); 
+            Valid.SetTgl(DTPTgl,tbObat.getValueAt(tbObat.getSelectedRow(),7).toString());
         }
     }
 
@@ -1444,33 +1440,33 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
             System.out.println("Notif : "+e);
         }
     }
-    
+
     public void setNoRm(String norwt, Date tgl1, Date tgl2) {
         TNoRw.setText(norwt);
         TCari.setText(norwt);
         DTPCari1.setDate(tgl1);
         DTPCari2.setDate(tgl2);
-        isRawat();   
+        isRawat();
         Dokter.setText(Sequel.cariIsi("select dokter.nm_dokter from dokter join reg_periksa on dokter.kd_dokter = reg_periksa.kd_dokter where reg_periksa.no_rawat=?",norwt));
         Diagnosa.setText(Sequel.cariIsi("select diagnosis from penilaian_medis_igd where no_rawat = ?",norwt));
         Tindakan.setText(Sequel.cariIsi("select tata from penilaian_medis_igd where no_rawat = ?",norwt));
         ChkInput.setSelected(true);
         isForm();
     }
-    
+
     public void setNoRm2(String norwt) {
         TNoRw.setText(norwt);
         TCari.setText(norwt);
         Valid.SetTgl(DTPCari1, Sequel.cariIsi("select tgl_registrasi from reg_periksa where no_rawat = ?", norwt));
         DTPCari2.setDate(new Date());
-        isRawat();   
+        isRawat();
         Dokter.setText(Sequel.cariIsi("select dokter.nm_dokter from dokter join reg_periksa on dokter.kd_dokter = reg_periksa.kd_dokter where reg_periksa.no_rawat=?",norwt));
         Diagnosa.setText(Sequel.cariIsi("select diagnosis from penilaian_medis_igd where no_rawat = ?",norwt));
         Tindakan.setText(Sequel.cariIsi("select tata from penilaian_medis_igd where no_rawat = ?",norwt));
         ChkInput.setSelected(true);
         isForm();
     }
-    
+
     public void isCek(){
         BtnSimpan.setEnabled(akses.getrujukan_masuk());
         BtnHapus.setEnabled(akses.getrujukan_masuk());
@@ -1478,18 +1474,18 @@ public final class DlgPerintahInap extends javax.swing.JDialog {
         BtnEdit.setEnabled(akses.getrujukan_masuk());
         BtnKonsul.setEnabled(akses.getkonsultasi_medik());
     }
-    
-    
+
+
     private void isForm(){
         if(ChkInput.isSelected()==true){
             ChkInput.setVisible(false);
             PanelInput.setPreferredSize(new Dimension(WIDTH,260));
-            FormInput.setVisible(true);      
+            FormInput.setVisible(true);
             ChkInput.setVisible(true);
-        }else if(ChkInput.isSelected()==false){           
-            ChkInput.setVisible(false);            
+        }else if(ChkInput.isSelected()==false){
+            ChkInput.setVisible(false);
             PanelInput.setPreferredSize(new Dimension(WIDTH,20));
-            FormInput.setVisible(false);      
+            FormInput.setVisible(false);
             ChkInput.setVisible(true);
         }
     }

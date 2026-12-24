@@ -40,7 +40,7 @@ import javax.swing.table.TableColumn;
 import kepegawaian.DlgCariDokter;
 
 /**
- * 
+ *
  * @author salimmulyana
  */
 public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
@@ -63,7 +63,7 @@ public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
         initComponents();
         this.setLocation(8,1);
         setSize(628,674);
-        
+
         tabMode=new DefaultTableModel(null,new Object[]{
             "No.Surat","No.Rawat","No.R.M.","Nama Pasien","Dari Tanggal","Sampai Tanggal","istirahat dari","sampai","keterangan","kode dokter","dokter Penanggung jawab"
         }){
@@ -92,11 +92,11 @@ public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
            }
         }
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());
-        
+
         NoSurat.setDocument(new batasInput((byte)17).getKata(NoSurat));
-        TNoRw.setDocument(new batasInput((byte)17).getKata(TNoRw));  
-        TCari.setDocument(new batasInput((byte)100).getKata(TCari));           
-        
+        TNoRw.setDocument(new batasInput((byte)17).getKata(TNoRw));
+        TCari.setDocument(new batasInput((byte)100).getKata(TCari));
+
         ChkInput.setSelected(false);
         isForm();
           dokter.addWindowListener(new WindowListener() {
@@ -122,11 +122,11 @@ public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
             public void windowDeactivated(WindowEvent e) {}
         });
     }
-    
-        
-        
 
-    
+
+
+
+
 
     /** This method is called from within the constructor to
      * initialize the form.
@@ -137,8 +137,8 @@ public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPopupMenu1 = new widget.PopupMenu();
-        MnCetakSuratRawat = new widget.MenuItem();
+        jPopupMenu1 = new javax.swing.JPopupMenu();
+        MnCetakSuratRawat = new javax.swing.JMenuItem();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -174,8 +174,8 @@ public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
         TanggalAwalist = new widget.Tanggal();
         jLabel13 = new widget.Label();
         jLabel5 = new widget.Label();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        keterangan = new javax.swing.JTextArea();
+        jScrollPane1 = new widget.ScrollPane();
+        keterangan = new widget.TextArea();
         jLabel14 = new widget.Label();
         jLabel17 = new widget.Label();
         TanggalAkhirist = new widget.Tanggal();
@@ -388,7 +388,6 @@ public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
         DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "11-02-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
-        DTPCari1.setOpaque(false);
         DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari1);
 
@@ -402,7 +401,6 @@ public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
         DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "11-02-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
-        DTPCari2.setOpaque(false);
         DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari2);
 
@@ -501,7 +499,6 @@ public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
         TanggalAkhir.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "11-02-2026" }));
         TanggalAkhir.setDisplayFormat("dd-MM-yyyy");
         TanggalAkhir.setName("TanggalAkhir"); // NOI18N
-        TanggalAkhir.setOpaque(false);
         TanggalAkhir.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 TanggalAkhirActionPerformed(evt);
@@ -527,10 +524,9 @@ public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
         jLabel16.setBounds(560, 70, 90, 23);
 
         TanggalAwalist.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalAwalist.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "30-09-2025" }));
+        TanggalAwalist.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "07-05-2026" }));
         TanggalAwalist.setDisplayFormat("dd-MM-yyyy");
         TanggalAwalist.setName("TanggalAwalist"); // NOI18N
-        TanggalAwalist.setOpaque(false);
         TanggalAwalist.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 TanggalAwalistActionPerformed(evt);
@@ -554,17 +550,15 @@ public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
         FormInput.add(jLabel5);
         jLabel5.setBounds(0, 40, 70, 23);
 
-        jScrollPane1.setBackground(new java.awt.Color(255, 255, 255));
         jScrollPane1.setName("jScrollPane1"); // NOI18N
 
-        keterangan.setBackground(new java.awt.Color(255, 255, 255));
         keterangan.setColumns(20);
         keterangan.setRows(5);
         keterangan.setName("keterangan"); // NOI18N
         jScrollPane1.setViewportView(keterangan);
 
         FormInput.add(jScrollPane1);
-        jScrollPane1.setBounds(80, 70, 234, 50);
+        jScrollPane1.setBounds(80, 70, 240, 60);
 
         jLabel14.setText("Istirahat Dari Tanggal :");
         jLabel14.setName("jLabel14"); // NOI18N
@@ -577,10 +571,9 @@ public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
         jLabel17.setBounds(560, 110, 90, 23);
 
         TanggalAkhirist.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalAkhirist.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "30-09-2025" }));
+        TanggalAkhirist.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "07-05-2026" }));
         TanggalAkhirist.setDisplayFormat("dd-MM-yyyy");
         TanggalAkhirist.setName("TanggalAkhirist"); // NOI18N
-        TanggalAkhirist.setOpaque(false);
         TanggalAkhirist.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 TanggalAkhiristActionPerformed(evt);
@@ -598,7 +591,6 @@ public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
         TanggalAwal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "11-02-2026" }));
         TanggalAwal.setDisplayFormat("dd-MM-yyyy");
         TanggalAwal.setName("TanggalAwal"); // NOI18N
-        TanggalAwal.setOpaque(false);
         TanggalAwal.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 TanggalAwalActionPerformed(evt);
@@ -683,7 +675,7 @@ public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-    
+
     private void NoSuratKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NoSuratKeyPressed
        Valid.pindah(evt,TCari,TanggalAwalist);
 }//GEN-LAST:event_NoSuratKeyPressed
@@ -692,7 +684,7 @@ public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
         if(evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN){
             isRawat();
             isPsien();
-        }else{            
+        }else{
             Valid.pindah(evt,TCari,NoSurat);
         }
 }//GEN-LAST:event_TNoRwKeyPressed
@@ -743,8 +735,8 @@ public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
     private void BtnBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBatalActionPerformed
         emptTeks();
         ChkInput.setSelected(true);
-        isForm(); 
-        
+        isForm();
+
 }//GEN-LAST:event_BtnBatalActionPerformed
 
     private void BtnBatalKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnBatalKeyPressed
@@ -773,10 +765,10 @@ public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
 
     private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEditActionPerformed
         if(NoSurat.getText().trim().equals("")){
-            Valid.textKosong(NoSurat,"No.Surat");      
+            Valid.textKosong(NoSurat,"No.Surat");
         }else if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
-            Valid.textKosong(TNoRw,"pasien");    
-        }else{    
+            Valid.textKosong(TNoRw,"pasien");
+        }else{
             if(tbObat.getSelectedRow()!= -1){
                 if(Sequel.mengedittf("surat_keterangan_rawat_inap","no_surat=?","no_surat=?,no_rawat=?,tanggalawal=?,tanggalakhir=?,tanggalawalist=?,tanggalakhirist=?,keterangan=?,kd_dokter=?",9,new String[]{
                     NoSurat.getText(),TNoRw.getText(),Valid.SetTgl(TanggalAwal.getSelectedItem()+""),Valid.SetTgl(TanggalAkhir.getSelectedItem()+""),Valid.SetTgl(TanggalAwalist.getSelectedItem()+""),Valid.SetTgl(TanggalAkhirist.getSelectedItem()+""),keterangan.getText(),KodeDokter.getText(),tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
@@ -809,7 +801,7 @@ public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
     private void BtnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKeluarActionPerformed
         dokter.dispose();
         dispose();
-        
+
 }//GEN-LAST:event_BtnKeluarActionPerformed
 
     private void BtnKeluarKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnKeluarKeyPressed
@@ -824,26 +816,26 @@ public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
-            Map<String, Object> param = new HashMap<>(); 
+            Map<String, Object> param = new HashMap<>();
                 param.put("namars",akses.getnamars());
                 param.put("alamatrs",akses.getalamatrs());
                 param.put("kotars",akses.getkabupatenrs());
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
-                param.put("emailrs",akses.getemailrs());   
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
             tgl=" surat_keterangan_rawat_inap.tanggalawal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' ";
             if(TCari.getText().trim().equals("")){
                 Valid.MyReportqry("rptDataSuratKeteranganRawatInap.jasper","report","::[ Data Surat Keterangan Rawat Inap ]::",
                      "select surat_keterangan_rawat_inap.no_surat,surat_keterangan_rawat_inap.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,"+
-                     "surat_keterangan_rawat_inap.tanggalawal,surat_keterangan_rawat_inap.tanggalakhir "+                  
+                     "surat_keterangan_rawat_inap.tanggalawal,surat_keterangan_rawat_inap.tanggalakhir "+
                      "from surat_keterangan_rawat_inap inner join reg_periksa on surat_keterangan_rawat_inap.no_rawat=reg_periksa.no_rawat "+
                      "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                      "where "+tgl+"order by surat_keterangan_rawat_inap.no_surat",param);
             }else{
                 Valid.MyReportqry("rptDataSuratKeteranganRawatInap.jasper","report","::[ Data Surat Keterangan Rawat Inap ]::",
                     "select surat_keterangan_rawat_inap.no_surat,surat_keterangan_rawat_inap.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,"+
-                     "surat_keterangan_rawat_inap.tanggalawal,surat_keterangan_rawat_inap.tanggalakhir "+                  
+                     "surat_keterangan_rawat_inap.tanggalawal,surat_keterangan_rawat_inap.tanggalakhir "+
                      "from surat_keterangan_rawat_inap inner join reg_periksa on surat_keterangan_rawat_inap.no_rawat=reg_periksa.no_rawat "+
                      "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                      "where "+tgl+"and no_surat like '%"+TCari.getText().trim()+"%' or "+
@@ -854,9 +846,9 @@ public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
                      tgl+"and surat_keterangan_rawat_inap.tanggalakhir like '%"+TCari.getText().trim()+"%' "+
                      "order by surat_keterangan_rawat_inap.no_surat",param);
             }
-            
+
         }
-        this.setCursor(Cursor.getDefaultCursor());        
+        this.setCursor(Cursor.getDefaultCursor());
 }//GEN-LAST:event_BtnPrintActionPerformed
 
     private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnPrintKeyPressed
@@ -902,8 +894,8 @@ public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
             Valid.pindah(evt, BtnCari, TPasien);
         }
 }//GEN-LAST:event_BtnAllKeyPressed
-   
-                                  
+
+
     private void TanggalAkhirKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TanggalAkhirKeyPressed
         Valid.pindah(evt,TanggalAwalist,BtnSimpan);
 }//GEN-LAST:event_TanggalAkhirKeyPressed
@@ -960,10 +952,10 @@ public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
             param.put("emailrs",akses.getemailrs());
             param.put("TanggalAwal",Sequel.cariIsi("select DATE_FORMAT(reg_periksa.tgl_registrasi, '%e %M %Y') from reg_periksa where reg_periksa.no_rawat='"+TNoRw.getText()+"'"));
             param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-            
+
             SimpleDateFormat sdf = new SimpleDateFormat("dd MMMM yyyy", new Locale("id", "ID"));
             param.put("tanggalSekarang", sdf.format(new Date()));
-            
+
            Valid.MyReportqry("rptSuratSakit2.jasper","report","::[ Surat Sakit ]::",
                 "select reg_periksa.no_rkm_medis,dokter.nm_dokter,pasien.keluarga,pasien.namakeluarga,pasien.tgl_lahir,pasien.jk," +
                 " pasien.nm_pasien,pasien.jk,concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur)as umur,pasien.pekerjaan,pasien.alamat,skri.keterangan," +
@@ -1094,8 +1086,8 @@ public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
     private widget.Label jLabel7;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPopupMenu jPopupMenu1;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextArea keterangan;
+    private widget.ScrollPane jScrollPane1;
+    private widget.TextArea keterangan;
     private widget.Label label14;
     private widget.panelisi panelGlass8;
     private widget.panelisi panelGlass9;
@@ -1165,11 +1157,11 @@ public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
         TanggalAwalist.setDate(new Date());
         TanggalAkhirist.setDate(new Date());
         Valid.autoNomer3("select ifnull(MAX(CONVERT(RIGHT(surat_keterangan_rawat_inap.no_surat,3),signed)),0) from surat_keterangan_rawat_inap where surat_keterangan_rawat_inap.tanggalawal='"+Valid.SetTgl(TanggalAwalist.getSelectedItem()+"")+"' ",
-                "SKR"+TanggalAwalist.getSelectedItem().toString().substring(6,10)+TanggalAwalist.getSelectedItem().toString().substring(3,5)+TanggalAwalist.getSelectedItem().toString().substring(0,2),3,NoSurat); 
+                "SKR"+TanggalAwalist.getSelectedItem().toString().substring(6,10)+TanggalAwalist.getSelectedItem().toString().substring(3,5)+TanggalAwalist.getSelectedItem().toString().substring(0,2),3,NoSurat);
         NoSurat.requestFocus();
     }
 
- 
+
     private void getData() {
         if(tbObat.getSelectedRow()!= -1){
             NoSurat.setText(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
@@ -1193,12 +1185,12 @@ public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
     private void isPsien() {
         Sequel.cariIsi("select pasien.nm_pasien from pasien where pasien.no_rkm_medis='"+TNoRM.getText()+"' ",TPasien);
     }
-    
+
     public void setNoRm(String norwt) {
         TNoRw.setText(norwt);
         TCari.setText(norwt);
         isRawat();
-        isPsien(); 
+        isPsien();
         ChkInput.setSelected(true);
         isForm();
         runBackground(() ->tampil());
@@ -1207,23 +1199,23 @@ public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
         if(ChkInput.isSelected()==true){
             ChkInput.setVisible(false);
             PanelInput.setPreferredSize(new Dimension(WIDTH,160));
-            FormInput.setVisible(true);      
+            FormInput.setVisible(true);
             ChkInput.setVisible(true);
-        }else if(ChkInput.isSelected()==false){           
-            ChkInput.setVisible(false);            
+        }else if(ChkInput.isSelected()==false){
+            ChkInput.setVisible(false);
             PanelInput.setPreferredSize(new Dimension(WIDTH,20));
-            FormInput.setVisible(false);      
+            FormInput.setVisible(false);
             ChkInput.setVisible(true);
         }
     }
-       
-    
+
+
     public void isCek(){
         BtnSimpan.setEnabled(akses.getsurat_keterangan_rawat_inap());
         BtnHapus.setEnabled(akses.getsurat_keterangan_rawat_inap());
         BtnEdit.setEnabled(akses.getsurat_keterangan_rawat_inap());
     }
-    
+
     private void runBackground(Runnable task) {
         if (ceksukses) return;
         if (executor.isShutdown() || executor.isTerminated()) return;
@@ -1249,13 +1241,10 @@ public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
             ceksukses = false;
         }
     }
-    
+
     @Override
     public void dispose() {
         executor.shutdownNow();
         super.dispose();
     }
 }
-
-
-

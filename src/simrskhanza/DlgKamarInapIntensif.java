@@ -1522,6 +1522,21 @@ public class DlgKamarInapIntensif extends javax.swing.JDialog {
                 MnPenilaianPreAnestesiActionPerformed(evt);
             }
         });
+        
+        MnDaftarTilikKeselamatanOperasi.setBackground(new java.awt.Color(255, 255, 254));
+        MnDaftarTilikKeselamatanOperasi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnDaftarTilikKeselamatanOperasi.setForeground(new java.awt.Color(50, 50, 50));
+        MnDaftarTilikKeselamatanOperasi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnDaftarTilikKeselamatanOperasi.setText("Daftar Tilik Keselamatan Operasi");
+        MnDaftarTilikKeselamatanOperasi.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnDaftarTilikKeselamatanOperasi.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnDaftarTilikKeselamatanOperasi.setName("MnDaftarTilikKeselamatanOperasi"); // NOI18N
+        MnDaftarTilikKeselamatanOperasi.setPreferredSize(new java.awt.Dimension(210, 26));
+        MnDaftarTilikKeselamatanOperasi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnDaftarTilikKeselamatanOperasiActionPerformed(evt);
+            }
+        });
 
         MnLaporanAnestesi.setBackground(new java.awt.Color(255, 255, 254));
         MnLaporanAnestesi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
@@ -21390,10 +21405,10 @@ public class DlgKamarInapIntensif extends javax.swing.JDialog {
             }
 
             key=kmr+" "+terbitsep;
-            String nonICU = " and bangsal.kd_bangsal not in ('ICU','NICU','PICU') ";
-            key = key + nonICU;
+            String icu = " and bangsal.kd_bangsal in ('ICU','NICU','PICU') ";
+            key = key + icu;
             if(!TCari.getText().equals("")){
-                key= kmr+nonICU+"and (kamar_inap.no_rawat like '%"+TCari.getText().trim()+"%' or reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
+                key= kmr+icu+"and (kamar_inap.no_rawat like '%"+TCari.getText().trim()+"%' or reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
                    "concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab) like '%"+TCari.getText().trim()+"%' or kamar_inap.kd_kamar like '%"+TCari.getText().trim()+"%' or "+
                    "bangsal.nm_bangsal like '%"+TCari.getText().trim()+"%' or kamar_inap.diagnosa_awal like '%"+TCari.getText().trim()+"%' or kamar_inap.diagnosa_akhir like '%"+TCari.getText().trim()+"%' or "+
                    "kamar_inap.tgl_masuk like '%"+TCari.getText().trim()+"%' or dokter.nm_dokter like '%"+TCari.getText().trim()+"%' or kamar_inap.stts_pulang like '%"+TCari.getText().trim()+"%' or "+

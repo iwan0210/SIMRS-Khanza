@@ -1361,7 +1361,6 @@ public class frmUtama extends javax.swing.JFrame {
         DlgHome = new javax.swing.JDialog();
         panelMenu = new widget.InternalFrame();
         panelisi2 = new widget.panelisi();
-        label36 = new widget.Label();
         button1 = new widget.Button();
         label35 = new widget.Label();
         cmbMenu = new widget.ComboBox();
@@ -1836,7 +1835,6 @@ public class frmUtama extends javax.swing.JFrame {
         BtnToolReg = new widget.ButtonBig();
         btnToolIGD = new widget.ButtonBig();
         jSeparator5 = new javax.swing.JSeparator();
-        jSeparator6 = new javax.swing.JSeparator();
         btnToolLab = new widget.ButtonBig();
         btnToolRad = new widget.ButtonBig();
         BtnToolJualObat = new widget.ButtonBig();
@@ -1859,7 +1857,6 @@ public class frmUtama extends javax.swing.JFrame {
         lblVersion = new javax.swing.JLabel();
         jSeparator8 = new javax.swing.JSeparator();
         jLabel9 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
         PanelUtama = new javax.swing.JPanel();
         scrollPane1 = new widget.ScrollPane();
         PanelWall = new usu.widget.glass.PanelGlass();
@@ -2055,11 +2052,6 @@ public class frmUtama extends javax.swing.JFrame {
         panelisi2.setWarnaBawah(new java.awt.Color(252, 255, 252));
         panelisi2.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 7));
 
-        label36.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
-        label36.setName("label36"); // NOI18N
-        label36.setPreferredSize(new java.awt.Dimension(1, 23));
-        panelisi2.add(label36);
-
         button1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         button1.setGlassColor(new java.awt.Color(255, 255, 255));
         button1.setMinimumSize(new java.awt.Dimension(28, 23));
@@ -2135,7 +2127,7 @@ public class frmUtama extends javax.swing.JFrame {
 
         tanggal.setEditable(false);
         tanggal.setForeground(new java.awt.Color(50, 70, 50));
-        tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "20/10/2026" }));
+        tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "22/12/2026" }));
         tanggal.setDisplayFormat("dd/MM/yyyy");
         tanggal.setName("tanggal"); // NOI18N
 
@@ -7533,23 +7525,14 @@ public class frmUtama extends javax.swing.JFrame {
         LblIP.setPreferredSize(new java.awt.Dimension(120, 23));
         internalFrame4.add(LblIP);
 
-        jSeparator11.setBackground(new java.awt.Color(225, 61, 142));
-        jSeparator11.setForeground(new java.awt.Color(225, 61, 142));
+        jSeparator11.setBackground(new java.awt.Color(0, 158, 96));
+        jSeparator11.setForeground(new java.awt.Color(0, 158, 96));
         jSeparator11.setOrientation(javax.swing.SwingConstants.VERTICAL);
-        jSeparator11.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(217, 1, 122)));
+        jSeparator11.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 158, 96)));
         jSeparator11.setName("jSeparator11"); // NOI18N
         jSeparator11.setOpaque(true);
         jSeparator11.setPreferredSize(new java.awt.Dimension(1, 21));
         internalFrame4.add(jSeparator11);
-
-        jSeparator6.setBackground(new java.awt.Color(0, 158, 96));
-        jSeparator6.setForeground(new java.awt.Color(0, 158, 96));
-        jSeparator6.setOrientation(javax.swing.SwingConstants.VERTICAL);
-        jSeparator6.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 158, 96)));
-        jSeparator6.setName("jSeparator6"); // NOI18N
-        jSeparator6.setOpaque(true);
-        jSeparator6.setPreferredSize(new java.awt.Dimension(1, 21));
-        internalFrame4.add(jSeparator6);
 
         lblVersion.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         lblVersion.setForeground(new java.awt.Color(50, 50, 50));
@@ -7560,25 +7543,26 @@ public class frmUtama extends javax.swing.JFrame {
         lblVersion.setPreferredSize(new java.awt.Dimension(120, 23));
         internalFrame4.add(lblVersion);
 
-        jSeparator8.setBackground(new java.awt.Color(225, 61, 142));
-        jSeparator8.setForeground(new java.awt.Color(225, 61, 142));
+        jSeparator8.setBackground(new java.awt.Color(0, 158, 96));
+        jSeparator8.setForeground(new java.awt.Color(0, 158, 96));
         jSeparator8.setOrientation(javax.swing.SwingConstants.VERTICAL);
-        jSeparator8.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(217, 1, 122)));
+        jSeparator8.setToolTipText("");
+        jSeparator8.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 158, 96)));
         jSeparator8.setName("jSeparator8"); // NOI18N
         jSeparator8.setOpaque(true);
         jSeparator8.setPreferredSize(new java.awt.Dimension(1, 21));
         internalFrame4.add(jSeparator8);
 
-        jLabel7.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(50, 50, 50));
-        jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/file-edit-16x16.png"))); // NOI18N
-        jLabel7.setText(" Didesain & dibuat oleh Khanza.Soft Media");
-        jLabel7.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
-        jLabel7.setIconTextGap(3);
-        jLabel7.setName("jLabel7"); // NOI18N
-        jLabel7.setPreferredSize(new java.awt.Dimension(287, 23));
-        internalFrame4.add(jLabel7);
+        jLabel9.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        jLabel9.setForeground(new java.awt.Color(50, 50, 50));
+        jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/file-edit-16x16.png"))); // NOI18N
+        jLabel9.setText(" Didesain & dibuat oleh Khanza.Soft Media");
+        jLabel9.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        jLabel9.setIconTextGap(3);
+        jLabel9.setName("jLabel9"); // NOI18N
+        jLabel9.setPreferredSize(new java.awt.Dimension(287, 23));
+        internalFrame4.add(jLabel9);
 
         getContentPane().add(internalFrame4, java.awt.BorderLayout.PAGE_END);
 
@@ -24578,7 +24562,6 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private widget.Menu jMenu1;
@@ -24597,12 +24580,10 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
     private javax.swing.JSeparator jSeparator3;
     private javax.swing.JSeparator jSeparator4;
     private javax.swing.JSeparator jSeparator5;
-    private javax.swing.JSeparator jSeparator6;
     private javax.swing.JSeparator jSeparator7;
     private javax.swing.JSeparator jSeparator8;
     private javax.swing.JSeparator jSeparator9;
     private widget.Label label35;
-    private widget.Label label36;
     private javax.swing.JLabel lblStts;
     private javax.swing.JLabel lblTgl;
     private javax.swing.JLabel lblUser;

@@ -572,6 +572,7 @@
                 </Component>
                 <Component class="widget.TextBox" name="FormSystem">
                   <Properties>
+                    <Property name="text" type="java.lang.String" value="http://terminology.kemkes.go.id/CodeSystem/medication-form"/>
                     <Property name="highlighter" type="javax.swing.text.Highlighter" editor="org.netbeans.modules.form.ComponentChooserEditor">
                       <ComponentRef name="null"/>
                     </Property>
@@ -637,6 +638,7 @@
                 </Component>
                 <Component class="widget.TextBox" name="NemeratorSystem">
                   <Properties>
+                    <Property name="text" type="java.lang.String" value="http://unitsofmeasure.org"/>
                     <Property name="highlighter" type="javax.swing.text.Highlighter" editor="org.netbeans.modules.form.ComponentChooserEditor">
                       <ComponentRef name="null"/>
                     </Property>
@@ -669,6 +671,7 @@
                 </Component>
                 <Component class="widget.TextBox" name="KFASystem">
                   <Properties>
+                    <Property name="text" type="java.lang.String" value="http://sys-ids.kemkes.go.id/kfa"/>
                     <Property name="highlighter" type="javax.swing.text.Highlighter" editor="org.netbeans.modules.form.ComponentChooserEditor">
                       <ComponentRef name="null"/>
                     </Property>
@@ -696,6 +699,7 @@
                 </Component>
                 <Component class="widget.TextBox" name="DenominatorSystem">
                   <Properties>
+                    <Property name="text" type="java.lang.String" value="http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm"/>
                     <Property name="highlighter" type="javax.swing.text.Highlighter" editor="org.netbeans.modules.form.ComponentChooserEditor">
                       <ComponentRef name="null"/>
                     </Property>
@@ -750,6 +754,7 @@
                 </Component>
                 <Component class="widget.TextBox" name="RouteSystem">
                   <Properties>
+                    <Property name="text" type="java.lang.String" value="http://www.whocc.no/atc"/>
                     <Property name="highlighter" type="javax.swing.text.Highlighter" editor="org.netbeans.modules.form.ComponentChooserEditor">
                       <ComponentRef name="null"/>
                     </Property>

@@ -94,14 +94,14 @@ public class MasterTemplateLaporanOperasiCustom extends javax.swing.JDialog {
     private void initComponents() {
 
         internalFrame1 = new widget.InternalFrame();
-        TabRawat = new javax.swing.JTabbedPane();
+        TabRawat = new widget.TabPane();
         internalFrame2 = new widget.InternalFrame();
         scrollInput = new widget.ScrollPane();
         FormInput = new widget.PanelBiasa();
         label12 = new widget.Label();
         Kd = new widget.TextBox();
         scrollPane2 = new widget.ScrollPane();
-        Template = new widget.TextArea();
+        Template = new javax.swing.JTextArea();
         jLabel9 = new widget.Label();
         DikirimPA = new widget.ComboBox();
         label13 = new widget.Label();
@@ -151,7 +151,6 @@ public class MasterTemplateLaporanOperasiCustom extends javax.swing.JDialog {
         internalFrame1.setLayout(new java.awt.BorderLayout(1, 1));
 
         TabRawat.setBackground(new java.awt.Color(254, 255, 254));
-        TabRawat.setForeground(new java.awt.Color(50, 50, 50));
         TabRawat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawat.setName("TabRawat"); // NOI18N
         TabRawat.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -193,9 +192,10 @@ public class MasterTemplateLaporanOperasiCustom extends javax.swing.JDialog {
         scrollPane2.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
         scrollPane2.setName("scrollPane2"); // NOI18N
 
-        Template.setBorder(javax.swing.BorderFactory.createCompoundBorder(null, javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0))));
+        Template.setBackground(new java.awt.Color(255, 255, 255));
         Template.setColumns(20);
         Template.setRows(30);
+        Template.setBorder(javax.swing.BorderFactory.createCompoundBorder(null, new javax.swing.border.LineBorder(new java.awt.Color(150, 190, 165), 1, true)));
         Template.setName("Template"); // NOI18N
         Template.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -869,8 +869,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     private widget.TextArea PreOp;
     private widget.ScrollPane Scroll;
     private widget.TextBox TCari;
-    private javax.swing.JTabbedPane TabRawat;
-    private widget.TextArea Template;
+    private widget.TabPane TabRawat;
+    private javax.swing.JTextArea Template;
     private widget.InternalFrame internalFrame1;
     private widget.InternalFrame internalFrame2;
     private widget.InternalFrame internalFrame3;

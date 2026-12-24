@@ -20,37 +20,25 @@
     </editor-bookmarks>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/simrskhanza/frmUtama.java</file>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/rekammedis/RMLaporanOperasiCustom.java</file>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/bridging/SatuSehatKirimMedicationDispense.java</file>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/bridging/SatuSehatKirimMedicationStatement.java</file>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/bridging/SatuSehatKirimCarePlan.java</file>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/simrskhanza/DlgKasirRalan.java</file>
+            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/simrskhanza/DlgDpjp.java</file>
+            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/inventory/DlgPeresepanDokter.java</file>
+            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/permintaan/DlgCariPermintaanRadiologi.java</file>
+            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/inventory/DlgCariBarang.java</file>
+            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/keuangan/DlgCariRadiologi.java</file>
+            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/bridging/SatuSehatMapingLaborat.java</file>
+            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/bridging/DlgCariTemplateLaborat.java</file>
+            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/bridging/SatuSehatMapingObatAlkes.java</file>
+            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/bridging/SatuSehatMapingRadiologi.java</file>
+            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/rekammedis/RMBundleKriteriaPemulihanRecoveryRoom.java</file>
             <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/simrskhanza/DlgIGD.java</file>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/rekammedis/MasterTemplateLaporanOperasiCustom.java</file>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/bridging/BPJSBerkasKlaim.java</file>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/bridging/SatuSehatKirimObservationTTV.java</file>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/bridging/SatuSehatKirimClinicalImpression.java</file>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/simrskhanza/DlgKamarInap.java</file>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/rekammedis/MasterCariTemplateLaporanOperasiCustom.java</file>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/simrskhanza/DlgReg.java</file>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/bridging/SatuSehatKirimMedicationRequest.java</file>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/fungsi/sekuel.java</file>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/keuangan/DlgBilingRanap.java</file>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/bridging/SatuSehatKirimProcedure.java</file>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/rekammedis/RMDataResumePasienRanap.java</file>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/simrskhanza/DlgRawatInap.java</file>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/fungsi/validasi.java</file>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/bridging/SatuSehatKirimCondition.java</file>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/simrskhanza/DlgPeriksaRadiologi.java</file>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/keuangan/DlgBilingRalan.java</file>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/bridging/SatuSehatKirimAllergyIntolerance.java</file>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/bridging/SatuSehatKirimCompositionRME.java</file>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/bridging/BPJSFingerprint.java</file>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/bridging/SatuSehatKirimEncounter.java</file>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/bridging/SatuSehatKirimDiet.java</file>
-            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/simrskhanza/DlgCariPeriksaLab.java</file>
+            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/simrskhanza/DlgPerintahInap.java</file>
             <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/simrskhanza/DlgRawatJalan.java</file>
+            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/simrskhanza/DlgRawatInap.java</file>
+            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/simrskhanza/DlgKasirRalan.java</file>
+            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/simrskhanza/DlgKamarInap.java</file>
+            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/rekammedis/RMPenilaianAwalMedisRanapKandungan.java</file>
+            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/rekammedis/RMPenilaianAwalMedisRanapDewasa.java</file>
+            <file>file:/home/iwan/Documents/Khanza%20Edit/11.02.2024/SIMRS-Khanza/src/rekammedis/RMCariHasilGambarRadiologi.java</file>
         </group>
     </open-files>
 </project-private>

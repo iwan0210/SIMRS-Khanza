@@ -1,11 +1,11 @@
 /*
-  Dilarang keras menggandakan/mengcopy/menyebarkan/membajak/mendecompile 
+  Dilarang keras menggandakan/mengcopy/menyebarkan/membajak/mendecompile
   Software ini dalam bentuk apapun tanpa seijin pembuat software
   (Khanza.Soft Media). Bagi yang sengaja membajak softaware ini ta
   npa ijin, kami sumpahi sial 1000 turunan, miskin sampai 500 turu
   nan. Selalu mendapat kecelakaan sampai 400 turunan. Anak pertama
   nya cacat tidak punya kaki sampai 300 turunan. Susah cari jodoh
-  sampai umur 50 tahun sampai 200 turunan. Ya Alloh maafkan kami 
+  sampai umur 50 tahun sampai 200 turunan. Ya Alloh maafkan kami
   karena telah berdoa buruk, semua ini kami lakukan karena kami ti
   dak pernah rela karya kami dibajak tanpa ijin.
  */
@@ -119,7 +119,7 @@ public final class RMBundleKriteriaPemulihanRecoveryRoom extends javax.swing.JDi
                 column.setPreferredWidth(150);
             }
         }
-                
+
         tbBromage.setDefaultRenderer(Object.class, new WarnaTable());
 
         tabModeSteward=new DefaultTableModel(null,new Object[]{
@@ -183,7 +183,7 @@ public final class RMBundleKriteriaPemulihanRecoveryRoom extends javax.swing.JDi
         }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
-        
+
         tbAldrette.setModel(tabModeAldrette);
         tbAldrette.setPreferredScrollableViewportSize(new Dimension(500, 500));
         tbAldrette.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
@@ -246,7 +246,7 @@ public final class RMBundleKriteriaPemulihanRecoveryRoom extends javax.swing.JDi
         }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
-        
+
         tbPadss.setModel(tabModePadss);
         tbPadss.setPreferredScrollableViewportSize(new Dimension(500, 500));
         tbPadss.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
@@ -302,11 +302,11 @@ public final class RMBundleKriteriaPemulihanRecoveryRoom extends javax.swing.JDi
         }
         tbPadss.setDefaultRenderer(Object.class, new WarnaTable());
 
-        
+
 
         TNoRw.setDocument(new batasInput((byte) 17).getKata(TNoRw));
         TCari.setDocument(new batasInput((int) 100).getKata(TCari));
-        
+
 
         if (koneksiDB.CARICEPAT().equals("aktif")) {
             TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
@@ -490,11 +490,11 @@ public final class RMBundleKriteriaPemulihanRecoveryRoom extends javax.swing.JDi
         isForm3();
         ChkInput3.setSelected(false);
         isForm4();
-        
+
         jam();
 
     }
-   
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -506,18 +506,18 @@ public final class RMBundleKriteriaPemulihanRecoveryRoom extends javax.swing.JDi
     private void initComponents() {
 
         JK = new widget.TextBox();
-        PopupMenuBromage = new javax.swing.JPopupMenu();
-        MnMonitoringBromageScore = new javax.swing.JMenuItem();
-        MnMonitoringBromageScore2 = new javax.swing.JMenuItem();
-        PopupMenuSteward = new javax.swing.JPopupMenu();
-        MnMonitoringStewardScore = new javax.swing.JMenuItem();
-        MnMonitoringStewardScore2 = new javax.swing.JMenuItem();
-        PopupMenuAldrette = new javax.swing.JPopupMenu();
-        MnMonitoringSkorAldrette = new javax.swing.JMenuItem();
-        MnMonitoringSkorAldrette2 = new javax.swing.JMenuItem();
-        PopupMenuPadss = new javax.swing.JPopupMenu();
-        MnMonitoringSkorPadss = new javax.swing.JMenuItem();
-        MnMonitoringSkorPadss2 = new javax.swing.JMenuItem();
+        PopupMenuBromage = new widget.PopupMenu();
+        MnMonitoringBromageScore = new widget.MenuItem();
+        MnMonitoringBromageScore2 = new widget.MenuItem();
+        PopupMenuSteward = new widget.PopupMenu();
+        MnMonitoringStewardScore = new widget.MenuItem();
+        MnMonitoringStewardScore2 = new widget.MenuItem();
+        PopupMenuAldrette = new widget.PopupMenu();
+        MnMonitoringSkorAldrette = new widget.MenuItem();
+        MnMonitoringSkorAldrette2 = new widget.MenuItem();
+        PopupMenuPadss = new widget.PopupMenu();
+        MnMonitoringSkorPadss = new widget.MenuItem();
+        MnMonitoringSkorPadss2 = new widget.MenuItem();
         internalFrame1 = new widget.InternalFrame();
         jPanel3 = new javax.swing.JPanel();
         panelGlass8 = new widget.panelisi();
@@ -538,7 +538,7 @@ public final class RMBundleKriteriaPemulihanRecoveryRoom extends javax.swing.JDi
         jLabel6 = new widget.Label();
         TCari = new widget.TextBox();
         BtnCari = new widget.Button();
-        TabRawat = new javax.swing.JTabbedPane();
+        TabRawat = new widget.TabPane();
         internalFrame5 = new widget.InternalFrame();
         Scroll3 = new widget.ScrollPane();
         tbBromage = new widget.Table();
@@ -3013,7 +3013,7 @@ private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
         Valid.textKosong(TNoRw, "No.Rawat");
         return;
     }
-    
+
     switch (TabRawat.getSelectedIndex()) {
         case 0:
             gantiSkorBromage();
@@ -3858,14 +3858,14 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     private widget.ComboBox Menit1;
     private widget.ComboBox Menit2;
     private widget.ComboBox Menit3;
-    private javax.swing.JMenuItem MnMonitoringBromageScore;
-    private javax.swing.JMenuItem MnMonitoringBromageScore2;
-    private javax.swing.JMenuItem MnMonitoringSkorAldrette;
-    private javax.swing.JMenuItem MnMonitoringSkorAldrette2;
-    private javax.swing.JMenuItem MnMonitoringSkorPadss;
-    private javax.swing.JMenuItem MnMonitoringSkorPadss2;
-    private javax.swing.JMenuItem MnMonitoringStewardScore;
-    private javax.swing.JMenuItem MnMonitoringStewardScore2;
+    private widget.MenuItem MnMonitoringBromageScore;
+    private widget.MenuItem MnMonitoringBromageScore2;
+    private widget.MenuItem MnMonitoringSkorAldrette;
+    private widget.MenuItem MnMonitoringSkorAldrette2;
+    private widget.MenuItem MnMonitoringSkorPadss;
+    private widget.MenuItem MnMonitoringSkorPadss2;
+    private widget.MenuItem MnMonitoringStewardScore;
+    private widget.MenuItem MnMonitoringStewardScore2;
     private widget.TextBox NIP;
     private widget.TextBox NIP1;
     private widget.TextBox NIP2;
@@ -3900,10 +3900,10 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     private javax.swing.JPanel PanelInput2;
     private javax.swing.JPanel PanelInput3;
     private usu.widget.glass.PanelGlass PanelWall;
-    private javax.swing.JPopupMenu PopupMenuAldrette;
-    private javax.swing.JPopupMenu PopupMenuBromage;
-    private javax.swing.JPopupMenu PopupMenuPadss;
-    private javax.swing.JPopupMenu PopupMenuSteward;
+    private widget.PopupMenu PopupMenuAldrette;
+    private widget.PopupMenu PopupMenuBromage;
+    private widget.PopupMenu PopupMenuPadss;
+    private widget.PopupMenu PopupMenuSteward;
     private widget.ScrollPane Scroll10;
     private widget.ScrollPane Scroll3;
     private widget.ScrollPane Scroll4;
@@ -3930,7 +3930,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     private widget.TextBox TNoRM;
     private widget.TextBox TNoRw;
     private widget.TextBox TPasien;
-    private javax.swing.JTabbedPane TabRawat;
+    private widget.TabPane TabRawat;
     private widget.Tanggal Tanggal;
     private widget.Tanggal Tanggal1;
     private widget.Tanggal Tanggal2;
@@ -4099,10 +4099,10 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         isForm3();
         ChkInput3.setSelected(true);
         isForm4();
-        
+
         TabRawatMouseClicked(null);
         isCek();
-        
+
     }
 
     public void isCek() {
@@ -4126,7 +4126,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
 
     private void getDataBromage() {
         if (tbBromage.getSelectedRow() != -1) {
-            TNoRw.setText(tbBromage.getValueAt(tbBromage.getSelectedRow(),0).toString()); 
+            TNoRw.setText(tbBromage.getValueAt(tbBromage.getSelectedRow(),0).toString());
             TNoRM.setText(tbBromage.getValueAt(tbBromage.getSelectedRow(),1).toString());
             TPasien.setText(tbBromage.getValueAt(tbBromage.getSelectedRow(),2).toString());
             TglLahir.setText(tbBromage.getValueAt(tbBromage.getSelectedRow(),3).toString());
@@ -4141,13 +4141,13 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             Menit.setSelectedItem(tbBromage.getValueAt(tbBromage.getSelectedRow(),5).toString().substring(8,10));
             Detik.setSelectedItem(tbBromage.getValueAt(tbBromage.getSelectedRow(),5).toString().substring(11,13));
             Valid.SetTgl(Tanggal,tbBromage.getValueAt(tbBromage.getSelectedRow(),5).toString());
-            
+
         }
     }
 
     private void getDataSteward() {
         if (tbSteward.getSelectedRow() != -1) {
-            TNoRw.setText(tbSteward.getValueAt(tbSteward.getSelectedRow(),0).toString()); 
+            TNoRw.setText(tbSteward.getValueAt(tbSteward.getSelectedRow(),0).toString());
             TNoRM.setText(tbSteward.getValueAt(tbSteward.getSelectedRow(),1).toString());
             TPasien.setText(tbSteward.getValueAt(tbSteward.getSelectedRow(),2).toString());
             TglLahir.setText(tbSteward.getValueAt(tbSteward.getSelectedRow(),3).toString());
@@ -4167,13 +4167,13 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             Menit1.setSelectedItem(tbSteward.getValueAt(tbSteward.getSelectedRow(),5).toString().substring(12,14));
             Detik1.setSelectedItem(tbSteward.getValueAt(tbSteward.getSelectedRow(),5).toString().substring(15,17));
             Valid.SetTgl(Tanggal1,tbSteward.getValueAt(tbSteward.getSelectedRow(),5).toString());
-           
+
         }
     }
-    
+
     private void getDataAldrette() {
         if (tbAldrette.getSelectedRow() != -1) {
-            TNoRw.setText(tbAldrette.getValueAt(tbAldrette.getSelectedRow(),0).toString()); 
+            TNoRw.setText(tbAldrette.getValueAt(tbAldrette.getSelectedRow(),0).toString());
             TNoRM.setText(tbAldrette.getValueAt(tbAldrette.getSelectedRow(),1).toString());
             TPasien.setText(tbAldrette.getValueAt(tbAldrette.getSelectedRow(),2).toString());
             TglLahir.setText(tbAldrette.getValueAt(tbAldrette.getSelectedRow(),3).toString());
@@ -4197,13 +4197,13 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             Menit2.setSelectedItem(tbAldrette.getValueAt(tbAldrette.getSelectedRow(),5).toString().substring(14,16));
             Detik2.setSelectedItem(tbAldrette.getValueAt(tbAldrette.getSelectedRow(),5).toString().substring(17,19));
             Valid.SetTgl(Tanggal2,tbAldrette.getValueAt(tbAldrette.getSelectedRow(),5).toString());
-           
+
         }
     }
-    
+
     private void getDataPadss() {
         if (tbPadss.getSelectedRow() != -1) {
-            TNoRw.setText(tbPadss.getValueAt(tbPadss.getSelectedRow(),0).toString()); 
+            TNoRw.setText(tbPadss.getValueAt(tbPadss.getSelectedRow(),0).toString());
             TNoRM.setText(tbPadss.getValueAt(tbPadss.getSelectedRow(),1).toString());
             TPasien.setText(tbPadss.getValueAt(tbPadss.getSelectedRow(),2).toString());
             TglLahir.setText(tbPadss.getValueAt(tbPadss.getSelectedRow(),3).toString());
@@ -4227,10 +4227,10 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             Menit3.setSelectedItem(tbPadss.getValueAt(tbPadss.getSelectedRow(),5).toString().substring(14,16));
             Detik3.setSelectedItem(tbPadss.getValueAt(tbPadss.getSelectedRow(),5).toString().substring(17,19));
             Valid.SetTgl(Tanggal3,tbPadss.getValueAt(tbPadss.getSelectedRow(),5).toString());
-           
+
         }
     }
-    
+
     private void isForm() {
         if (ChkInput.isSelected() == true) {
             ChkInput.setVisible(false);
@@ -4258,7 +4258,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             ChkInput1.setVisible(true);
         }
     }
-    
+
     private void isForm3() {
         if (ChkInput2.isSelected() == true) {
             ChkInput2.setVisible(false);
@@ -4305,7 +4305,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 break;
         }
     }
-    
+
     private void tampilkanSkorBromage() {
         Valid.tabelKosong(tabModeBromage);
         try {
@@ -4327,7 +4327,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             sql += "order by skor_bromage_pasca_anestesi.tanggal";
 
             ps = koneksi.prepareStatement(sql);
-            
+
             try {
                 ps.setString(1, Valid.SetTgl(DTPCari1.getSelectedItem() + "") + " 00:00:00");
                 ps.setString(2, Valid.SetTgl(DTPCari2.getSelectedItem() + "") + " 23:59:59");
@@ -4337,7 +4337,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ps.setString(i, "%" + TCari.getText().trim() + "%");
                     }
                 }
-                
+
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabModeBromage.addRow(new Object[]{
@@ -4386,7 +4386,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             sql += "order by skor_steward_pasca_anestesi.tanggal";
 
             ps = koneksi.prepareStatement(sql);
-            
+
             try {
                 ps.setString(1, Valid.SetTgl(DTPCari1.getSelectedItem() + "") + " 00:00:00");
                 ps.setString(2, Valid.SetTgl(DTPCari2.getSelectedItem() + "") + " 23:59:59");
@@ -4396,7 +4396,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ps.setString(i, "%" + TCari.getText().trim() + "%");
                     }
                 }
-                
+
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabModeSteward.addRow(new Object[]{
@@ -4447,7 +4447,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             sql += "order by skor_aldrette_pasca_anestesi.tanggal";
 
             ps = koneksi.prepareStatement(sql);
-            
+
             try {
                 ps.setString(1, Valid.SetTgl(DTPCari1.getSelectedItem() + "") + " 00:00:00");
                 ps.setString(2, Valid.SetTgl(DTPCari2.getSelectedItem() + "") + " 23:59:59");
@@ -4457,7 +4457,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ps.setString(i, "%" + TCari.getText().trim() + "%");
                     }
                 }
-                
+
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabModeAldrette.addRow(new Object[]{
@@ -4482,7 +4482,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         }
         LCount.setText("" + tabModeAldrette.getRowCount());
     }
-    
+
     private void tampilkanSkorPadss() {
         Valid.tabelKosong(tabModePadss);
         try {
@@ -4500,7 +4500,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     + "inner join dokter on post_anesthesia_discharge_scoring_system.kd_dokter=dokter.kd_dokter "
                     + "inner join petugas on post_anesthesia_discharge_scoring_system.nip=petugas.nip "
                     + "where post_anesthesia_discharge_scoring_system.tanggal between ? and ? ";
-            
+
             if(!TCari.getText().trim().isEmpty()) {
                 sql += "and (reg_periksa.no_rawat like ? or pasien.no_rkm_medis like ? or pasien.nm_pasien like ? "
                         + "or post_anesthesia_discharge_scoring_system.kd_dokter like ? or dokter.nm_dokter like ? "
@@ -4519,7 +4519,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         ps.setString(i, "%" + TCari.getText().trim() + "%");
                     }
                 }
-                
+
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabModePadss.addRow(new Object[]{
@@ -4563,7 +4563,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 break;
         }
     }
-    
+
     public void emptTeksSemua() {
         emptTeksPadss();
         emptTeksAldrette();
@@ -4589,7 +4589,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 break;
         }
     }
-    
+
     private void isTotalResiko(){
         //Bromage
         try {
@@ -4601,7 +4601,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         } catch (Exception e) {
             TingkatKriteria.setText("Pasien Tidak Dapat Dipindahkan Ke Ruangan Perawatan, Karena Kondisi Yang Lemah");
         }
-        
+
         //Steward
         try {
             NilaiTotalSteward.setText((Integer.parseInt(NilaiSteward1.getText())+Integer.parseInt(NilaiSteward2.getText())+Integer.parseInt(NilaiSteward3.getText()))+"");
@@ -4614,7 +4614,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             NilaiTotalSteward.setText("0");
             TingkatSkor.setText("Pasien Tidak Dapat Dipindahkan Ke Ruangan Perawatan, Karena Kondisi Yang Lemah");
         }
-        
+
         //Aldrette
         try {
             NilaiTotalAldrette.setText((Integer.parseInt(NilaiAldrette1.getText())+Integer.parseInt(NilaiAldrette2.getText())+Integer.parseInt(NilaiAldrette3.getText())+Integer.parseInt(NilaiAldrette4.getText())+Integer.parseInt(NilaiAldrette5.getText()))+"");
@@ -4627,7 +4627,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             NilaiTotalAldrette.setText("0");
             TingkatSkor1.setText("Pasien Tidak Dapat Dipindahkan Ke Ruangan Perawatan, Karena Kondisi Yang Lemah");
         }
-        
+
         //PADSS
         try {
             NilaiTotalPadss.setText((Integer.parseInt(NilaiPadss1.getText())+Integer.parseInt(NilaiPadss2.getText())+Integer.parseInt(NilaiPadss3.getText())+Integer.parseInt(NilaiPadss4.getText())+Integer.parseInt(NilaiPadss5.getText()))+"");
@@ -4641,18 +4641,18 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             TingkatSkor2.setText("Pasien Tidak Dapat Dipindahkan Ke Ruangan Perawatan, Karena Kondisi Yang Lemah");
         }
     }
-    
+
     private void simpanBromage() {
         if(NIP.getText().trim().equals("")||NamaPetugas.getText().trim().equals("")){
             Valid.textKosong(NIP,"Petugas");
             return;
         }
-        
+
         if(KdDokter.getText().trim().equals("")||NmDokter.getText().trim().equals("")){
             Valid.textKosong(BtnDokter,"Dokter");
             return;
         }
-        
+
         if(Sequel.menyimpantf("skor_bromage_pasca_anestesi","?,?,?,?,?,?,?,?","Data",8,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             SkalaBromage.getSelectedItem().toString(),NilaiBromage.getText(),Keluar.getText(),Instruksi.getText(),KdDokter.getText(),NIP.getText()
@@ -4665,18 +4665,18 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             LCount.setText(""+tabModeBromage.getRowCount());
         }
     }
-    
+
     private void simpanSteward() {
         if(NIP1.getText().trim().equals("")||NamaPetugas1.getText().trim().equals("")){
             Valid.textKosong(NIP1,"Petugas");
             return;
         }
-        
+
         if(KdDokter1.getText().trim().equals("")||NmDokter1.getText().trim().equals("")){
             Valid.textKosong(BtnDokter1,"Dokter");
             return;
         }
-        
+
         if(Sequel.menyimpantf("skor_steward_pasca_anestesi","?,?,?,?,?,?,?,?,?,?,?,?,?","Data",13,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal1.getSelectedItem()+"")+" "+Jam1.getSelectedItem()+":"+Menit1.getSelectedItem()+":"+Detik1.getSelectedItem(),
             SkalaSteward1.getSelectedItem().toString(),NilaiSteward1.getText(),SkalaSteward2.getSelectedItem().toString(),NilaiSteward2.getText(),SkalaSteward3.getSelectedItem().toString(),NilaiSteward3.getText(),
@@ -4691,191 +4691,191 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             LCount.setText(""+tabModeSteward.getRowCount());
         }
     }
-    
+
     private void simpanAldrette() {
         if(NIP2.getText().trim().equals("")||NamaPetugas2.getText().trim().equals("")){
             Valid.textKosong(NIP2,"Petugas");
             return;
         }
-        
+
         if(KdDokter2.getText().trim().equals("")||NmDokter2.getText().trim().equals("")){
             Valid.textKosong(BtnDokter2,"Dokter");
             return;
         }
-        
+
         if(Sequel.menyimpantf("skor_aldrette_pasca_anestesi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",17,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal2.getSelectedItem()+"")+" "+Jam2.getSelectedItem()+":"+Menit2.getSelectedItem()+":"+Detik2.getSelectedItem(),
             SkalaAldrette1.getSelectedItem().toString(),NilaiAldrette1.getText(),SkalaAldrette2.getSelectedItem().toString(),NilaiAldrette2.getText(),SkalaAldrette3.getSelectedItem().toString(),NilaiAldrette3.getText(),
-            SkalaAldrette4.getSelectedItem().toString(),NilaiAldrette4.getText(),SkalaAldrette5.getSelectedItem().toString(),NilaiAldrette5.getText(), 
+            SkalaAldrette4.getSelectedItem().toString(),NilaiAldrette4.getText(),SkalaAldrette5.getSelectedItem().toString(),NilaiAldrette5.getText(),
             NilaiTotalAldrette.getText(),Keluar2.getText(),Instruksi2.getText(),KdDokter2.getText(),NIP2.getText()
         })==true){
             tabModeAldrette.addRow(new Object[]{
                 TNoRw.getText(),TNoRM.getText(),TPasien.getText(),TglLahir.getText(),JK.getText(),Valid.SetTgl(Tanggal2.getSelectedItem()+"")+" "+Jam2.getSelectedItem()+":"+Menit2.getSelectedItem()+":"+Detik2.getSelectedItem(),
                 SkalaAldrette1.getSelectedItem().toString(),NilaiAldrette1.getText(),SkalaAldrette2.getSelectedItem().toString(),NilaiAldrette2.getText(),SkalaAldrette3.getSelectedItem().toString(),NilaiAldrette3.getText(),
-            SkalaAldrette4.getSelectedItem().toString(),NilaiAldrette4.getText(),SkalaAldrette5.getSelectedItem().toString(),NilaiAldrette5.getText(), 
+            SkalaAldrette4.getSelectedItem().toString(),NilaiAldrette4.getText(),SkalaAldrette5.getSelectedItem().toString(),NilaiAldrette5.getText(),
                 NilaiTotalAldrette.getText(),Keluar2.getText(),Instruksi2.getText(),KdDokter2.getText(),NmDokter2.getText(),NIP2.getText(),NamaPetugas2.getText()
             });
             emptTeks();
             LCount.setText(""+tabModeAldrette.getRowCount());
-        } 
+        }
     }
-    
+
     private void simpanPadss() {
         if(NIP3.getText().trim().equals("")||NamaPetugas3.getText().trim().equals("")){
             Valid.textKosong(NIP3,"Petugas");
             return;
         }
-        
+
         if(KdDokter3.getText().trim().equals("")||NmDokter3.getText().trim().equals("")){
             Valid.textKosong(BtnDokter3,"Dokter");
             return;
         }
-        
+
         if(Sequel.menyimpantf("post_anesthesia_discharge_scoring_system","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",17,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal3.getSelectedItem()+"")+" "+Jam3.getSelectedItem()+":"+Menit3.getSelectedItem()+":"+Detik3.getSelectedItem(),
             SkalaPadss1.getSelectedItem().toString(),NilaiPadss1.getText(),SkalaPadss2.getSelectedItem().toString(),NilaiPadss2.getText(),SkalaPadss3.getSelectedItem().toString(),NilaiPadss3.getText(),
-            SkalaPadss4.getSelectedItem().toString(),NilaiPadss4.getText(),SkalaPadss5.getSelectedItem().toString(),NilaiPadss5.getText(), 
+            SkalaPadss4.getSelectedItem().toString(),NilaiPadss4.getText(),SkalaPadss5.getSelectedItem().toString(),NilaiPadss5.getText(),
             NilaiTotalPadss.getText(),Keluar3.getText(),Instruksi3.getText(),KdDokter3.getText(),NIP3.getText()
         })==true){
             tabModePadss.addRow(new Object[]{
                 TNoRw.getText(),TNoRM.getText(),TPasien.getText(),TglLahir.getText(),JK.getText(),Valid.SetTgl(Tanggal3.getSelectedItem()+"")+" "+Jam3.getSelectedItem()+":"+Menit3.getSelectedItem()+":"+Detik3.getSelectedItem(),
                 SkalaPadss1.getSelectedItem().toString(),NilaiPadss1.getText(),SkalaPadss2.getSelectedItem().toString(),NilaiPadss2.getText(),SkalaPadss3.getSelectedItem().toString(),NilaiPadss3.getText(),
-                SkalaPadss4.getSelectedItem().toString(),NilaiPadss4.getText(),SkalaPadss5.getSelectedItem().toString(),NilaiPadss5.getText(), 
+                SkalaPadss4.getSelectedItem().toString(),NilaiPadss4.getText(),SkalaPadss5.getSelectedItem().toString(),NilaiPadss5.getText(),
                  NilaiTotalPadss.getText(),Keluar3.getText(),Instruksi3.getText(),KdDokter3.getText(),NmDokter3.getText(),NIP3.getText(),NamaPetugas3.getText()
             });
             emptTeks();
             LCount.setText(""+tabModePadss.getRowCount());
-        } 
+        }
     }
-    
+
     private void hapusSkorBromage() {
         if (tabModeBromage.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data sudah habis...!!!!");
             TNoRw.requestFocus();
             return;
         }
-        
+
         if (tbBromage.getSelectedRow() < 0) {
              JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
              return;
         }
-        
+
         boolean sukses = Sequel.queryu2tf("delete from skor_bromage_pasca_anestesi where tanggal=? and no_rawat=?",2,new String[]{
             tbBromage.getValueAt(tbBromage.getSelectedRow(),5).toString(),tbBromage.getValueAt(tbBromage.getSelectedRow(),0).toString()
         });
-            
+
         if (!sukses) {
             JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
             return;
         }
-        
+
         tabModeBromage.removeRow(tbBromage.getSelectedRow());
         emptTeks();
         LCount.setText(""+tabModeBromage.getRowCount());
     }
-    
+
     private void hapusSkorSteward() {
         if (tabModeSteward.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data sudah habis...!!!!");
             TNoRw.requestFocus();
             return;
         }
-        
+
         if (tbSteward.getSelectedRow() < 0) {
              JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
              return;
         }
-        
+
         boolean sukses = Sequel.queryu2tf("delete from skor_steward_pasca_anestesi where tanggal=? and no_rawat=?",2,new String[]{
             tbSteward.getValueAt(tbSteward.getSelectedRow(),5).toString(),tbSteward.getValueAt(tbSteward.getSelectedRow(),0).toString()
         });
-        
+
         if (!sukses) {
             JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
             return;
         }
-        
+
         tabModeSteward.removeRow(tbSteward.getSelectedRow());
         emptTeks();
         LCount.setText(""+tabModeSteward.getRowCount());
     }
-    
+
     private void hapusSkorAldrette() {
         if (tabModeAldrette.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data sudah habis...!!!!");
             TNoRw.requestFocus();
             return;
         }
-        
+
         if (tbAldrette.getSelectedRow() < 0) {
              JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
              return;
         }
-        
+
         boolean sukses = Sequel.queryu2tf("delete from skor_aldrette_pasca_anestesi where tanggal=? and no_rawat=?",2,new String[]{
             tbAldrette.getValueAt(tbAldrette.getSelectedRow(),5).toString(),tbAldrette.getValueAt(tbAldrette.getSelectedRow(),0).toString()
         });
-        
+
         if (!sukses) {
             JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
             return;
         }
-        
+
         tabModeAldrette.removeRow(tbAldrette.getSelectedRow());
         emptTeks();
         LCount.setText(""+tabModeAldrette.getRowCount());
     }
-    
+
     private void hapusSkorPadss() {
         if (tabModePadss.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data sudah habis...!!!!");
             TNoRw.requestFocus();
             return;
         }
-        
+
         if (tbPadss.getSelectedRow() < 0) {
              JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
              return;
         }
-        
+
         boolean sukses = Sequel.queryu2tf("delete from post_anesthesia_discharge_scoring_system where tanggal=? and no_rawat=?",2,new String[]{
             tbPadss.getValueAt(tbPadss.getSelectedRow(),5).toString(),tbPadss.getValueAt(tbPadss.getSelectedRow(),0).toString()
         });
-        
+
         if (!sukses) {
             JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
             return;
         }
-        
+
         tabModePadss.removeRow(tbPadss.getSelectedRow());
         emptTeks();
         LCount.setText(""+tabModePadss.getRowCount());
     }
-    
+
     private void gantiSkorBromage() {
         if (tabModeBromage.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data sudah habis...!!!!");
             TNoRw.requestFocus();
             return;
         }
-        
+
         if (tbBromage.getSelectedRow() < 0) {
              JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
              return;
         }
-        
+
         boolean sukses = Sequel.mengedittf("skor_bromage_pasca_anestesi", "tanggal=? and no_rawat=?", "no_rawat=?,tanggal=?,penilaian_skala1=?,penilaian_nilai1=?,"
                 + "keluar=?,instruksi=?,kd_dokter=?,nip=?", 10, new String[]{
                     TNoRw.getText(), Valid.SetTgl(Tanggal.getSelectedItem() + "") + " " + Jam.getSelectedItem() + ":" + Menit.getSelectedItem() + ":" + Detik.getSelectedItem(),
                     SkalaBromage.getSelectedItem().toString(), NilaiBromage.getText(), Keluar.getText(), Instruksi.getText(), KdDokter.getText(), NIP.getText(),
                     tbBromage.getValueAt(tbBromage.getSelectedRow(), 5).toString(), tbBromage.getValueAt(tbBromage.getSelectedRow(), 0).toString()
                 });
-        
+
         if (!sukses) {
             JOptionPane.showMessageDialog(null,"Gagal mengubah..!!");
             return;
         }
-        
+
         tbBromage.setValueAt(TNoRw.getText(), tbBromage.getSelectedRow(), 0);
         tbBromage.setValueAt(TNoRM.getText(), tbBromage.getSelectedRow(), 1);
         tbBromage.setValueAt(TPasien.getText(), tbBromage.getSelectedRow(), 2);
@@ -4892,31 +4892,31 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         tbBromage.setValueAt(NamaPetugas.getText(), tbBromage.getSelectedRow(), 13);
         emptTeks();
     }
-    
+
     private void gantiSkorSteward() {
         if (tabModeSteward.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data sudah habis...!!!!");
             TNoRw.requestFocus();
             return;
         }
-        
+
         if (tbSteward.getSelectedRow() < 0) {
              JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
              return;
         }
-        
+
         boolean sukses = Sequel.mengedittf("skor_steward_pasca_anestesi", "tanggal=? and no_rawat=?", "no_rawat=?,tanggal=?,penilaian_skala1=?,penilaian_nilai1=?,"
                 + "penilaian_skala2=?,penilaian_nilai2=?,penilaian_skala3=?,penilaian_nilai3=?,penilaian_totalnilai=?,keluar=?,instruksi=?,kd_dokter=?,nip=?", 15, new String[]{
                     TNoRw.getText(), Valid.SetTgl(Tanggal1.getSelectedItem() + "") + " " + Jam1.getSelectedItem() + ":" + Menit1.getSelectedItem() + ":" + Detik1.getSelectedItem(), SkalaSteward1.getSelectedItem().toString(),
                     NilaiSteward1.getText(), SkalaSteward2.getSelectedItem().toString(), NilaiSteward2.getText(), SkalaSteward3.getSelectedItem().toString(), NilaiSteward3.getText(), NilaiTotalSteward.getText(),
                     Keluar1.getText(), Instruksi1.getText(), KdDokter1.getText(), NIP1.getText(), tbSteward.getValueAt(tbSteward.getSelectedRow(), 5).toString(), tbSteward.getValueAt(tbSteward.getSelectedRow(), 0).toString()
                 });
-        
+
         if (!sukses) {
             JOptionPane.showMessageDialog(null,"Gagal Mengubah..!!");
             return;
         }
-        
+
         tbSteward.setValueAt(TNoRw.getText(), tbSteward.getSelectedRow(), 0);
         tbSteward.setValueAt(TNoRM.getText(), tbSteward.getSelectedRow(), 1);
         tbSteward.setValueAt(TPasien.getText(), tbSteward.getSelectedRow(), 2);
@@ -4938,35 +4938,35 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         tbSteward.setValueAt(NamaPetugas1.getText(), tbSteward.getSelectedRow(), 18);
         emptTeks();
     }
-    
+
     private void gantiSkorAldrette() {
         if (tabModeAldrette.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data sudah habis...!!!!");
             TNoRw.requestFocus();
             return;
         }
-        
+
         if (tbAldrette.getSelectedRow() < 0) {
              JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
              return;
         }
-        
+
         boolean sukses = Sequel.mengedittf("skor_aldrette_pasca_anestesi","tanggal=? and no_rawat=?","no_rawat=?,tanggal=?,penilaian_skala1=?,penilaian_nilai1=?,"+
                 "penilaian_skala2=?,penilaian_nilai2=?,penilaian_skala3=?,penilaian_nilai3=?,penilaian_skala4=?,"+
                 "penilaian_nilai4=?,penilaian_skala5=?,penilaian_nilai5=?,"+
                 "penilaian_totalnilai=?,keluar=?,instruksi=?,kd_dokter=?,nip=?",19,new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal2.getSelectedItem()+"")+" "+Jam2.getSelectedItem()+":"+Menit2.getSelectedItem()+":"+Detik2.getSelectedItem(),
                 SkalaAldrette1.getSelectedItem().toString(),NilaiAldrette1.getText(),SkalaAldrette2.getSelectedItem().toString(),NilaiAldrette2.getText(),SkalaAldrette3.getSelectedItem().toString(),NilaiAldrette3.getText(),
-                SkalaAldrette4.getSelectedItem().toString(),NilaiAldrette4.getText(),SkalaAldrette5.getSelectedItem().toString(),NilaiAldrette5.getText(), 
+                SkalaAldrette4.getSelectedItem().toString(),NilaiAldrette4.getText(),SkalaAldrette5.getSelectedItem().toString(),NilaiAldrette5.getText(),
                 NilaiTotalAldrette.getText(),Keluar2.getText(),Instruksi2.getText(),KdDokter2.getText(),NIP2.getText(),tbAldrette.getValueAt(tbAldrette.getSelectedRow(),5).toString(),
                 tbAldrette.getValueAt(tbAldrette.getSelectedRow(),0).toString()
             });
-        
+
         if (!sukses) {
             JOptionPane.showMessageDialog(null,"Gagal mengubah..!!");
             return;
         }
-        
+
         tbAldrette.setValueAt(TNoRw.getText(), tbAldrette.getSelectedRow(), 0);
         tbAldrette.setValueAt(TNoRM.getText(), tbAldrette.getSelectedRow(), 1);
         tbAldrette.setValueAt(TPasien.getText(), tbAldrette.getSelectedRow(), 2);
@@ -4992,35 +4992,35 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         tbAldrette.setValueAt(NamaPetugas2.getText(), tbAldrette.getSelectedRow(), 22);
         emptTeks();
     }
-    
+
     private void gantiSkorPadss() {
         if (tabModePadss.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data sudah habis...!!!!");
             TNoRw.requestFocus();
             return;
         }
-        
+
         if (tbPadss.getSelectedRow() < 0) {
              JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
              return;
         }
-        
+
         boolean sukses = Sequel.mengedittf("post_anesthesia_discharge_scoring_system","tanggal=? and no_rawat=?","no_rawat=?,tanggal=?,penilaian_skala1=?,penilaian_nilai1=?,"+
                 "penilaian_skala2=?,penilaian_nilai2=?,penilaian_skala3=?,penilaian_nilai3=?,penilaian_skala4=?,"+
                 "penilaian_nilai4=?,penilaian_skala5=?,penilaian_nilai5=?,"+
                 "penilaian_totalnilai=?,keluar=?,instruksi=?,kd_dokter=?,nip=?",19,new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal3.getSelectedItem()+"")+" "+Jam3.getSelectedItem()+":"+Menit3.getSelectedItem()+":"+Detik3.getSelectedItem(),
                 SkalaPadss1.getSelectedItem().toString(),NilaiPadss1.getText(),SkalaPadss2.getSelectedItem().toString(),NilaiPadss2.getText(),SkalaPadss3.getSelectedItem().toString(),NilaiPadss3.getText(),
-                SkalaPadss4.getSelectedItem().toString(),NilaiPadss4.getText(),SkalaPadss5.getSelectedItem().toString(),NilaiPadss5.getText(), 
+                SkalaPadss4.getSelectedItem().toString(),NilaiPadss4.getText(),SkalaPadss5.getSelectedItem().toString(),NilaiPadss5.getText(),
                 NilaiTotalPadss.getText(),Keluar3.getText(),Instruksi3.getText(),KdDokter3.getText(),NIP3.getText(),tbPadss.getValueAt(tbPadss.getSelectedRow(),5).toString(),
                 tbPadss.getValueAt(tbPadss.getSelectedRow(),0).toString()
             });
-        
+
         if (!sukses) {
             JOptionPane.showMessageDialog(null,"Gagal mengubah..!!");
             return;
         }
-        
+
         tbPadss.setValueAt(TNoRw.getText(), tbPadss.getSelectedRow(), 0);
         tbPadss.setValueAt(TNoRM.getText(), tbPadss.getSelectedRow(), 1);
         tbPadss.setValueAt(TPasien.getText(), tbPadss.getSelectedRow(), 2);
@@ -5046,7 +5046,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         tbPadss.setValueAt(NamaPetugas3.getText(), tbPadss.getSelectedRow(), 22);
         emptTeks();
     }
-    
+
     private void emptTeksBromage() {
         Tanggal.setDate(new Date());
         ChkKejadian.setSelected(true);
@@ -5059,7 +5059,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         Instruksi.setText("");
         SkalaBromage.requestFocus();
     }
-    
+
     private void emptTeksSteward() {
         Tanggal1.setDate(new Date());
         ChkKejadian1.setSelected(true);
@@ -5077,7 +5077,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         TingkatSkor.setText("Pasien Tidak Dapat Dipindahkan Ke Ruangan Perawatan, Karena Kondisi Yang Lemah");
         NilaiSteward1.requestFocus();
     }
-    
+
     private void emptTeksAldrette() {
         Tanggal2.setDate(new Date());
         ChkKejadian2.setSelected(true);
@@ -5099,7 +5099,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         TingkatSkor1.setText("Pasien Tidak Dapat Dipindahkan Ke Ruangan Perawatan, Karena Kondisi Yang Lemah");
         SkalaAldrette1.requestFocus();
     }
-    
+
     private void emptTeksPadss() {
         Tanggal3.setDate(new Date());
         ChkKejadian3.setSelected(true);
@@ -5121,7 +5121,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         TingkatSkor2.setText("Pasien Tidak Dapat Dipindahkan Ke Ruangan Perawatan, Karena Kondisi Yang Lemah");
         SkalaPadss1.requestFocus();
     }
-    
+
     private void jam() {
 
         JCheckBox[] chkList = {ChkKejadian, ChkKejadian1, ChkKejadian2, ChkKejadian3};
@@ -5163,5 +5163,5 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
 
         new Timer(1000, taskPerformer).start();
     }
-    
+
 }

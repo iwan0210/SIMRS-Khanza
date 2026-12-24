@@ -277,7 +277,7 @@ public final class RMPenilaianPreAnastesiCustom extends javax.swing.JDialog {
         BtnPrint = new widget.Button();
         BtnAll = new widget.Button();
         BtnKeluar = new widget.Button();
-        TabRawat = new javax.swing.JTabbedPane();
+        TabRawat = new widget.TabPane();
         internalFrame2 = new widget.InternalFrame();
         scrollInput = new widget.ScrollPane();
         FormInput = new widget.PanelBiasa();
@@ -342,7 +342,7 @@ public final class RMPenilaianPreAnastesiCustom extends javax.swing.JDialog {
         transfusi = new javax.swing.JCheckBox();
         jLabel51 = new widget.Label();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tambahan = new javax.swing.JTextArea();
+        tambahan = new widget.TextArea();
         jLabel130 = new widget.Label();
         JenisOperasi = new widget.ComboBox();
         RiwayatDM = new javax.swing.JCheckBox();
@@ -387,7 +387,7 @@ public final class RMPenilaianPreAnastesiCustom extends javax.swing.JDialog {
         jLabel112 = new widget.Label();
         jLabel48 = new widget.Label();
         jScrollPane2 = new javax.swing.JScrollPane();
-        Anamnesa = new javax.swing.JTextArea();
+        Anamnesa = new widget.TextArea();
         internalFrame3 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -2000,7 +2000,7 @@ public final class RMPenilaianPreAnastesiCustom extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JTextArea Anamnesa;
+    private widget.TextArea Anamnesa;
     private widget.ComboBox AngkaASA;
     private widget.TextBox BB;
     private widget.Button BtnAll;
@@ -2053,7 +2053,7 @@ public final class RMPenilaianPreAnastesiCustom extends javax.swing.JDialog {
     private widget.TextBox TNoRM;
     private widget.TextBox TNoRw;
     private widget.TextBox TPasien;
-    private javax.swing.JTabbedPane TabRawat;
+    private widget.TabPane TabRawat;
     private widget.TextBox TanggalRegistrasi;
     private widget.Tanggal TglAsuhan;
     private widget.TextBox TglLahir;
@@ -2131,7 +2131,7 @@ public final class RMPenilaianPreAnastesiCustom extends javax.swing.JDialog {
     private widget.panelisi panelGlass9;
     private javax.swing.JCheckBox rontgen;
     private widget.ScrollPane scrollInput;
-    private javax.swing.JTextArea tambahan;
+    private widget.TextArea tambahan;
     private widget.Table tbObat;
     private javax.swing.JCheckBox tindakan;
     private javax.swing.JCheckBox transfusi;

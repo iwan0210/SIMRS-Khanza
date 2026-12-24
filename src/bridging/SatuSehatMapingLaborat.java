@@ -889,6 +889,8 @@ public final class SatuSehatMapingLaborat extends javax.swing.JDialog {
                     }
                 }
             });
+        } else {
+            runBackground(() ->tampil());
         }
     }//GEN-LAST:event_formWindowOpened
 

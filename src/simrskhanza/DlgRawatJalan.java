@@ -71,7 +71,6 @@ import laporan.DlgBerkasRawat;
 import permintaan.DlgBookingOperasi;
 import permintaan.DlgPermintaanKonsultasiMedik;
 import permintaan.DlgPermintaanKonsultasiPerawat;
-import rekammedis.RMDataResumePasien;
 import permintaan.DlgPermintaanLaboratorium;
 import permintaan.DlgPermintaanPelayananInformasiObat;
 import permintaan.DlgPermintaanRadiologi;
@@ -82,6 +81,7 @@ import rekammedis.RMCariHasilGambarRadiologi;
 import rekammedis.RMCariTTV;
 import rekammedis.RMCariHasilEKG;
 import bridging.ICareRiwayatPerawatan;
+import java.awt.Color;
 import rekammedis.RMCatatanADIMEGizi;
 import rekammedis.RMCatatanAnastesiSedasi;
 import rekammedis.RMCatatanPengkajianPaskaOperasi;
@@ -1825,6 +1825,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         jLabel5.setBounds(0, 10, 55, 23);
 
         KdDok.setHighlighter(null);
+        KdDok.setEditable(false);
         KdDok.setName("KdDok"); 
         KdDok.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -1917,6 +1918,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         jLabel13.setBounds(0, 10, 63, 23);
 
         kdptg.setHighlighter(null);
+        kdptg.setEditable(false);
         kdptg.setName("kdptg"); 
         kdptg.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -2010,6 +2012,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         jLabel14.setBounds(0, 40, 65, 23);
 
         kdptg2.setHighlighter(null);
+        kdptg2.setEditable(false);
         kdptg2.setName("kdptg2"); 
         kdptg2.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -2044,6 +2047,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         jLabel12.setBounds(0, 10, 65, 23);
 
         KdDok2.setHighlighter(null);
+        KdDok2.setEditable(false);
         KdDok2.setName("KdDok2"); 
         KdDok2.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -2480,6 +2484,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         jLabel37.setBounds(0, 10, 70, 23);
 
         KdPeg.setHighlighter(null);
+        KdPeg.setEditable(false);
         KdPeg.setName("KdPeg"); 
         KdPeg.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -3409,6 +3414,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         jLabel11.setBounds(0, 10, 60, 23);
 
         KdDok3.setHighlighter(null);
+        KdDok3.setEditable(false);
         KdDok3.setName("KdDok3"); 
         KdDok3.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -11627,18 +11633,18 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     private widget.panelisi panelGlass5;
     private widget.panelisi panelGlass6;
     private widget.Button BtnCloseIn;
-    private widget.ScrollPane ScrollSubjek;
-    private widget.ScrollPane ScrollObjek;
-    private widget.ScrollPane ScrollAsesmen;
-    private widget.ScrollPane ScrollPlan;
-    private widget.ScrollPane ScrollInstruksi;
-    private widget.ScrollPane ScrollEvaluasi;
-    private widget.TextArea Subjek;
-    private widget.TextArea Objek;
-    private widget.TextArea Asesmen;
-    private widget.TextArea Plan;
-    private widget.TextArea Instruksi;
-    private widget.TextArea Evaluasi;
+    private javax.swing.JScrollPane ScrollSubjek;
+    private javax.swing.JScrollPane ScrollObjek;
+    private javax.swing.JScrollPane ScrollAsesmen;
+    private javax.swing.JScrollPane ScrollPlan;
+    private javax.swing.JScrollPane ScrollInstruksi;
+    private javax.swing.JScrollPane ScrollEvaluasi;
+    private javax.swing.JTextArea Subjek;
+    private javax.swing.JTextArea Objek;
+    private javax.swing.JTextArea Asesmen;
+    private javax.swing.JTextArea Plan;
+    private javax.swing.JTextArea Instruksi;
+    private javax.swing.JTextArea Evaluasi;
     // End of variables declaration//GEN-END:variables
     private widget.Button BtnSkorBromagePascaAnestesi,BtnPenilaianPreInduksi,BtnHasilPemeriksaanUSGUrologi,BtnHasilPemeriksaanUSGGynecologi,BtnHasilPemeriksaanEKG,BtnPenatalaksanaanTerapiOkupasi,BtnPenilaianPsikolog,
                           BtnHasilPemeriksaanUSGNeonatus,BtnHasilEndoskopiFaringLaring,BtnHasilEndoskopiHidung,BtnHasilEndoskopiTelinga,BtnPenilaianPasienImunitasRendah,BtnCatatanKeseimbanganCairan,BtnCatatanObservasiCHBP,
@@ -15701,18 +15707,18 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         panelGlass5 = new widget.panelisi();
         panelGlass6 = new widget.panelisi();
         BtnCloseIn = new widget.Button();
-        ScrollSubjek = new widget.ScrollPane();
-        ScrollObjek = new widget.ScrollPane();
-        ScrollAsesmen = new widget.ScrollPane();
-        ScrollPlan = new widget.ScrollPane();
-        ScrollInstruksi = new widget.ScrollPane();
-        ScrollEvaluasi = new widget.ScrollPane();
-        Subjek =  new widget.TextArea();
-        Objek =  new widget.TextArea();
-        Asesmen =  new widget.TextArea();
-        Plan =  new widget.TextArea();
-        Instruksi =  new widget.TextArea();
-        Evaluasi =  new widget.TextArea();
+        ScrollSubjek = new javax.swing.JScrollPane();
+        ScrollObjek = new javax.swing.JScrollPane();
+        ScrollAsesmen = new javax.swing.JScrollPane();
+        ScrollPlan = new javax.swing.JScrollPane();
+        ScrollInstruksi = new javax.swing.JScrollPane();
+        ScrollEvaluasi = new javax.swing.JScrollPane();
+        Subjek =  new javax.swing.JTextArea();
+        Objek =  new javax.swing.JTextArea();
+        Asesmen =  new javax.swing.JTextArea();
+        Plan =  new javax.swing.JTextArea();
+        Instruksi =  new javax.swing.JTextArea();
+        Evaluasi =  new javax.swing.JTextArea();
         
         WindowPemeriksaan.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         WindowPemeriksaan.setName("WindowPemeriksaan");
@@ -15746,10 +15752,11 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         
         ScrollSubjek.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1), "Subjek :", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
         ScrollSubjek.setName("ScrollSubjek"); // NOI18N
+        ScrollSubjek.setBackground(Color.WHITE);
         
         Subjek.setBorder(javax.swing.BorderFactory.createCompoundBorder(
                 // 1. Garis luar (Border utama)
-                new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true),
+                new javax.swing.border.LineBorder(new java.awt.Color(0x96BEA5), 1, true),
                 // 2. Jarak/padding dalam (Atas, Kiri, Bawah, Kanan)
                 javax.swing.BorderFactory.createEmptyBorder(5, 8, 5, 8)
         ));
@@ -15762,10 +15769,11 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         
         ScrollObjek.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1), "Objek :", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
         ScrollObjek.setName("ScrollObjek"); // NOI18N
+        ScrollObjek.setBackground(Color.WHITE);
         
         Objek.setBorder(javax.swing.BorderFactory.createCompoundBorder(
                 // 1. Garis luar (Border utama)
-                new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true),
+                new javax.swing.border.LineBorder(new java.awt.Color(0x96BEA5), 1, true),
                 // 2. Jarak/padding dalam (Atas, Kiri, Bawah, Kanan)
                 javax.swing.BorderFactory.createEmptyBorder(5, 8, 5, 8)
         ));
@@ -15778,10 +15786,11 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         
         ScrollAsesmen.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1), "Asesmen :", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
         ScrollAsesmen.setName("ScrollAsesmen"); // NOI18N
+        ScrollAsesmen.setBackground(Color.WHITE);
         
         Asesmen.setBorder(javax.swing.BorderFactory.createCompoundBorder(
                 // 1. Garis luar (Border utama)
-                new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true),
+                new javax.swing.border.LineBorder(new java.awt.Color(0x96BEA5), 1, true),
                 // 2. Jarak/padding dalam (Atas, Kiri, Bawah, Kanan)
                 javax.swing.BorderFactory.createEmptyBorder(5, 8, 5, 8)
         ));
@@ -15794,10 +15803,11 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         
         ScrollPlan.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1), "Plan :", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
         ScrollPlan.setName("ScrollPlan"); // NOI18N
+        ScrollPlan.setBackground(Color.WHITE);
         
         Plan.setBorder(javax.swing.BorderFactory.createCompoundBorder(
                 // 1. Garis luar (Border utama)
-                new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true),
+                new javax.swing.border.LineBorder(new java.awt.Color(0x96BEA5), 1, true),
                 // 2. Jarak/padding dalam (Atas, Kiri, Bawah, Kanan)
                 javax.swing.BorderFactory.createEmptyBorder(5, 8, 5, 8)
         ));
@@ -15810,10 +15820,11 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         
         ScrollInstruksi.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1), "Instruksi :", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
         ScrollInstruksi.setName("ScrollInstruksi"); // NOI18N
+        ScrollInstruksi.setBackground(Color.WHITE);
         
         Instruksi.setBorder(javax.swing.BorderFactory.createCompoundBorder(
                 // 1. Garis luar (Border utama)
-                new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true),
+                new javax.swing.border.LineBorder(new java.awt.Color(0x96BEA5), 1, true),
                 // 2. Jarak/padding dalam (Atas, Kiri, Bawah, Kanan)
                 javax.swing.BorderFactory.createEmptyBorder(5, 8, 5, 8)
         ));
@@ -15826,10 +15837,11 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         
         ScrollEvaluasi.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1), "Evaluasi :", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
         ScrollEvaluasi.setName("ScrollEvaluasi"); // NOI18N
+        ScrollEvaluasi.setBackground(Color.WHITE);
         
         Evaluasi.setBorder(javax.swing.BorderFactory.createCompoundBorder(
                 // 1. Garis luar (Border utama)
-                new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true),
+                new javax.swing.border.LineBorder(new java.awt.Color(0x96BEA5), 1, true),
                 // 2. Jarak/padding dalam (Atas, Kiri, Bawah, Kanan)
                 javax.swing.BorderFactory.createEmptyBorder(5, 8, 5, 8)
         ));

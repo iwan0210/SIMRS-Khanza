@@ -49,6 +49,7 @@ import inventory.DlgCopyResep;
 import inventory.DlgPenjualan;
 import inventory.DlgPeresepanDokter;
 import inventory.DlgPiutang;
+import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Window;
@@ -5379,6 +5380,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
 
         BtnPanggil.setText("Panggil");
         BtnPanggil.setName("BtnPanggil"); // NOI18N
+        BtnPanggil.setGlassColor(new Color(22, 160, 93));
         BtnPanggil.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 BtnPanggilActionPerformed(evt);
@@ -5388,6 +5390,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         
         BtnRefresh.setText("Refresh");
         BtnRefresh.setName("BtnRefresh"); // NOI18N
+        BtnRefresh.setGlassColor(new Color(22, 160, 93));
         BtnRefresh.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 BtnRefreshActionPerformed(evt);
@@ -8017,7 +8020,7 @@ private void MnDataRalanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                             }
                         });
 
-                        formrawatjalan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                        formrawatjalan.setSize(internalFrame1.getWidth(),internalFrame1.getHeight());
                         formrawatjalan.setLocationRelativeTo(internalFrame1);
                     }
                     if (formrawatjalan == null) return;
@@ -9794,7 +9797,7 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
                             }
                         });
 
-                        formrawatjalan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                        formrawatjalan.setSize(internalFrame1.getWidth(),internalFrame1.getHeight());
                         formrawatjalan.setLocationRelativeTo(internalFrame1);
                     }
                     if (formrawatjalan == null) return;

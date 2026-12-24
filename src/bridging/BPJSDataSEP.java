@@ -514,6 +514,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         ppCekRujukan = new widget.MenuItem();
         ppCekRujukan1 = new widget.MenuItem();
         ppCetakRujukan = new widget.MenuItem();
+        ppCetakRujukan1 = new widget.MenuItem();
         popupSuplesi = new widget.PopupMenu();
         ppCekSuplesi = new widget.MenuItem();
         internalFrame1 = new widget.InternalFrame();
@@ -1099,10 +1100,9 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame5.add(jLabel26);
         jLabel26.setBounds(6, 32, 70, 23);
 
-        TanggalPulang.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "24-09-2026 09:05:15" }));
+        TanggalPulang.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "09-09-2026 15:16:16" }));
         TanggalPulang.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TanggalPulang.setName("TanggalPulang"); // NOI18N
-        TanggalPulang.setOpaque(false);
         TanggalPulang.setPreferredSize(new java.awt.Dimension(95, 23));
         internalFrame5.add(TanggalPulang);
         TanggalPulang.setBounds(80, 32, 130, 23);
@@ -1145,11 +1145,10 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame5.add(jLabel48);
         jLabel48.setBounds(291, 62, 120, 23);
 
-        TanggalKematian.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "24-09-2026" }));
+        TanggalKematian.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "09-09-2026" }));
         TanggalKematian.setDisplayFormat("dd-MM-yyyy");
         TanggalKematian.setEnabled(false);
         TanggalKematian.setName("TanggalKematian"); // NOI18N
-        TanggalKematian.setOpaque(false);
         TanggalKematian.setPreferredSize(new java.awt.Dimension(95, 23));
         internalFrame5.add(TanggalKematian);
         TanggalKematian.setBounds(415, 62, 90, 23);
@@ -1213,10 +1212,9 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         jLabel30.setBounds(0, 25, 102, 23);
 
         TanggalRujukKeluar.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalRujukKeluar.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "24-09-2026" }));
+        TanggalRujukKeluar.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "09-09-2026" }));
         TanggalRujukKeluar.setDisplayFormat("dd-MM-yyyy");
         TanggalRujukKeluar.setName("TanggalRujukKeluar"); // NOI18N
-        TanggalRujukKeluar.setOpaque(false);
         TanggalRujukKeluar.setPreferredSize(new java.awt.Dimension(95, 23));
         internalFrame6.add(TanggalRujukKeluar);
         TanggalRujukKeluar.setBounds(105, 25, 90, 23);
@@ -1396,10 +1394,9 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         jLabel50.setBounds(638, 55, 80, 23);
 
         TanggalKunjungRujukan.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalKunjungRujukan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "24-09-2026" }));
+        TanggalKunjungRujukan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "09-09-2026" }));
         TanggalKunjungRujukan.setDisplayFormat("dd-MM-yyyy");
         TanggalKunjungRujukan.setName("TanggalKunjungRujukan"); // NOI18N
-        TanggalKunjungRujukan.setOpaque(false);
         TanggalKunjungRujukan.setPreferredSize(new java.awt.Dimension(95, 23));
         internalFrame6.add(TanggalKunjungRujukan);
         TanggalKunjungRujukan.setBounds(722, 55, 90, 23);
@@ -1619,6 +1616,17 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         });
         popupRujukan.add(ppCetakRujukan);
 
+        ppCetakRujukan1.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ppCetakRujukan1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        ppCetakRujukan1.setText("Cetak Rujukan RS");
+        ppCetakRujukan1.setName("ppCetakRujukan1"); // NOI18N
+        ppCetakRujukan1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ppCetakRujukan1ActionPerformed(evt);
+            }
+        });
+        popupRujukan.add(ppCetakRujukan1);
+
         popupSuplesi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         popupSuplesi.setName("popupSuplesi"); // NOI18N
 
@@ -1648,7 +1656,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame1.setLayout(new java.awt.BorderLayout(1, 1));
 
         TabRawat.setBackground(new java.awt.Color(255, 255, 254));
-        TabRawat.setForeground(new java.awt.Color(50, 50, 50));
         TabRawat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawat.setName("TabRawat"); // NOI18N
         TabRawat.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1717,10 +1724,9 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         jLabel20.setBounds(187, 102, 65, 23);
 
         TanggalSEP.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalSEP.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "24-09-2026" }));
+        TanggalSEP.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "09-09-2026" }));
         TanggalSEP.setDisplayFormat("dd-MM-yyyy");
         TanggalSEP.setName("TanggalSEP"); // NOI18N
-        TanggalSEP.setOpaque(false);
         TanggalSEP.setPreferredSize(new java.awt.Dimension(95, 23));
         TanggalSEP.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -1737,10 +1743,9 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         jLabel22.setBounds(0, 102, 90, 23);
 
         TanggalRujuk.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalRujuk.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "24-09-2026" }));
+        TanggalRujuk.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "09-09-2026" }));
         TanggalRujuk.setDisplayFormat("dd-MM-yyyy");
         TanggalRujuk.setName("TanggalRujuk"); // NOI18N
-        TanggalRujuk.setOpaque(false);
         TanggalRujuk.setPreferredSize(new java.awt.Dimension(95, 23));
         TanggalRujuk.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -2099,11 +2104,10 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         jLabel38.setBounds(594, 132, 40, 23);
 
         TanggalKKL.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalKKL.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "24-09-2026" }));
+        TanggalKKL.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "09-09-2026" }));
         TanggalKKL.setDisplayFormat("dd-MM-yyyy");
         TanggalKKL.setEnabled(false);
         TanggalKKL.setName("TanggalKKL"); // NOI18N
-        TanggalKKL.setOpaque(false);
         TanggalKKL.setPreferredSize(new java.awt.Dimension(90, 23));
         TanggalKKL.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -2593,10 +2597,9 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "24-09-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "09-09-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
-        DTPCari1.setOpaque(false);
         DTPCari1.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass9.add(DTPCari1);
 
@@ -2607,10 +2610,9 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "24-09-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "09-09-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
-        DTPCari2.setOpaque(false);
         DTPCari2.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass9.add(DTPCari2);
 
@@ -2698,10 +2700,9 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         panelGlass10.add(jLabel51);
 
         DTPCariInternal.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCariInternal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "24-09-2026" }));
+        DTPCariInternal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "09-09-2026" }));
         DTPCariInternal.setDisplayFormat("dd-MM-yyyy");
         DTPCariInternal.setName("DTPCariInternal"); // NOI18N
-        DTPCariInternal.setOpaque(false);
         DTPCariInternal.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass10.add(DTPCariInternal);
 
@@ -2712,10 +2713,9 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         panelGlass10.add(jLabel52);
 
         DTPCariInternal2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCariInternal2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "24-09-2026" }));
+        DTPCariInternal2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "09-09-2026" }));
         DTPCariInternal2.setDisplayFormat("dd-MM-yyyy");
         DTPCariInternal2.setName("DTPCariInternal2"); // NOI18N
-        DTPCariInternal2.setOpaque(false);
         DTPCariInternal2.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass10.add(DTPCariInternal2);
 
@@ -6133,7 +6133,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
                     param.put("pisa",response.path("peserta").path("pisa").asText());
                     param.put("tgl",response.path("peserta").path("tglLahir").asText());
                     param.put("jk",response.path("peserta").path("sex").asText());
-                    Locale id = new Locale("in", "ID");
+                    Locale id = Locale.of("id", "ID");
                     SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
                     Date date = formatter.parse(response.path("tglKunjungan").asText());
                     param.put("tglRujuk",new SimpleDateFormat("dd MMMM yyyy", id).format(date));
@@ -6190,6 +6190,52 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
             }
         }
     }//GEN-LAST:event_ppCekSuplesiActionPerformed
+
+    private void ppCetakRujukan1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppCetakRujukan1ActionPerformed
+        if(!NoRujukan.getText().equals("")){
+            try {
+                URL = link+"/Rujukan/RS/"+NoRujukan.getText();
+                headers= new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_JSON);
+                headers.add("X-Cons-ID",koneksiDB.CONSIDAPIBPJS());
+                utc=String.valueOf(api.GetUTCdatetimeAsString());
+                headers.add("X-Timestamp",utc);
+                headers.add("X-Signature",api.getHmac(utc));
+                headers.add("user_key",koneksiDB.USERKEYAPIBPJS());
+                requestEntity = new HttpEntity(headers);
+                root = mapper.readTree(api.getRest().exchange(URL, HttpMethod.GET, requestEntity, String.class).getBody());
+                nameNode = root.path("metaData");
+                System.out.println("URL : "+URL);
+                if(nameNode.path("code").asText().equals("200")){
+                    response = mapper.readTree(api.Decrypt(root.path("response").asText(),utc)).path("rujukan");
+                    this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR)); 
+                    Map<String, Object> param = new HashMap<>();
+                    param.put("logo",Sequel.cariGambar("select bpjs from gambar"));
+                    param.put("noRujukan",response.path("noKunjungan").asText());
+                    param.put("ppk",response.path("provPerujuk").path("nama").asText());
+                    param.put("poli",response.path("poliRujukan").path("nama").asText());
+                    param.put("pasien",response.path("peserta").path("nama").asText());
+                    param.put("noka",response.path("peserta").path("noKartu").asText());
+                    param.put("kdDiagnosa",response.path("diagnosa").path("kode").asText());
+                    param.put("nmDiagnosa",response.path("diagnosa").path("nama").asText());
+                    param.put("jk",response.path("peserta").path("sex").asText());
+                    param.put("jenis",response.path("pelayanan").path("kode").asText()+". "+response.path("pelayanan").path("nama").asText());
+                    SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+                    Date date = formatter.parse(response.path("tglKunjungan").asText());
+                    param.put("tglRujuk", date);
+                    Valid.MyReport("rptCetakRujukanFKRTL.jasper","report","::[ Cetak Rujukan ]::",param);
+                    this.setCursor(Cursor.getDefaultCursor());
+                } else {
+                    JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
+                }
+            } catch (Exception ex) {
+                System.out.println("Notifikasi Peserta : "+ex);
+                if(ex.toString().contains("UnknownHostException")){
+                    JOptionPane.showMessageDialog(rootPane,"Koneksi ke server BPJS terputus...!");
+                }
+            }
+        }
+    }//GEN-LAST:event_ppCetakRujukan1ActionPerformed
 
     /**
     * @param args the command line arguments
@@ -6408,6 +6454,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
     private widget.MenuItem ppCekSEPApotekBPJS;
     private widget.MenuItem ppCekSuplesi;
     private widget.MenuItem ppCetakRujukan;
+    private widget.MenuItem ppCetakRujukan1;
     private widget.MenuItem ppDaftarRujukan;
     private widget.MenuItem ppDataIndukKecelakaan;
     private widget.MenuItem ppDataSEPInternal;

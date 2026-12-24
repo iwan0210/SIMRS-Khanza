@@ -10,7 +10,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
-import inventory.DlgBarang;
+import inventory.DlgCariBarang;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
@@ -531,6 +531,7 @@ public final class SatuSehatMapingObatAlkes extends javax.swing.JDialog {
         FormInput.add(jLabel11);
         jLabel11.setBounds(192, 70, 90, 23);
 
+        FormSystem.setText("http://terminology.kemkes.go.id/CodeSystem/medication-form");
         FormSystem.setHighlighter(null);
         FormSystem.setName("FormSystem"); // NOI18N
         FormSystem.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -566,6 +567,7 @@ public final class SatuSehatMapingObatAlkes extends javax.swing.JDialog {
         FormInput.add(jLabel14);
         jLabel14.setBounds(180, 130, 130, 23);
 
+        NemeratorSystem.setText("http://unitsofmeasure.org");
         NemeratorSystem.setHighlighter(null);
         NemeratorSystem.setName("NemeratorSystem"); // NOI18N
         NemeratorSystem.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -586,6 +588,7 @@ public final class SatuSehatMapingObatAlkes extends javax.swing.JDialog {
         FormInput.add(DenominatorCode);
         DenominatorCode.setBounds(109, 160, 70, 23);
 
+        KFASystem.setText("http://sys-ids.kemkes.go.id/kfa");
         KFASystem.setHighlighter(null);
         KFASystem.setName("KFASystem"); // NOI18N
         KFASystem.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -601,6 +604,7 @@ public final class SatuSehatMapingObatAlkes extends javax.swing.JDialog {
         FormInput.add(jLabel15);
         jLabel15.setBounds(180, 160, 130, 23);
 
+        DenominatorSystem.setText("http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm");
         DenominatorSystem.setHighlighter(null);
         DenominatorSystem.setName("DenominatorSystem"); // NOI18N
         DenominatorSystem.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -631,6 +635,7 @@ public final class SatuSehatMapingObatAlkes extends javax.swing.JDialog {
         FormInput.add(jLabel17);
         jLabel17.setBounds(185, 190, 90, 23);
 
+        RouteSystem.setText("http://www.whocc.no/atc");
         RouteSystem.setHighlighter(null);
         RouteSystem.setName("RouteSystem"); // NOI18N
         RouteSystem.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -683,7 +688,7 @@ public final class SatuSehatMapingObatAlkes extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnBarangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBarangActionPerformed
-        DlgBarang barang=new DlgBarang(null,false);
+        DlgCariBarang barang=new DlgCariBarang(null,false);
         barang.addWindowListener(new WindowListener() {
             @Override
             public void windowOpened(WindowEvent e) {}
@@ -692,8 +697,8 @@ public final class SatuSehatMapingObatAlkes extends javax.swing.JDialog {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(barang.getTable().getSelectedRow()!= -1){                    
-                    KodeBarang.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),1).toString());
-                    NamaBarang.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),2).toString());
+                    KodeBarang.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),0).toString());
+                    NamaBarang.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),1).toString());
                 }
                 btnBarang.requestFocus();
             }
@@ -719,7 +724,6 @@ public final class SatuSehatMapingObatAlkes extends javax.swing.JDialog {
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        barang.isCek();
         barang.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         barang.setLocationRelativeTo(internalFrame1);
         barang.setVisible(true);
@@ -1047,6 +1051,8 @@ public final class SatuSehatMapingObatAlkes extends javax.swing.JDialog {
                     }
                 }
             });
+        } else {
+            runBackground(() ->tampil());
         }
     }//GEN-LAST:event_formWindowOpened
 

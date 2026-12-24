@@ -118,7 +118,7 @@ public final class MasterCariTemplateLaporanOperasiCustom extends javax.swing.JD
         LCount = new widget.Label();
         BtnKeluar = new widget.Button();
         scrollPane2 = new widget.ScrollPane();
-        Template = new widget.TextArea();
+        Template = new javax.swing.JTextArea();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
@@ -249,9 +249,10 @@ public final class MasterCariTemplateLaporanOperasiCustom extends javax.swing.JD
         scrollPane2.setName("scrollPane2"); // NOI18N
 
         Template.setEditable(false);
-        Template.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        Template.setBackground(new java.awt.Color(255, 255, 255));
         Template.setColumns(20);
         Template.setRows(40);
+        Template.setBorder(javax.swing.BorderFactory.createCompoundBorder(null, javax.swing.BorderFactory.createLineBorder(new java.awt.Color(150, 190, 165))));
         Template.setName("Template"); // NOI18N
         scrollPane2.setViewportView(Template);
 
@@ -394,7 +395,7 @@ public final class MasterCariTemplateLaporanOperasiCustom extends javax.swing.JD
     private widget.Label LCount;
     private widget.ScrollPane Scroll;
     private widget.TextBox TCari;
-    private widget.TextArea Template;
+    private javax.swing.JTextArea Template;
     private widget.InternalFrame internalFrame1;
     private widget.Label label10;
     private widget.Label label9;

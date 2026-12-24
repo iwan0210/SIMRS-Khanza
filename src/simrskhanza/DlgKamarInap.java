@@ -1522,6 +1522,21 @@ public class DlgKamarInap extends javax.swing.JDialog {
                 MnPenilaianPreAnestesiActionPerformed(evt);
             }
         });
+        
+        MnDaftarTilikKeselamatanOperasi.setBackground(new java.awt.Color(255, 255, 254));
+        MnDaftarTilikKeselamatanOperasi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnDaftarTilikKeselamatanOperasi.setForeground(new java.awt.Color(50, 50, 50));
+        MnDaftarTilikKeselamatanOperasi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnDaftarTilikKeselamatanOperasi.setText("Daftar Tilik Keselamatan Operasi");
+        MnDaftarTilikKeselamatanOperasi.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnDaftarTilikKeselamatanOperasi.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnDaftarTilikKeselamatanOperasi.setName("MnDaftarTilikKeselamatanOperasi"); // NOI18N
+        MnDaftarTilikKeselamatanOperasi.setPreferredSize(new java.awt.Dimension(210, 26));
+        MnDaftarTilikKeselamatanOperasi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnDaftarTilikKeselamatanOperasiActionPerformed(evt);
+            }
+        });
 
         MnLaporanAnestesi.setBackground(new java.awt.Color(255, 255, 254));
         MnLaporanAnestesi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
@@ -6659,7 +6674,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
                                                 }
                                             });
 
-                                            formrawatinap.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                                            formrawatinap.setSize(internalFrame1.getWidth(),internalFrame1.getHeight());
                                             formrawatinap.setLocationRelativeTo(internalFrame1);
                                       }
 
@@ -23046,7 +23061,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
         MnSuratPersetujuan.setName("MnSuratPersetujuan"); 
         MnSuratPersetujuan.setPreferredSize(new java.awt.Dimension(260, 26));
         
-         MnRMOperasi.add(MnPenilaianPreOp);
+        MnRMOperasi.add(MnPenilaianPreOp);
         MnRMOperasi.add(MnLaporanOperasi);
         MnRMOperasi.add(MnPenilaianPreAnestesi);
         MnRMOperasi.add(MnPenilaianPreInduksi);

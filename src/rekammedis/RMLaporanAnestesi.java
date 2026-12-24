@@ -310,7 +310,7 @@ public final class RMLaporanAnestesi extends javax.swing.JDialog {
         BtnEdit = new widget.Button();
         BtnAll = new widget.Button();
         BtnKeluar = new widget.Button();
-        TabRawat = new javax.swing.JTabbedPane();
+        TabRawat = new widget.TabPane();
         internalFrame2 = new widget.InternalFrame();
         scrollInput = new widget.ScrollPane();
         FormInput = new widget.PanelBiasa();
@@ -340,9 +340,9 @@ public final class RMLaporanAnestesi extends javax.swing.JDialog {
         label29 = new widget.Label();
         label30 = new widget.Label();
         label31 = new widget.Label();
-        teknik_IV = new javax.swing.JComboBox<>();
+        teknik_IV = new widget.ComboBox();
         label32 = new widget.Label();
-        teknik_umum = new javax.swing.JComboBox<>();
+        teknik_umum = new widget.ComboBox();
         label33 = new widget.Label();
         lma1 = new javax.swing.JCheckBox();
         ett1 = new javax.swing.JCheckBox();
@@ -368,9 +368,9 @@ public final class RMLaporanAnestesi extends javax.swing.JDialog {
         label44 = new widget.Label();
         label49 = new widget.Label();
         jLabel24 = new widget.Label();
-        jScrollPane1 = new javax.swing.JScrollPane();
+        jScrollPane1 = new widget.ScrollPane();
         penanganan = new widget.TextArea();
-        jScrollPane2 = new javax.swing.JScrollPane();
+        jScrollPane2 = new widget.ScrollPane();
         komplikasi = new widget.TextArea();
         kdasistanestesi = new widget.TextBox();
         dexa = new widget.TextBox();
@@ -412,12 +412,12 @@ public final class RMLaporanAnestesi extends javax.swing.JDialog {
         cmbJam3 = new widget.ComboBox();
         cmbMnt3 = new widget.ComboBox();
         cmbDtk3 = new widget.ComboBox();
-        jScrollPane5 = new javax.swing.JScrollPane();
+        jScrollPane5 = new widget.ScrollPane();
         diagnosa_pre_op = new widget.TextArea();
-        jScrollPane6 = new javax.swing.JScrollPane();
+        jScrollPane6 = new widget.ScrollPane();
         diagnosa_post_op = new widget.TextArea();
         jLabel5 = new widget.Label();
-        posisi_pasien = new javax.swing.JComboBox<>();
+        posisi_pasien = new widget.ComboBox();
         prosedur = new widget.TextBox();
         level = new widget.TextBox();
         label53 = new widget.Label();
@@ -617,7 +617,6 @@ public final class RMLaporanAnestesi extends javax.swing.JDialog {
         internalFrame1.add(panelGlass8, java.awt.BorderLayout.PAGE_END);
 
         TabRawat.setBackground(new java.awt.Color(254, 255, 254));
-        TabRawat.setForeground(new java.awt.Color(50, 50, 50));
         TabRawat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawat.setMinimumSize(new java.awt.Dimension(554, 133));
         TabRawat.setName("TabRawat"); // NOI18N
@@ -841,12 +840,10 @@ public final class RMLaporanAnestesi extends javax.swing.JDialog {
         FormInput.add(label31);
         label31.setBounds(40, 180, 81, 23);
 
-        teknik_IV.setBackground(new java.awt.Color(255, 255, 255));
-        teknik_IV.setForeground(new java.awt.Color(50, 50, 50));
         teknik_IV.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "drip", "Intermitten" }));
         teknik_IV.setName("teknik_IV"); // NOI18N
         FormInput.add(teknik_IV);
-        teknik_IV.setBounds(460, 190, 80, 22);
+        teknik_IV.setBounds(460, 190, 80, 26);
 
         label32.setText("Level:");
         label32.setName("label32"); // NOI18N
@@ -854,12 +851,10 @@ public final class RMLaporanAnestesi extends javax.swing.JDialog {
         FormInput.add(label32);
         label32.setBounds(570, 340, 60, 23);
 
-        teknik_umum.setBackground(new java.awt.Color(255, 255, 255));
-        teknik_umum.setForeground(new java.awt.Color(50, 50, 50));
         teknik_umum.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Semi closed", "semi open" }));
         teknik_umum.setName("teknik_umum"); // NOI18N
         FormInput.add(teknik_umum);
-        teknik_umum.setBounds(460, 220, 110, 22);
+        teknik_umum.setBounds(460, 220, 110, 26);
 
         label33.setText("Teknik Umum:");
         label33.setName("label33"); // NOI18N
@@ -876,13 +871,13 @@ public final class RMLaporanAnestesi extends javax.swing.JDialog {
             }
         });
         FormInput.add(lma1);
-        lma1.setBounds(750, 250, 85, 20);
+        lma1.setBounds(750, 250, 85, 21);
 
         ett1.setBackground(new java.awt.Color(255, 255, 255));
         ett1.setText("ETT");
         ett1.setName("ett1"); // NOI18N
         FormInput.add(ett1);
-        ett1.setBounds(460, 250, 85, 20);
+        ett1.setBounds(460, 250, 85, 21);
 
         NasalCanul.setBackground(new java.awt.Color(255, 255, 255));
         NasalCanul.setText("Nasal Canul");
@@ -893,7 +888,7 @@ public final class RMLaporanAnestesi extends javax.swing.JDialog {
             }
         });
         FormInput.add(NasalCanul);
-        NasalCanul.setBounds(550, 250, 100, 20);
+        NasalCanul.setBounds(550, 250, 100, 21);
 
         o2mask.setBackground(new java.awt.Color(255, 255, 255));
         o2mask.setText("O2 Mask");
@@ -904,7 +899,7 @@ public final class RMLaporanAnestesi extends javax.swing.JDialog {
             }
         });
         FormInput.add(o2mask);
-        o2mask.setBounds(660, 250, 85, 20);
+        o2mask.setBounds(660, 250, 85, 21);
 
         label34.setText("Alat Jalan Napas:");
         label34.setName("label34"); // NOI18N
@@ -1049,7 +1044,7 @@ public final class RMLaporanAnestesi extends javax.swing.JDialog {
         jScrollPane1.setToolTipText("");
         jScrollPane1.setName("jScrollPane1"); // NOI18N
 
-        penanganan.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        penanganan.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         penanganan.setColumns(20);
         penanganan.setRows(5);
         penanganan.setName("penanganan"); // NOI18N
@@ -1062,7 +1057,7 @@ public final class RMLaporanAnestesi extends javax.swing.JDialog {
         jScrollPane2.setToolTipText("");
         jScrollPane2.setName("jScrollPane2"); // NOI18N
 
-        komplikasi.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        komplikasi.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         komplikasi.setColumns(20);
         komplikasi.setRows(5);
         komplikasi.setName("komplikasi"); // NOI18N
@@ -1448,7 +1443,7 @@ public final class RMLaporanAnestesi extends javax.swing.JDialog {
         jScrollPane5.setBackground(new java.awt.Color(255, 255, 255));
         jScrollPane5.setName("jScrollPane5"); // NOI18N
 
-        diagnosa_pre_op.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        diagnosa_pre_op.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         diagnosa_pre_op.setColumns(20);
         diagnosa_pre_op.setRows(5);
         diagnosa_pre_op.setName("diagnosa_pre_op"); // NOI18N
@@ -1460,7 +1455,7 @@ public final class RMLaporanAnestesi extends javax.swing.JDialog {
         jScrollPane6.setBackground(new java.awt.Color(255, 255, 255));
         jScrollPane6.setName("jScrollPane6"); // NOI18N
 
-        diagnosa_post_op.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        diagnosa_post_op.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         diagnosa_post_op.setColumns(20);
         diagnosa_post_op.setRows(5);
         diagnosa_post_op.setName("diagnosa_post_op"); // NOI18N
@@ -1474,12 +1469,10 @@ public final class RMLaporanAnestesi extends javax.swing.JDialog {
         FormInput.add(jLabel5);
         jLabel5.setBounds(360, 340, 90, 23);
 
-        posisi_pasien.setBackground(new java.awt.Color(255, 255, 255));
-        posisi_pasien.setForeground(new java.awt.Color(50, 50, 50));
         posisi_pasien.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Supine", "Prone", "Litotomi", "Semi sitting", "Flowler", "Lateral dekubitus", "Right Trendelenburg", "Left Trendelenburg", "Knee Chest", "Jack-Knife", "Lain-lain" }));
         posisi_pasien.setName("posisi_pasien"); // NOI18N
         FormInput.add(posisi_pasien);
-        posisi_pasien.setBounds(670, 370, 110, 22);
+        posisi_pasien.setBounds(670, 370, 110, 26);
 
         prosedur.setName("prosedur"); // NOI18N
         prosedur.setPreferredSize(new java.awt.Dimension(80, 23));
@@ -1748,10 +1741,9 @@ public final class RMLaporanAnestesi extends javax.swing.JDialog {
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-04-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "07-09-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
-        DTPCari1.setOpaque(false);
         DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari1);
 
@@ -1762,10 +1754,9 @@ public final class RMLaporanAnestesi extends javax.swing.JDialog {
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-04-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "07-09-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
-        DTPCari2.setOpaque(false);
         DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari2);
 
@@ -2398,10 +2389,10 @@ public final class RMLaporanAnestesi extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(rootPane, "Silahkan anda pilih data terlebih dahulu..!!");
             return;
         }
-        
+
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         Valid.panggilUrl("pemantauanstatusfisiologilaporananestesi/login.php?act=login&usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB()+"&no_rawat="+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"&tanggal="+tbObat.getValueAt(tbObat.getSelectedRow(),3).toString());
-        this.setCursor(Cursor.getDefaultCursor()); 
+        this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_MnPemantauanStatusFisiologiActionPerformed
 
     /**
@@ -2446,7 +2437,7 @@ public final class RMLaporanAnestesi extends javax.swing.JDialog {
     private widget.TextBox TNoRM;
     private widget.TextBox TNoRw;
     private widget.TextBox TPasien;
-    private javax.swing.JTabbedPane TabRawat;
+    private widget.TabPane TabRawat;
     private widget.TextBox atrac;
     private widget.TextBox cairan;
     private widget.ComboBox cmbDtk;
@@ -2489,10 +2480,10 @@ public final class RMLaporanAnestesi extends javax.swing.JDialog {
     private widget.Label jLabel6;
     private widget.Label jLabel7;
     private javax.swing.JPopupMenu jPopupMenu1;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JScrollPane jScrollPane5;
-    private javax.swing.JScrollPane jScrollPane6;
+    private widget.ScrollPane jScrollPane1;
+    private widget.ScrollPane jScrollPane2;
+    private widget.ScrollPane jScrollPane5;
+    private widget.ScrollPane jScrollPane6;
     private widget.TextBox kdanestesi;
     private widget.TextBox kdasistanestesi;
     private widget.TextBox koloid;
@@ -2566,7 +2557,7 @@ public final class RMLaporanAnestesi extends javax.swing.JDialog {
     private widget.panelisi panelGlass8;
     private widget.panelisi panelGlass9;
     private widget.TextArea penanganan;
-    private javax.swing.JComboBox<String> posisi_pasien;
+    private widget.ComboBox posisi_pasien;
     private widget.TextBox propofol;
     private widget.TextBox prosedur;
     private widget.ComboBox puncture;
@@ -2574,9 +2565,9 @@ public final class RMLaporanAnestesi extends javax.swing.JDialog {
     private widget.ScrollPane scrollInput;
     private widget.TextBox sevo;
     private widget.Table tbObat;
-    private javax.swing.JComboBox<String> teknik_IV;
+    private widget.ComboBox teknik_IV;
     private widget.ComboBox teknik_reg;
-    private javax.swing.JComboBox<String> teknik_umum;
+    private widget.ComboBox teknik_umum;
     private widget.Tanggal tgl_mulai;
     private widget.Tanggal tgl_mulai1;
     private widget.Tanggal tgl_selesai;
@@ -2984,14 +2975,14 @@ public final class RMLaporanAnestesi extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null, "Data berhasil diubah.");
         }
     }
-    
+
     private void getDataFromLaporanOperasi(String norwt) {
         try {
             ps = koneksi.prepareStatement("select operator1, asisten_anestesi, diagnosa_preop, diagnosa_preop, tgl_mulai, tgl_selesai from laporan_operasi_custom where no_rawat = ? order by tgl_mulai desc limit 1");
             try {
                 ps.setString(1, norwt);
                 rs = ps.executeQuery();
-                
+
                 if (rs.next()) {
                     KdDokter.setText(rs.getString("operator1"));
                     //kdasistanestesi.setText(rs.getString("asisten_anestesi"));

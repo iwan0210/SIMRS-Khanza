@@ -67,7 +67,6 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
         this.setLocation(8, 1);
-        
 
         try {
             link = koneksiDB.URLAPIBPJS();
@@ -2148,7 +2147,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
         if (txtOperasiRanap.getText().equals("------")) {
             modal("tidak ada laporan operasi");
         }
-        
+
         actionLaporanOperasi("download", SEPRanap);
     }//GEN-LAST:event_btnDownloadLaporanOPRanapActionPerformed
 
@@ -2160,7 +2159,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
         if (txtOperasiRanap.getText().equals("------")) {
             modal("tidak ada laporan operasi");
         }
-        
+
         actionLaporanOperasi("view", SEPRanap);
     }//GEN-LAST:event_btnViewLaporanOPRanapActionPerformed
 
@@ -2177,7 +2176,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
             modal("usg kandungan tidak ada");
             return;
         }
-        
+
         actionUSGKandungan("download", SEPRalan);
     }//GEN-LAST:event_btnDownloadUSGKandunganActionPerformed
 
@@ -2190,7 +2189,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
             modal("usg kandungan tidak ada");
             return;
         }
-        
+
         actionUSGKandungan("view", SEPRalan);
     }//GEN-LAST:event_btnViewUSGKandunganActionPerformed
 
@@ -2227,7 +2226,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
             modal("tidak ada hasil lab");
             return;
         }
-        
+
         actionDownloadLab("view", SEPRalan);
     }//GEN-LAST:event_btnDownloadLabRalanActionPerformed
 
@@ -2240,7 +2239,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
             modal("tidak ada berkas radiologi");
             return;
         }
-        
+
         actionRadiologi("view", SEPRalan);
     }//GEN-LAST:event_btnViewRadiologiRalanActionPerformed
 
@@ -2308,7 +2307,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
         if (txtOperasiRalan.getText().equals("------")) {
             modal("tidak ada laporan operasi");
         }
-        
+
         actionLaporanOperasi("download", SEPRalan);
     }//GEN-LAST:event_btnDownloadLaporanOPRalanActionPerformed
 
@@ -2320,7 +2319,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
         if (txtOperasiRalan.getText().equals("------")) {
             modal("tidak ada laporan operasi");
         }
-        
+
         actionLaporanOperasi("view", SEPRalan);
     }//GEN-LAST:event_btnViewLaporanOPRalanActionPerformed
 
@@ -2333,7 +2332,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
     }//GEN-LAST:event_btnViewLabRalanKeyPressed
 
     private void btnViewLabRalanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewLabRalanActionPerformed
-       if (txtLabRalan.getText().equals("------")) {
+        if (txtLabRalan.getText().equals("------")) {
             modal("hasil lab tidak ada");
             return;
         }
@@ -2356,9 +2355,9 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
                     + "where periksa_lab.kategori='PK' and periksa_lab.no_rawat = ? "
                     + "group by periksa_lab.no_rawat, periksa_lab.tgl_periksa, periksa_lab.jam";
 
-            try ( PreparedStatement ps4 = koneksi.prepareStatement(sql)) {
+            try (PreparedStatement ps4 = koneksi.prepareStatement(sql)) {
                 ps4.setString(1, norawat);
-                try ( ResultSet rs = ps4.executeQuery()) {
+                try (ResultSet rs = ps4.executeQuery()) {
                     while (rs.next()) {
                         String noRawat = rs.getString("no_rawat");
                         String tglPeriksa = rs.getString("tgl_periksa");
@@ -2402,19 +2401,19 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
                         Sequel.queryu("delete from temporary_lab");
 
                         // Mengisi detail pemeriksaan lab ke temporary_lab
-                        try ( PreparedStatement ps2 = koneksi.prepareStatement(
+                        try (PreparedStatement ps2 = koneksi.prepareStatement(
                                 "select jns_perawatan_lab.kd_jenis_prw,jns_perawatan_lab.nm_perawatan,periksa_lab.biaya from periksa_lab inner join jns_perawatan_lab "
                                 + "on periksa_lab.kd_jenis_prw=jns_perawatan_lab.kd_jenis_prw where periksa_lab.kategori='PK' and periksa_lab.no_rawat=? and periksa_lab.tgl_periksa=? and periksa_lab.jam=?")) {
 
                             ps2.setString(1, noRawat);
                             ps2.setString(2, Valid.SetTgl(tglPeriksa));
                             ps2.setString(3, jamPeriksa);
-                            try ( ResultSet rs2 = ps2.executeQuery()) {
+                            try (ResultSet rs2 = ps2.executeQuery()) {
                                 int i = 0;
                                 while (rs2.next()) {
                                     Sequel.menyimpan("temporary_lab", "'" + i + "','" + rs2.getString("nm_perawatan") + "','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''", "Data User");
                                     i++;
-                                    try ( PreparedStatement ps3 = koneksi.prepareStatement(
+                                    try (PreparedStatement ps3 = koneksi.prepareStatement(
                                             "select template_laboratorium.Pemeriksaan,template_laboratorium.method,detail_periksa_lab.nilai,template_laboratorium.satuan,detail_periksa_lab.nilai_rujukan,detail_periksa_lab.biaya_item,"
                                             + "detail_periksa_lab.keterangan,detail_periksa_lab.kd_jenis_prw from detail_periksa_lab inner join template_laboratorium on detail_periksa_lab.id_template=template_laboratorium.id_template "
                                             + "where detail_periksa_lab.no_rawat=? and detail_periksa_lab.kd_jenis_prw=? and detail_periksa_lab.tgl_periksa=? and detail_periksa_lab.jam=? order by template_laboratorium.urut")) {
@@ -2423,7 +2422,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
                                         ps3.setString(2, rs2.getString("kd_jenis_prw"));
                                         ps3.setString(3, Valid.SetTgl(tglPeriksa));
                                         ps3.setString(4, jamPeriksa);
-                                        try ( ResultSet rs3 = ps3.executeQuery()) {
+                                        try (ResultSet rs3 = ps3.executeQuery()) {
                                             while (rs3.next()) {
                                                 Sequel.menyimpan("temporary_lab", "'" + i + "','  " + rs3.getString("Pemeriksaan") + "','" + rs3.getString("nilai").replaceAll("'", "`") + "','" + rs3.getString("satuan")
                                                         + "','" + rs3.getString("nilai_rujukan") + "','" + rs3.getString("keterangan") + "','" + rs3.getString("method") + "','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''", "Data User");
@@ -2444,13 +2443,13 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
                         param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
 
                         // Cek jenis laporan (Permintaan atau Reguler) lalu tampilkan preview JasperReports bawaan SIMRS
-                        try ( PreparedStatement pspermintaan = koneksi.prepareStatement(
+                        try (PreparedStatement pspermintaan = koneksi.prepareStatement(
                                 "select noorder,DATE_FORMAT(tgl_permintaan,'%d-%m-%Y') as tgl_permintaan,jam_permintaan from permintaan_lab where "
                                 + "no_rawat=? and tgl_hasil=? and jam_hasil=?")) {
                             pspermintaan.setString(1, noRawat);
                             pspermintaan.setString(2, Valid.SetTgl(tglPeriksa));
                             pspermintaan.setString(3, jamPeriksa);
-                            try ( ResultSet rspermintaan = pspermintaan.executeQuery()) {
+                            try (ResultSet rspermintaan = pspermintaan.executeQuery()) {
                                 if (rspermintaan.next()) {
                                     param.put("nopermintaan", rspermintaan.getString("noorder"));
                                     param.put("tanggalpermintaan", rspermintaan.getString("tgl_permintaan"));
@@ -2507,7 +2506,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
             modal("tidak ada berkas radiologi");
             return;
         }
-        
+
         actionRadiologi("view", SEPRanap);
     }//GEN-LAST:event_btnViewRadiologiRanapActionPerformed
 
@@ -2520,7 +2519,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
             modal("tidak ada berkas radiologi");
             return;
         }
-        
+
         actionRadiologi("download", SEPRanap);
     }//GEN-LAST:event_btnDownloadRadiologiRanapActionPerformed
 
@@ -2552,9 +2551,9 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
                     + "where periksa_lab.kategori='PK' and periksa_lab.no_rawat = ? "
                     + "group by periksa_lab.no_rawat, periksa_lab.tgl_periksa, periksa_lab.jam";
 
-            try ( PreparedStatement ps4 = koneksi.prepareStatement(sql)) {
+            try (PreparedStatement ps4 = koneksi.prepareStatement(sql)) {
                 ps4.setString(1, norawat);
-                try ( ResultSet rs = ps4.executeQuery()) {
+                try (ResultSet rs = ps4.executeQuery()) {
                     while (rs.next()) {
                         String noRawat = rs.getString("no_rawat");
                         String tglPeriksa = rs.getString("tgl_periksa");
@@ -2598,19 +2597,19 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
                         Sequel.queryu("delete from temporary_lab");
 
                         // Mengisi detail pemeriksaan lab ke temporary_lab
-                        try ( PreparedStatement ps2 = koneksi.prepareStatement(
+                        try (PreparedStatement ps2 = koneksi.prepareStatement(
                                 "select jns_perawatan_lab.kd_jenis_prw,jns_perawatan_lab.nm_perawatan,periksa_lab.biaya from periksa_lab inner join jns_perawatan_lab "
                                 + "on periksa_lab.kd_jenis_prw=jns_perawatan_lab.kd_jenis_prw where periksa_lab.kategori='PK' and periksa_lab.no_rawat=? and periksa_lab.tgl_periksa=? and periksa_lab.jam=?")) {
 
                             ps2.setString(1, noRawat);
                             ps2.setString(2, Valid.SetTgl(tglPeriksa));
                             ps2.setString(3, jamPeriksa);
-                            try ( ResultSet rs2 = ps2.executeQuery()) {
+                            try (ResultSet rs2 = ps2.executeQuery()) {
                                 int i = 0;
                                 while (rs2.next()) {
                                     Sequel.menyimpan("temporary_lab", "'" + i + "','" + rs2.getString("nm_perawatan") + "','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''", "Data User");
                                     i++;
-                                    try ( PreparedStatement ps3 = koneksi.prepareStatement(
+                                    try (PreparedStatement ps3 = koneksi.prepareStatement(
                                             "select template_laboratorium.Pemeriksaan,template_laboratorium.method,detail_periksa_lab.nilai,template_laboratorium.satuan,detail_periksa_lab.nilai_rujukan,detail_periksa_lab.biaya_item,"
                                             + "detail_periksa_lab.keterangan,detail_periksa_lab.kd_jenis_prw from detail_periksa_lab inner join template_laboratorium on detail_periksa_lab.id_template=template_laboratorium.id_template "
                                             + "where detail_periksa_lab.no_rawat=? and detail_periksa_lab.kd_jenis_prw=? and detail_periksa_lab.tgl_periksa=? and detail_periksa_lab.jam=? order by template_laboratorium.urut")) {
@@ -2619,7 +2618,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
                                         ps3.setString(2, rs2.getString("kd_jenis_prw"));
                                         ps3.setString(3, Valid.SetTgl(tglPeriksa));
                                         ps3.setString(4, jamPeriksa);
-                                        try ( ResultSet rs3 = ps3.executeQuery()) {
+                                        try (ResultSet rs3 = ps3.executeQuery()) {
                                             while (rs3.next()) {
                                                 Sequel.menyimpan("temporary_lab", "'" + i + "','  " + rs3.getString("Pemeriksaan") + "','" + rs3.getString("nilai").replaceAll("'", "`") + "','" + rs3.getString("satuan")
                                                         + "','" + rs3.getString("nilai_rujukan") + "','" + rs3.getString("keterangan") + "','" + rs3.getString("method") + "','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''", "Data User");
@@ -2640,13 +2639,13 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
                         param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
 
                         // Cek jenis laporan (Permintaan atau Reguler) lalu tampilkan preview JasperReports bawaan SIMRS
-                        try ( PreparedStatement pspermintaan = koneksi.prepareStatement(
+                        try (PreparedStatement pspermintaan = koneksi.prepareStatement(
                                 "select noorder,DATE_FORMAT(tgl_permintaan,'%d-%m-%Y') as tgl_permintaan,jam_permintaan from permintaan_lab where "
                                 + "no_rawat=? and tgl_hasil=? and jam_hasil=?")) {
                             pspermintaan.setString(1, noRawat);
                             pspermintaan.setString(2, Valid.SetTgl(tglPeriksa));
                             pspermintaan.setString(3, jamPeriksa);
-                            try ( ResultSet rspermintaan = pspermintaan.executeQuery()) {
+                            try (ResultSet rspermintaan = pspermintaan.executeQuery()) {
                                 if (rspermintaan.next()) {
                                     param.put("nopermintaan", rspermintaan.getString("noorder"));
                                     param.put("tanggalpermintaan", rspermintaan.getString("tgl_permintaan"));
@@ -2675,7 +2674,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
             modal("tidak ada hasil lab");
             return;
         }
-        
+
         actionDownloadLab("view", SEPRanap);
     }//GEN-LAST:event_btnDownloadLabRanapActionPerformed
 
@@ -2688,7 +2687,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
             modal("usg kandungan tidak ada");
             return;
         }
-        
+
         actionUSGKandungan("view", SEPRanap);
     }//GEN-LAST:event_btnViewUSGKandunganRanapActionPerformed
 
@@ -2701,7 +2700,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
             modal("usg kandungan tidak ada");
             return;
         }
-        
+
         actionUSGKandungan("download", SEPRanap);
     }//GEN-LAST:event_btnDownloadUSGKandunganRanapActionPerformed
 
@@ -2714,7 +2713,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
             modal("Berkas digital perawatan tidak ada");
             return;
         }
-        
+
         actionBerkasDigital("view", SEPRanap);
     }//GEN-LAST:event_btnViewBerkasDigitalRanapActionPerformed
 
@@ -2727,7 +2726,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
             modal("Berkas digital perawatan tidak ada");
             return;
         }
-        
+
         actionBerkasDigital("download", SEPRanap);
     }//GEN-LAST:event_btnDownloadBerkasDigitalRanapActionPerformed
 
@@ -2740,7 +2739,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
             modal("Berkas digital perawatan tidak ada");
             return;
         }
-        
+
         actionBerkasDigital("view", SEPRalan);
     }//GEN-LAST:event_btnViewBerkasDigitalRalanActionPerformed
 
@@ -2753,7 +2752,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
             modal("Berkas digital perawatan tidak ada");
             return;
         }
-        
+
         actionBerkasDigital("download", SEPRalan);
     }//GEN-LAST:event_btnDownloadBerkasDigitalRalanActionPerformed
 
@@ -3061,7 +3060,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
     private void cekAllDataKlaimRanap() {
         norawat = NoRawatRanap.getText();
         norm = NoRMRanap.getText();
-        
+
         isSepRanapReady();
         isSPRIReady();
         isTriaseReady();
@@ -3073,7 +3072,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
         isUSGKandunganReady();
         isBerkasDigitalReady();
     }
-    
+
     private void actionSEPRalan(String type) {
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
 
@@ -3081,38 +3080,38 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
             modal("Tidak ada SEP....");
             return;
         }
-        
+
         Map<String, Object> paramSEP = createParamSEP(SEPRalan);
-        
+
         if (type.equals("view")) {
             Valid.MyReport("rptBridgingSEP2.jasper", "report", "::[ Cetak SEP ]::", paramSEP);
         }
-        
+
         if (type.equals("download")) {
-            Valid.MyReportPDF("rptBridgingSEP2.jasper", "report", "::[ Cetak SEP ]::", paramSEP, "bpjs/temp", SEPRalan+"_sep");
+            Valid.MyReportPDF("rptBridgingSEP2.jasper", "report", "::[ Cetak SEP ]::", paramSEP, "bpjs/temp", SEPRalan + "_sep");
         }
         this.setCursor(Cursor.getDefaultCursor());
     }
-    
+
     private void actionSEPRanap(String type) {
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        
+
         if (SEPRanap.isBlank()) {
             modal("Tidak ada SEP....");
             return;
         }
-        
+
         Map<String, Object> paramSEP = createParamSEP(SEPRanap);
         if (type.equals("view")) {
             Valid.MyReport("rptBridgingSEP.jasper", "report", "::[ Cetak SEP ]::", paramSEP);
         }
-        
+
         if (type.equals("download")) {
-            Valid.MyReportPDF("rptBridgingSEP.jasper", "report", "::[ Cetak SEP ]::", paramSEP, "bpjs/temp", SEPRanap+"_sep");
+            Valid.MyReportPDF("rptBridgingSEP.jasper", "report", "::[ Cetak SEP ]::", paramSEP, "bpjs/temp", SEPRanap + "_sep");
         }
         this.setCursor(Cursor.getDefaultCursor());
     }
-    
+
     private void actionRujukan(String type) {
         if (textRujukan.getText().equals("------")) {
             modal("Tidak ono nomor rujukan");
@@ -3121,60 +3120,111 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
 
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
 
-        try {
-            URL = link + "/Rujukan/" + textRujukan.getText();
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_JSON);
-            headers.add("X-Cons-ID", koneksiDB.CONSIDAPIBPJS());
-            String utc = String.valueOf(api.GetUTCdatetimeAsString());
-            headers.add("X-Timestamp", utc);
-            headers.add("X-Signature", api.getHmac(utc));
-            headers.add("user_key", koneksiDB.USERKEYAPIBPJS());
-            HttpEntity requestEntity = new HttpEntity(headers);
-            JsonNode root = mapper.readTree(api.getRest().exchange(URL, HttpMethod.GET, requestEntity, String.class).getBody());
-            JsonNode nameNode = root.path("metaData");
-            System.out.println("URL : " + URL);
-            if (nameNode.path("code").asText().equals("200")) {
-                JsonNode response = mapper.readTree(api.Decrypt(root.path("response").asText(), utc)).path("rujukan");
-                this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                Map<String, Object> param = new HashMap<>();
-                param.put("logo", Sequel.cariGambar("select bpjs from gambar"));
-                param.put("noRujukan", response.path("noKunjungan").asText());
-                param.put("ppk", response.path("provPerujuk").path("nama").asText());
-                param.put("kdPpk", response.path("provPerujuk").path("kode").asText());
-                param.put("poli", response.path("poliRujukan").path("nama").asText());
-                param.put("pasien", response.path("peserta").path("nama").asText());
-                param.put("noka", response.path("peserta").path("noKartu").asText());
-                param.put("kdDiagnosa", response.path("diagnosa").path("kode").asText());
-                param.put("nmDiagnosa", response.path("diagnosa").path("nama").asText());
-                param.put("umur", response.path("peserta").path("umur").path("umurSaatPelayanan").asText().substring(0, 2).trim());
-                param.put("pisa", response.path("peserta").path("pisa").asText());
-                param.put("tgl", response.path("peserta").path("tglLahir").asText());
-                param.put("jk", response.path("peserta").path("sex").asText());
-                Locale id = new Locale("in", "ID");
-                SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
-                Date date = formatter.parse(response.path("tglKunjungan").asText());
-                param.put("tglRujuk", new SimpleDateFormat("dd MMMM yyyy", id).format(date));
-                if (type.equals("view")) {
-                    Valid.MyReport("rptCetakRujukanFKTP.jasper", "report", "::[ Cetak Rujukan ]::", param);
+        if (textRujukan.getText().charAt(12) == 'B') {
+            try {
+                URL = link+"/Rujukan/RS/"+ textRujukan.getText();
+                HttpHeaders headers= new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_JSON);
+                headers.add("X-Cons-ID",koneksiDB.CONSIDAPIBPJS());
+                String utc=String.valueOf(api.GetUTCdatetimeAsString());
+                headers.add("X-Timestamp",utc);
+                headers.add("X-Signature",api.getHmac(utc));
+                headers.add("user_key",koneksiDB.USERKEYAPIBPJS());
+                HttpEntity requestEntity = new HttpEntity(headers);
+                JsonNode root = mapper.readTree(api.getRest().exchange(URL, HttpMethod.GET, requestEntity, String.class).getBody());
+                JsonNode nameNode = root.path("metaData");
+                System.out.println("URL : "+URL);
+                if(nameNode.path("code").asText().equals("200")){
+                    JsonNode response = mapper.readTree(api.Decrypt(root.path("response").asText(),utc)).path("rujukan");
+                    this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR)); 
+                    Map<String, Object> param = new HashMap<>();
+                    param.put("logo",Sequel.cariGambar("select bpjs from gambar"));
+                    param.put("noRujukan",response.path("noKunjungan").asText());
+                    param.put("ppk",response.path("provPerujuk").path("nama").asText());
+                    param.put("poli",response.path("poliRujukan").path("nama").asText());
+                    param.put("pasien",response.path("peserta").path("nama").asText());
+                    param.put("noka",response.path("peserta").path("noKartu").asText());
+                    param.put("kdDiagnosa",response.path("diagnosa").path("kode").asText());
+                    param.put("nmDiagnosa",response.path("diagnosa").path("nama").asText());
+                    param.put("jk",response.path("peserta").path("sex").asText());
+                    param.put("jenis",response.path("pelayanan").path("kode").asText()+". "+response.path("pelayanan").path("nama").asText());
+                    SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+                    Date date = formatter.parse(response.path("tglKunjungan").asText());
+                    param.put("tglRujuk", date);
+                    param.put(JRParameter.REPORT_LOCALE, Locale.of("id", "ID"));
+                    if (type.equals("view")) {
+                        Valid.MyReport("rptCetakRujukanFKRTL.jasper", "report", "::[ Cetak Rujukan ]::", param);
+                    }
+
+                    if (type.equals("download")) {
+                        Valid.MyReportPDF("rptCetakRujukanFKRTL.jasper", "report", "::[ Cetak Rujukan ]::", param, "bpjs/temp", SEPRalan + "_rujukan");
+                    }
+                } else {
+                    JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
                 }
-                
-                if (type.equals("download")) {
-                    Valid.MyReportPDF("rptCetakRujukanFKTP.jasper", "report", "::[ Cetak Rujukan ]::", param, "bpjs/temp", SEPRalan + "_rujukan");
+            } catch (Exception ex) {
+                System.out.println("Notifikasi Peserta : "+ex);
+                if(ex.toString().contains("UnknownHostException")){
+                    JOptionPane.showMessageDialog(rootPane,"Koneksi ke server BPJS terputus...!");
                 }
-            } else {
-                JOptionPane.showMessageDialog(null, nameNode.path("message").asText());
             }
-        } catch (Exception ex) {
-            System.out.println("Notifikasi Peserta : " + ex);
-            if (ex.toString().contains("UnknownHostException")) {
-                JOptionPane.showMessageDialog(rootPane, "Koneksi ke server BPJS terputus...!");
+        } else {
+            try {
+                URL = link + "/Rujukan/" + textRujukan.getText();
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_JSON);
+                headers.add("X-Cons-ID", koneksiDB.CONSIDAPIBPJS());
+                String utc = String.valueOf(api.GetUTCdatetimeAsString());
+                headers.add("X-Timestamp", utc);
+                headers.add("X-Signature", api.getHmac(utc));
+                headers.add("user_key", koneksiDB.USERKEYAPIBPJS());
+                HttpEntity requestEntity = new HttpEntity(headers);
+                JsonNode root = mapper.readTree(api.getRest().exchange(URL, HttpMethod.GET, requestEntity, String.class).getBody());
+                JsonNode nameNode = root.path("metaData");
+                System.out.println("URL : " + URL);
+                if (nameNode.path("code").asText().equals("200")) {
+                    JsonNode response = mapper.readTree(api.Decrypt(root.path("response").asText(), utc)).path("rujukan");
+                    this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                    Map<String, Object> param = new HashMap<>();
+                    param.put("logo", Sequel.cariGambar("select bpjs from gambar"));
+                    param.put("noRujukan", response.path("noKunjungan").asText());
+                    param.put("ppk", response.path("provPerujuk").path("nama").asText());
+                    param.put("kdPpk", response.path("provPerujuk").path("kode").asText());
+                    param.put("poli", response.path("poliRujukan").path("nama").asText());
+                    param.put("pasien", response.path("peserta").path("nama").asText());
+                    param.put("noka", response.path("peserta").path("noKartu").asText());
+                    param.put("kdDiagnosa", response.path("diagnosa").path("kode").asText());
+                    param.put("nmDiagnosa", response.path("diagnosa").path("nama").asText());
+                    param.put("umur", response.path("peserta").path("umur").path("umurSaatPelayanan").asText().substring(0, 2).trim());
+                    param.put("pisa", response.path("peserta").path("pisa").asText());
+                    param.put("tgl", response.path("peserta").path("tglLahir").asText());
+                    param.put("jk", response.path("peserta").path("sex").asText());
+                    Locale id = Locale.of("id", "ID");
+                    SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+                    Date date = formatter.parse(response.path("tglKunjungan").asText());
+                    param.put("tglRujuk", new SimpleDateFormat("dd MMMM yyyy", id).format(date));
+                    param.put(JRParameter.REPORT_LOCALE, id);
+                    if (type.equals("view")) {
+                        Valid.MyReport("rptCetakRujukanFKTP.jasper", "report", "::[ Cetak Rujukan ]::", param);
+                    }
+
+                    if (type.equals("download")) {
+                        Valid.MyReportPDF("rptCetakRujukanFKTP.jasper", "report", "::[ Cetak Rujukan ]::", param, "bpjs/temp", SEPRalan + "_rujukan");
+                    }
+                } else {
+                    JOptionPane.showMessageDialog(null, nameNode.path("message").asText());
+                }
+            } catch (Exception ex) {
+                System.out.println("Notifikasi Peserta : " + ex);
+                if (ex.toString().contains("UnknownHostException")) {
+                    JOptionPane.showMessageDialog(rootPane, "Koneksi ke server BPJS terputus...!");
+                }
             }
         }
 
         this.setCursor(Cursor.getDefaultCursor());
     }
-    
+
     private void actionSurkon(String type) {
         if (textSurkon.getText().equals("------")) {
             modal("Tidak ada surat kontrol");
@@ -3204,19 +3254,19 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
                     + "bridging_surat_kontrol_bpjs.kd_poli_bpjs,bridging_surat_kontrol_bpjs.nm_poli_bpjs from bridging_sep inner join bridging_surat_kontrol_bpjs "
                     + "on bridging_surat_kontrol_bpjs.no_sep=bridging_sep.no_sep where bridging_surat_kontrol_bpjs.no_surat='" + textSurkon.getText() + "'", param);
         }
-        
+
         if (type.equals("download")) {
             Valid.MyReportqrypdf("rptBridgingSuratKontrol2.jasper", "report", "::[ Data Surat Kontrol VClaim ]::",
                     "select bridging_sep.no_rawat,bridging_sep.no_sep,bridging_sep.no_kartu,bridging_sep.nomr,bridging_sep.nama_pasien,bridging_sep.tanggal_lahir,"
                     + "bridging_sep.jkel,bridging_sep.diagawal,bridging_sep.nmdiagnosaawal,bridging_surat_kontrol_bpjs.tgl_surat,bridging_surat_kontrol_bpjs.no_surat,"
                     + "bridging_surat_kontrol_bpjs.tgl_rencana,bridging_surat_kontrol_bpjs.kd_dokter_bpjs,bridging_surat_kontrol_bpjs.nm_dokter_bpjs,"
                     + "bridging_surat_kontrol_bpjs.kd_poli_bpjs,bridging_surat_kontrol_bpjs.nm_poli_bpjs from bridging_sep inner join bridging_surat_kontrol_bpjs "
-                    + "on bridging_surat_kontrol_bpjs.no_sep=bridging_sep.no_sep where bridging_surat_kontrol_bpjs.no_surat='" + textSurkon.getText() + "'", param, "bpjs/temp", SEPRalan +"_surkon");
+                    + "on bridging_surat_kontrol_bpjs.no_sep=bridging_sep.no_sep where bridging_surat_kontrol_bpjs.no_surat='" + textSurkon.getText() + "'", param, "bpjs/temp", SEPRalan + "_surkon");
         }
 
         this.setCursor(Cursor.getDefaultCursor());
     }
-    
+
     private void actionSPRI(String type) {
         if (textSPRI.getText().equals("------")) {
             modal("Tidak ada surat Perinta Rawat Inap");
@@ -3253,7 +3303,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
                     + "bridging_surat_pri_bpjs.tgl_rencana,bridging_surat_pri_bpjs.kd_dokter_bpjs,bridging_surat_pri_bpjs.nm_dokter_bpjs,"
                     + "bridging_surat_pri_bpjs.kd_poli_bpjs,bridging_surat_pri_bpjs.nm_poli_bpjs from reg_periksa inner join bridging_surat_pri_bpjs "
                     + "on bridging_surat_pri_bpjs.no_rawat=reg_periksa.no_rawat inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "
-                    + "where bridging_surat_pri_bpjs.no_surat='" + textSPRI.getText() + "'", param, "bpjs/temp", SEPRanap+"_spri");
+                    + "where bridging_surat_pri_bpjs.no_surat='" + textSPRI.getText() + "'", param, "bpjs/temp", SEPRanap + "_spri");
         }
 
         this.setCursor(Cursor.getDefaultCursor());
@@ -3264,7 +3314,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
             modal("Tidak ada Resume");
             return;
         }
-        
+
         String tanggal = "";
         Map<String, Object> param = new HashMap<>();
         param.put("namars", akses.getnamars());
@@ -3287,18 +3337,18 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
         if (type.equals("view")) {
             Valid.MyReport("rptLaporanResume.jasper", "report", "::[ Laporan Resume Pasien ]::", param);
         }
-        
+
         if (type.equals("download")) {
-            Valid.MyReportPDF("rptLaporanResume.jasper", "report", "::[ Laporan Resume Pasien ]::", param, "bpjs/temp", SEPRalan+"_resume");
+            Valid.MyReportPDF("rptLaporanResume.jasper", "report", "::[ Laporan Resume Pasien ]::", param, "bpjs/temp", SEPRalan + "_resume");
         }
     }
-    
+
     private void actionResumeRanap(String type) {
         if (txtResumeRanap.getText().equals("------")) {
             modal("Tidak ono Resume");
             return;
         }
-        
+
         String tglKeluar = "", jamKeluar = "", kodeRuang = "", namaRuang = "";
         try {
             ps = koneksi.prepareStatement(
@@ -3332,7 +3382,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
         } catch (Exception e) {
             System.out.println("Notif : " + e);
         }
-        
+
         Map<String, Object> param = new HashMap<>();
         param.put("namars", akses.getnamars());
         param.put("alamatrs", akses.getalamatrs());
@@ -3345,7 +3395,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
         String kodeDPJP = Sequel.cariIsi("select resume_pasien_ranap.kd_dokter from resume_pasien_ranap where resume_pasien_ranap.no_rawat=?", norawat);
         String namaDPJP = Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?", kodeDPJP);
         finger = Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?", kodeDPJP);
-        param.put("finger","Dikeluarkan di " + akses.getnamars() + ", Kabupaten/Kota " + akses.getkabupatenrs() + "\nDitandatangani secara elektronik oleh " + namaDPJP + "\nID " + (finger.equals("") ? kodeDPJP : finger) + "\n" + Valid.SetTgl3(tglKeluar));
+        param.put("finger", "Dikeluarkan di " + akses.getnamars() + ", Kabupaten/Kota " + akses.getkabupatenrs() + "\nDitandatangani secara elektronik oleh " + namaDPJP + "\nID " + (finger.equals("") ? kodeDPJP : finger) + "\n" + Valid.SetTgl3(tglKeluar));
 
         try {
             ps = koneksi.prepareStatement("select dpjp_ranap.kd_dokter,dokter.nm_dokter from dpjp_ranap inner join dokter on dpjp_ranap.kd_dokter=dokter.kd_dokter where dpjp_ranap.no_rawat=? and dpjp_ranap.kd_dokter<>?");
@@ -3383,18 +3433,18 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
         param.put("ruang", kodeRuang + " " + namaRuang);
         param.put("tanggalkeluar", Valid.SetTgl3(tglKeluar));
         param.put("jamkeluar", jamKeluar);
-        
+
         if (type.equals("view")) {
-            Valid.MyReport("rptLaporanResumeRanap.jasper", "report","::[ Laporan Resume Pasien ]::",param);
+            Valid.MyReport("rptLaporanResumeRanap.jasper", "report", "::[ Laporan Resume Pasien ]::", param);
         }
-        
+
         if (type.equals("download")) {
-            Valid.MyReportPDF("rptLaporanResumeRanap.jasper", "report","::[ Laporan Resume Pasien ]::",param, "bpjs/temp", SEPRanap + "_resume");
+            Valid.MyReportPDF("rptLaporanResumeRanap.jasper", "report", "::[ Laporan Resume Pasien ]::", param, "bpjs/temp", SEPRanap + "_resume");
         }
     }
-    
+
     private void actionUSGKandungan(String type, String sep) {
-               
+
         Map<String, Object> param = new HashMap<>();
         param.put("namars", akses.getnamars());
         param.put("alamatrs", akses.getalamatrs());
@@ -3410,30 +3460,30 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
 
         if (type.equals("view")) {
             Valid.MyReportqry("rptCetakHasilPemeriksaanUSG.jasper", "report", "::[ Formulir Hasil Pemeriksaan USG ]::",
-                "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,hasil_pemeriksaan_usg.tanggal,"
-                + "hasil_pemeriksaan_usg.kd_dokter,dokter.nm_dokter,hasil_pemeriksaan_usg.diagnosa_klinis,hasil_pemeriksaan_usg.kiriman_dari,"
-                + "hasil_pemeriksaan_usg.hta,hasil_pemeriksaan_usg.kantong_gestasi,hasil_pemeriksaan_usg.ukuran_bokongkepala,"
-                + "hasil_pemeriksaan_usg.jenis_prestasi,hasil_pemeriksaan_usg.diameter_biparietal,hasil_pemeriksaan_usg.panjang_femur,"
-                + "hasil_pemeriksaan_usg.lingkar_abdomen,hasil_pemeriksaan_usg.tafsiran_berat_janin,hasil_pemeriksaan_usg.usia_kehamilan,"
-                + "hasil_pemeriksaan_usg.plasenta_berimplatansi,hasil_pemeriksaan_usg.derajat_maturitas,hasil_pemeriksaan_usg.jumlah_air_ketuban,"
-                + "hasil_pemeriksaan_usg.indek_cairan_ketuban,hasil_pemeriksaan_usg.kelainan_kongenital,hasil_pemeriksaan_usg.peluang_sex,"
-                + "hasil_pemeriksaan_usg.kesimpulan from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "
-                + "inner join hasil_pemeriksaan_usg on reg_periksa.no_rawat=hasil_pemeriksaan_usg.no_rawat "
-                + "inner join dokter on hasil_pemeriksaan_usg.kd_dokter=dokter.kd_dokter where hasil_pemeriksaan_usg.no_rawat='"+norawat+"'",param);
+                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,hasil_pemeriksaan_usg.tanggal,"
+                    + "hasil_pemeriksaan_usg.kd_dokter,dokter.nm_dokter,hasil_pemeriksaan_usg.diagnosa_klinis,hasil_pemeriksaan_usg.kiriman_dari,"
+                    + "hasil_pemeriksaan_usg.hta,hasil_pemeriksaan_usg.kantong_gestasi,hasil_pemeriksaan_usg.ukuran_bokongkepala,"
+                    + "hasil_pemeriksaan_usg.jenis_prestasi,hasil_pemeriksaan_usg.diameter_biparietal,hasil_pemeriksaan_usg.panjang_femur,"
+                    + "hasil_pemeriksaan_usg.lingkar_abdomen,hasil_pemeriksaan_usg.tafsiran_berat_janin,hasil_pemeriksaan_usg.usia_kehamilan,"
+                    + "hasil_pemeriksaan_usg.plasenta_berimplatansi,hasil_pemeriksaan_usg.derajat_maturitas,hasil_pemeriksaan_usg.jumlah_air_ketuban,"
+                    + "hasil_pemeriksaan_usg.indek_cairan_ketuban,hasil_pemeriksaan_usg.kelainan_kongenital,hasil_pemeriksaan_usg.peluang_sex,"
+                    + "hasil_pemeriksaan_usg.kesimpulan from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "
+                    + "inner join hasil_pemeriksaan_usg on reg_periksa.no_rawat=hasil_pemeriksaan_usg.no_rawat "
+                    + "inner join dokter on hasil_pemeriksaan_usg.kd_dokter=dokter.kd_dokter where hasil_pemeriksaan_usg.no_rawat='" + norawat + "'", param);
         }
-        
+
         if (type.equals("download")) {
             Valid.MyReportqrypdf("rptCetakHasilPemeriksaanUSG.jasper", "report", "::[ Formulir Hasil Pemeriksaan USG ]::",
-                "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,hasil_pemeriksaan_usg.tanggal,"
-                + "hasil_pemeriksaan_usg.kd_dokter,dokter.nm_dokter,hasil_pemeriksaan_usg.diagnosa_klinis,hasil_pemeriksaan_usg.kiriman_dari,"
-                + "hasil_pemeriksaan_usg.hta,hasil_pemeriksaan_usg.kantong_gestasi,hasil_pemeriksaan_usg.ukuran_bokongkepala,"
-                + "hasil_pemeriksaan_usg.jenis_prestasi,hasil_pemeriksaan_usg.diameter_biparietal,hasil_pemeriksaan_usg.panjang_femur,"
-                + "hasil_pemeriksaan_usg.lingkar_abdomen,hasil_pemeriksaan_usg.tafsiran_berat_janin,hasil_pemeriksaan_usg.usia_kehamilan,"
-                + "hasil_pemeriksaan_usg.plasenta_berimplatansi,hasil_pemeriksaan_usg.derajat_maturitas,hasil_pemeriksaan_usg.jumlah_air_ketuban,"
-                + "hasil_pemeriksaan_usg.indek_cairan_ketuban,hasil_pemeriksaan_usg.kelainan_kongenital,hasil_pemeriksaan_usg.peluang_sex,"
-                + "hasil_pemeriksaan_usg.kesimpulan from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "
-                + "inner join hasil_pemeriksaan_usg on reg_periksa.no_rawat=hasil_pemeriksaan_usg.no_rawat "
-                + "inner join dokter on hasil_pemeriksaan_usg.kd_dokter=dokter.kd_dokter where hasil_pemeriksaan_usg.no_rawat='"+norawat+"'",param, "bpjs/temp", sep+"_usgkandungan");
+                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,hasil_pemeriksaan_usg.tanggal,"
+                    + "hasil_pemeriksaan_usg.kd_dokter,dokter.nm_dokter,hasil_pemeriksaan_usg.diagnosa_klinis,hasil_pemeriksaan_usg.kiriman_dari,"
+                    + "hasil_pemeriksaan_usg.hta,hasil_pemeriksaan_usg.kantong_gestasi,hasil_pemeriksaan_usg.ukuran_bokongkepala,"
+                    + "hasil_pemeriksaan_usg.jenis_prestasi,hasil_pemeriksaan_usg.diameter_biparietal,hasil_pemeriksaan_usg.panjang_femur,"
+                    + "hasil_pemeriksaan_usg.lingkar_abdomen,hasil_pemeriksaan_usg.tafsiran_berat_janin,hasil_pemeriksaan_usg.usia_kehamilan,"
+                    + "hasil_pemeriksaan_usg.plasenta_berimplatansi,hasil_pemeriksaan_usg.derajat_maturitas,hasil_pemeriksaan_usg.jumlah_air_ketuban,"
+                    + "hasil_pemeriksaan_usg.indek_cairan_ketuban,hasil_pemeriksaan_usg.kelainan_kongenital,hasil_pemeriksaan_usg.peluang_sex,"
+                    + "hasil_pemeriksaan_usg.kesimpulan from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "
+                    + "inner join hasil_pemeriksaan_usg on reg_periksa.no_rawat=hasil_pemeriksaan_usg.no_rawat "
+                    + "inner join dokter on hasil_pemeriksaan_usg.kd_dokter=dokter.kd_dokter where hasil_pemeriksaan_usg.no_rawat='" + norawat + "'", param, "bpjs/temp", sep + "_usgkandungan");
         }
     }
 
@@ -3442,20 +3492,20 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
             modal("Billing belum ada");
             return;
         }
-        
+
         DlgBilingRalan billing = new DlgBilingRalan(null, false);
         billing.TNoRw.setText(norawat);
         billing.isCek();
         billing.isRawat();
         billing.exportNotaRalan(type, SEPRalan + "_billing");
     }
-    
+
     private void actionBillingRanap(String type) {
         if (txtBillingRanap.getText().equals("------")) {
             modal("Billing belum ada");
             return;
         }
-        
+
         DlgBilingRanap billing = new DlgBilingRanap(null, false);
         billing.TNoRw.setText(norawat);
         billing.isCek();
@@ -3464,7 +3514,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
     }
 
     private void actionLaporanOperasi(String type, String sep) {
-        
+
         Map<String, Object> param = new HashMap<>();
         param.put("namars", akses.getnamars());
         param.put("alamatrs", akses.getalamatrs());
@@ -3484,13 +3534,13 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
         String namaDPJP = Sequel.cariIsi("select nm_dokter from dokter where kd_dokter = ?", kodeDPJP);
         finger = Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?", kodeDPJP);
         param.put("finger", "Dikeluarkan di " + akses.getnamars() + ", Kabupaten/Kota " + akses.getkabupatenrs() + "\nDitandatangani secara elektronik oleh " + namaDPJP + "\nID " + (finger.equals("") ? kodeDPJP : finger) + "\n" + Valid.SetTgl3(txtOperasiRalan.getText()));
-        
+
         if (type.equals("view")) {
-            Valid.MyReport("rptLaporanOperasiCustom.jasper", "report", "::[ Laporan Operasi ]::",param);
+            Valid.MyReport("rptLaporanOperasiCustom.jasper", "report", "::[ Laporan Operasi ]::", param);
         }
-        
+
         if (type.equals("download")) {
-            Valid.MyReportPDF("rptLaporanOperasiCustom.jasper", "report", "::[ Laporan Operasi ]::",param, "bpjs/temp", sep+"_operasi");
+            Valid.MyReportPDF("rptLaporanOperasiCustom.jasper", "report", "::[ Laporan Operasi ]::", param, "bpjs/temp", sep + "_operasi");
         }
     }
 
@@ -3545,7 +3595,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
         chkSEPRalan.setSelected(isFound);
         textSEPRalan.setText(displayText);
     }
-    
+
     private void isSepRanapReady() {
         SEPRanap = "";
 
@@ -3569,7 +3619,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
 
         String hasil = Sequel.cariIsi("select no_rujukan from bridging_sep where no_rawat = ? and jnspelayanan = '2' limit 1", norawat);
 
-        boolean isFound = !hasil.isBlank() && (hasil.charAt(12) == 'Y' || hasil.charAt(12) == 'P');
+        boolean isFound = !hasil.isBlank() && (hasil.charAt(12) == 'Y' || hasil.charAt(12) == 'P' || hasil.charAt(12) == 'B');
 
         norujukan = isFound ? hasil : "";
 
@@ -3595,15 +3645,15 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
             chkRujukan.setSelected(false);
         }
     }
-    
+
     private void isSPRIReady() {
         chkSPRI.setSelected(false);
         textSPRI.setText("------");
-        
+
         String hasil = Sequel.cariIsi("select no_surat from bridging_surat_pri_bpjs where no_rawat = ?", norawat);
-        
+
         boolean isFound = !hasil.isBlank();
-        
+
         chkSPRI.setSelected(isFound);
         textSPRI.setText(isFound ? hasil : "------");
     }
@@ -3659,12 +3709,12 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
         txtOperasiRalan.setText("------");
         chkLaporanOPRanap.setSelected(false);
         txtOperasiRanap.setText("------");
-        
+
         String hasil = Sequel.cariIsi("select tgl_mulai from laporan_operasi_custom where no_rawat = ? limit 1", norawat);
-        
+
         boolean isFound = !hasil.isBlank();
         int selectedTab = TabPilihan.getSelectedIndex();
-        
+
         if (selectedTab == 0) {
             chkLaporanOPRalan.setSelected(isFound);
             txtOperasiRalan.setText(isFound ? hasil : "------");
@@ -3693,7 +3743,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
             txtRadiologiRanap.setText(isFound ? hasil + "" : "------");
         }
     }
-    
+
     private void isLabReady() {
         chkLabRalan.setSelected(false);
         txtLabRalan.setText("------");
@@ -3713,7 +3763,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
             txtLabRanap.setText(isFound ? hasil + "" : "------");
         }
     }
-    
+
     private void isBerkasDigitalReady() {
         chkBerkasDigitalRanap.setSelected(false);
         txtBerkasDigitalRanap.setText("------");
@@ -3736,112 +3786,112 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
 
     private void mergerDownloadRalan() {
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        
+
         if (SEPRalan.isBlank()) {
             modal("SEP Rawat Jalan tidak ada");
             return;
         }
-        
+
         if (chkSEPRalan.isSelected()) {
             actionSEPRalan("download");
         }
-        
+
         if (chkRujukan.isSelected()) {
             actionRujukan("download");
         }
-        
+
         if (chkSurkon.isSelected()) {
             actionSurkon("download");
         }
-        
+
         if (chkTriaseRalan.isSelected()) {
             actionTriase("download", SEPRalan);
         }
-        
+
         if (chkResumeRalan.isSelected()) {
             actionResumeRalan("download");
         }
-        
+
         if (chkBillingRalan.isSelected()) {
             actionBillingRalan("download");
         }
-        
+
         if (chkRadiologiRalan.isSelected()) {
             actionRadiologi("download", SEPRalan);
         }
-        
+
         if (chkLabRalan.isSelected()) {
             actionDownloadLab("", SEPRalan);
         }
-        
+
         if (chkUSGKandungan.isSelected()) {
             actionUSGKandungan("download", SEPRalan);
         }
-        
+
         if (chkLaporanOPRalan.isSelected()) {
-            actionLaporanOperasi("download" ,SEPRalan);
+            actionLaporanOperasi("download", SEPRalan);
         }
-        
+
         if (chkBerkasDigitalRalan.isSelected()) {
             actionBerkasDigital("download", SEPRalan);
         }
-        
+
         try {
             Valid.mergePDFsByPrefixAndDelete(SEPRalan, "bpjs/ralan");
         } catch (Exception e) {
             System.out.println("Error Penggabungan Semua Berkas :" + e.getMessage());
         }
-        
+
     }
-    
+
     private void mergerDownloadRanap() {
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        
+
         if (SEPRanap.isBlank()) {
             modal("SEP Rawat Inap tidak ada");
             return;
         }
-        
+
         if (chkSEPRanap.isSelected()) {
             actionSEPRanap("download");
         }
-        
+
         if (chkSPRI.isSelected()) {
             actionSPRI("download");
         }
-        
+
         if (chkTriaseRanap.isSelected()) {
             actionTriase("download", SEPRanap);
         }
-        
+
         if (chkLaporanOPRanap.isSelected()) {
             actionLaporanOperasi("download", SEPRanap);
         }
-        
+
         if (chkResumeRanap.isSelected()) {
             actionResumeRanap("download");
         }
-        
+
         if (chkBillingRanap.isSelected()) {
             actionBillingRanap("download");
         }
-        
+
         if (chkRadiologiRanap.isSelected()) {
             actionRadiologi("download", SEPRanap);
         }
-        
+
         if (chkLabRanap.isSelected()) {
             actionDownloadLab("", SEPRanap);
         }
-        
+
         if (chkUSGKandunganRanap.isSelected()) {
             actionUSGKandungan("download", SEPRanap);
         }
-        
+
         if (chkBerkasDigitalRanap.isSelected()) {
             actionBerkasDigital("download", SEPRanap);
         }
-        
+
         try {
             Valid.mergePDFsByPrefixAndDelete(SEPRanap, "bpjs/ranap");
         } catch (Exception e) {
@@ -3884,17 +3934,17 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
                 break;
         }
     }
-    
+
     private void actionRadiologi(String type, String sep) {
-                
+
         List<String> listRadiologi = new ArrayList<>();
-        
+
         try {
             ps = koneksi.prepareStatement("select lokasi_gambar from gambar_radiologi where no_rawat = ?");
             try {
                 ps.setString(1, norawat);
                 rs = ps.executeQuery();
-                while(rs.next()) {
+                while (rs.next()) {
                     listRadiologi.add(
                             "https://" + koneksiDB.HOSTHYBRIDWEB() + ":"
                             + koneksiDB.PORTWEB() + "/"
@@ -3913,9 +3963,9 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notifikasi : "+e);
+            System.out.println("Notifikasi : " + e);
         }
-        
+
         if (listRadiologi.isEmpty()) {
             modal("belum ada hasil radiologi");
             return;
@@ -3927,25 +3977,25 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
                     Desktop.getDesktop().open(tempPdf);
                 }
             }
-            
+
             if (type.equals("download")) {
-                Valid.convertImageUrlsToPDF(listRadiologi, "bpjs/temp", sep+"_radiologi");
+                Valid.convertImageUrlsToPDF(listRadiologi, "bpjs/temp", sep + "_radiologi");
             }
-        } catch(Exception e) {
-            System.out.println("Notifikasi : "+e);
+        } catch (Exception e) {
+            System.out.println("Notifikasi : " + e);
         }
-        
+
     }
-    
+
     private void actionBerkasDigital(String type, String sep) {
         List<String> listBerkas = new ArrayList<>();
-        
+
         try {
             ps = koneksi.prepareStatement("select lokasi_file from berkas_digital_perawatan where no_rawat = ?");
             try {
                 ps.setString(1, norawat);
                 rs = ps.executeQuery();
-                while(rs.next()) {
+                while (rs.next()) {
                     listBerkas.add(
                             "https://" + koneksiDB.HOSTHYBRIDWEB() + ":"
                             + koneksiDB.PORTWEB() + "/"
@@ -3964,9 +4014,9 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notifikasi : "+e);
+            System.out.println("Notifikasi : " + e);
         }
-        
+
         if (listBerkas.isEmpty()) {
             modal("belum ada Berkas digital perawatan");
             return;
@@ -3978,20 +4028,20 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
                     Desktop.getDesktop().open(tempPdf);
                 }
             }
-            
+
             if (type.equals("download")) {
-                Valid.convertImageUrlsToPDF(listBerkas, "bpjs/temp", sep+"_berkasdigital");
+                Valid.convertImageUrlsToPDF(listBerkas, "bpjs/temp", sep + "_berkasdigital");
             }
-        } catch(Exception e) {
-            System.out.println("Notifikasi : "+e);
+        } catch (Exception e) {
+            System.out.println("Notifikasi : " + e);
         }
     }
-    
+
     public List<File> exportAllLabResultsToTempPDFs(String noRawatTarget, String outputDir) throws Exception {
         List<File> generatedPdfFiles = new ArrayList<>();
 
         // Pastikan folder tujuan ada
-        File dir = new File("./"+outputDir);
+        File dir = new File("./" + outputDir);
         if (!dir.exists()) {
             dir.mkdirs();
         }
@@ -4013,11 +4063,11 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
                 + "where periksa_lab.kategori='PK' and periksa_lab.no_rawat = ? "
                 + "group by periksa_lab.no_rawat, periksa_lab.tgl_periksa, periksa_lab.jam";
 
-        try ( PreparedStatement ps4 = koneksi.prepareStatement(sql)) {
+        try (PreparedStatement ps4 = koneksi.prepareStatement(sql)) {
             // Masukkan parameter no_rawat target ke prepared statement
             ps4.setString(1, noRawatTarget);
 
-            try ( ResultSet rs = ps4.executeQuery()) {
+            try (ResultSet rs = ps4.executeQuery()) {
                 int counter = 1;
                 while (rs.next()) {
                     String noRawat = rs.getString("no_rawat");
@@ -4062,19 +4112,19 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
                     Sequel.queryu("delete from temporary_lab");
 
                     // Mengisi detail pemeriksaan lab ke temporary_lab
-                    try ( PreparedStatement ps2 = koneksi.prepareStatement(
+                    try (PreparedStatement ps2 = koneksi.prepareStatement(
                             "select jns_perawatan_lab.kd_jenis_prw,jns_perawatan_lab.nm_perawatan,periksa_lab.biaya from periksa_lab inner join jns_perawatan_lab "
                             + "on periksa_lab.kd_jenis_prw=jns_perawatan_lab.kd_jenis_prw where periksa_lab.kategori='PK' and periksa_lab.no_rawat=? and periksa_lab.tgl_periksa=? and periksa_lab.jam=?")) {
 
                         ps2.setString(1, noRawat);
                         ps2.setString(2, Valid.SetTgl(tglPeriksa));
                         ps2.setString(3, jamPeriksa);
-                        try ( ResultSet rs2 = ps2.executeQuery()) {
+                        try (ResultSet rs2 = ps2.executeQuery()) {
                             int i = 0;
                             while (rs2.next()) {
                                 Sequel.menyimpan("temporary_lab", "'" + i + "','" + rs2.getString("nm_perawatan") + "','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''", "Data User");
                                 i++;
-                                try ( PreparedStatement ps3 = koneksi.prepareStatement(
+                                try (PreparedStatement ps3 = koneksi.prepareStatement(
                                         "select template_laboratorium.Pemeriksaan,template_laboratorium.method,detail_periksa_lab.nilai,template_laboratorium.satuan,detail_periksa_lab.nilai_rujukan,detail_periksa_lab.biaya_item,"
                                         + "detail_periksa_lab.keterangan,detail_periksa_lab.kd_jenis_prw from detail_periksa_lab inner join template_laboratorium on detail_periksa_lab.id_template=template_laboratorium.id_template "
                                         + "where detail_periksa_lab.no_rawat=? and detail_periksa_lab.kd_jenis_prw=? and detail_periksa_lab.tgl_periksa=? and detail_periksa_lab.jam=? order by template_laboratorium.urut")) {
@@ -4083,7 +4133,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
                                     ps3.setString(2, rs2.getString("kd_jenis_prw"));
                                     ps3.setString(3, Valid.SetTgl(tglPeriksa));
                                     ps3.setString(4, jamPeriksa);
-                                    try ( ResultSet rs3 = ps3.executeQuery()) {
+                                    try (ResultSet rs3 = ps3.executeQuery()) {
                                         while (rs3.next()) {
                                             Sequel.menyimpan("temporary_lab", "'" + i + "','  " + rs3.getString("Pemeriksaan") + "','" + rs3.getString("nilai").replaceAll("'", "`") + "','" + rs3.getString("satuan")
                                                     + "','" + rs3.getString("nilai_rujukan") + "','" + rs3.getString("keterangan") + "','" + rs3.getString("method") + "','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''", "Data User");
@@ -4103,16 +4153,16 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
                     param.put("emailrs", akses.getemailrs());
                     param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
 
-                    String chunkFileName = SEPRalan +"_lab_chunk_" + counter;
+                    String chunkFileName = SEPRalan + "_lab_chunk_" + counter;
 
                     // Cek apakah laporan permintaan atau reguler, lalu cetak menggunakan MyReportPDF
-                    try ( PreparedStatement pspermintaan = koneksi.prepareStatement(
+                    try (PreparedStatement pspermintaan = koneksi.prepareStatement(
                             "select noorder,DATE_FORMAT(tgl_permintaan,'%d-%m-%Y') as tgl_permintaan,jam_permintaan from permintaan_lab where "
                             + "no_rawat=? and tgl_hasil=? and jam_hasil=?")) {
                         pspermintaan.setString(1, noRawat);
                         pspermintaan.setString(2, Valid.SetTgl(tglPeriksa));
                         pspermintaan.setString(3, jamPeriksa);
-                        try ( ResultSet rspermintaan = pspermintaan.executeQuery()) {
+                        try (ResultSet rspermintaan = pspermintaan.executeQuery()) {
                             if (rspermintaan.next()) {
                                 param.put("nopermintaan", rspermintaan.getString("noorder"));
                                 param.put("tanggalpermintaan", rspermintaan.getString("tgl_permintaan"));
@@ -4268,7 +4318,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
             if ("view".equals(type)) {
                 Valid.MyReportqry("rptLembarTriaseSkala1.jasper", "report", "::[ Triase Skala 1 ]::", "select * from temporary where temporary.temp37='" + akses.getalamatip() + "' order by temporary.no", param);
             } else {
-                Valid.MyReportqrypdf("rptLembarTriaseSkala1.jasper", "report", "::[ Triase Skala 1 ]::", "select * from temporary where temporary.temp37='" + akses.getalamatip() + "' order by temporary.no", param, "bpjs/temp", sep +"_trise");
+                Valid.MyReportqrypdf("rptLembarTriaseSkala1.jasper", "report", "::[ Triase Skala 1 ]::", "select * from temporary where temporary.temp37='" + akses.getalamatip() + "' order by temporary.no", param, "bpjs/temp", sep + "_trise");
             }
 
         } catch (Exception e) {
@@ -4391,7 +4441,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
             if ("view".equals(type)) {
                 Valid.MyReportqry("rptLembarTriaseSkala2.jasper", "report", "::[ Triase Skala 2 ]::", "select * from temporary where temporary.temp37='" + akses.getalamatip() + "' order by temporary.no", param);
             } else {
-                Valid.MyReportqrypdf("rptLembarTriaseSkala2.jasper", "report", "::[ Triase Skala 2 ]::", "select * from temporary where temporary.temp37='" + akses.getalamatip() + "' order by temporary.no", param, "bpjs/temp", sep+"_triase");
+                Valid.MyReportqrypdf("rptLembarTriaseSkala2.jasper", "report", "::[ Triase Skala 2 ]::", "select * from temporary where temporary.temp37='" + akses.getalamatip() + "' order by temporary.no", param, "bpjs/temp", sep + "_triase");
             }
 
         } catch (Exception e) {
@@ -4512,7 +4562,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
             if ("view".equals(type)) {
                 Valid.MyReportqry("rptLembarTriaseSkala3.jasper", "report", "::[ Triase Skala 3 ]::", "select * from temporary where temporary.temp37='" + akses.getalamatip() + "' order by temporary.no", param);
             } else {
-                Valid.MyReportqrypdf("rptLembarTriaseSkala3.jasper", "report", "::[ Triase Skala 3 ]::", "select * from temporary where temporary.temp37='" + akses.getalamatip() + "' order by temporary.no", param, "bpjs/temp", sep+"_triase");
+                Valid.MyReportqrypdf("rptLembarTriaseSkala3.jasper", "report", "::[ Triase Skala 3 ]::", "select * from temporary where temporary.temp37='" + akses.getalamatip() + "' order by temporary.no", param, "bpjs/temp", sep + "_triase");
             }
 
         } catch (Exception e) {
@@ -4632,7 +4682,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
             if ("view".equals(type)) {
                 Valid.MyReportqry("rptLembarTriaseSkala4.jasper", "report", "::[ Triase Skala 4 ]::", "select * from temporary where temporary.temp37='" + akses.getalamatip() + "' order by temporary.no", param);
             } else {
-                Valid.MyReportqrypdf("rptLembarTriaseSkala4.jasper", "report", "::[ Triase Skala 4 ]::", "select * from temporary where temporary.temp37='" + akses.getalamatip() + "' order by temporary.no", param, "bpjs/temp", sep +"_triase");
+                Valid.MyReportqrypdf("rptLembarTriaseSkala4.jasper", "report", "::[ Triase Skala 4 ]::", "select * from temporary where temporary.temp37='" + akses.getalamatip() + "' order by temporary.no", param, "bpjs/temp", sep + "_triase");
             }
         } catch (Exception e) {
         }
@@ -4751,19 +4801,19 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
             if ("view".equals(type)) {
                 Valid.MyReportqry("rptLembarTriaseSkala5.jasper", "report", "::[ Triase Skala 5 ]::", "select * from temporary where temporary.temp37='" + akses.getalamatip() + "' order by temporary.no", param);
             } else {
-                Valid.MyReportqrypdf("rptLembarTriaseSkala5.jasper", "report", "::[ Triase Skala 5 ]::", "select * from temporary where temporary.temp37='" + akses.getalamatip() + "' order by temporary.no", param, "bpjs/temp", sep+"_triase");
+                Valid.MyReportqrypdf("rptLembarTriaseSkala5.jasper", "report", "::[ Triase Skala 5 ]::", "select * from temporary where temporary.temp37='" + akses.getalamatip() + "' order by temporary.no", param, "bpjs/temp", sep + "_triase");
             }
 
         } catch (Exception e) {
         }
     }
-    
+
     private void actionDownloadLab(String view, String sep) {
-        
+
         try {
             List<File> tempPdfs = exportAllLabResultsToTempPDFs(norawat, "bpjs/temp/chunks");
             Valid.mergePdfFilesIntoSingle(tempPdfs, "bpjs/temp", sep + "_lab");
-            
+
             if (!view.isBlank()) {
                 String filePath = "./bpjs/temp" + File.separator + sep + "_lab.pdf";
                 File pdfFile = new File(filePath);
@@ -4789,7 +4839,7 @@ public final class BPJSBerkasKlaim extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null, "Terjadi kesalahan: " + e.getMessage());
         }
     }
-    
+
     private void deleteContentsRecursively(File target) {
         if (target.isDirectory()) {
             File[] children = target.listFiles();

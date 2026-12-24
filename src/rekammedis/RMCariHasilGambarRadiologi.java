@@ -329,23 +329,23 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
 
                     StringBuilder gambarBuilder = new StringBuilder();
                     for (String lokasiGambar : listLokasiGambar) {
-                        gambarBuilder.append(
-                            "<a href='https://" + koneksiDB.HOSTHYBRIDWEB() + ":" + koneksiDB.PORTWEB() + "/" + koneksiDB.HYBRIDWEB() + "/radiologi/" + lokasiGambar + "'>" +
-                            "<img alt='Gambar Radiologi' src='https://" + koneksiDB.HOSTHYBRIDWEB() + ":" + koneksiDB.PORTWEB() + "/" + koneksiDB.HYBRIDWEB() + "/radiologi/" + lokasiGambar + "' width='600'/>" +
-                            "</a><br>"
-                        );
+                        gambarBuilder.append("<a href='https://").append(koneksiDB.HOSTHYBRIDWEB())
+                                .append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB())
+                                .append("/radiologi/").append(lokasiGambar)
+                                .append("'><img alt='Gambar Radiologi' src='https://").append(koneksiDB.HOSTHYBRIDWEB())
+                                .append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB())
+                                .append("/radiologi/").append(lokasiGambar).append("' width='600'/></a><br>");
                     }
 
                     String gambarHtml = gambarBuilder.toString();
-                    
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='top' align='center'>"+rs.getString("tgl_periksa")+ " " + rs.getString("jam") +"</td>"+
-                            "<td valign='top' align='center'>"+rs.getString("status")+"</td>"+
-                            "<td valign='top' align='center'>"+pemeriksaanHtml+"</td>"+
-                            "<td valign='top' align='center'>"+gambarHtml+"</td>"+
-                        "</tr>");
-                    
+
+                    htmlContent.append("<tr class='isi'><td valign='top' align='center'>")
+                            .append(rs.getString("tgl_periksa")).append(" ").append(rs.getString("jam"))
+                            .append("</td><td valign='top' align='center'>").append(rs.getString("status"))
+                            .append("</td><td valign='top' align='center'>").append(pemeriksaanHtml)
+                            .append("</td><td valign='top' align='center'>").append(gambarHtml)
+                            .append("</td></tr>");
+
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
